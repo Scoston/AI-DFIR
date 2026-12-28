@@ -104,7 +104,7 @@ else {
    $('entries').append(item)
   }
  }
- $('exportRadio').onclick=()=>{saveJSON('TraceField-radio.json',{format:'tracefield-radio-1',calls});unsaved=false;window.radioDirty=!!$('observation').value}
+ $('exportRadio').onclick=()=>{if(!saveJSON('TraceField-radio.json',{format:'tracefield-radio-1',calls}))return;unsaved=false;window.radioDirty=!!$('observation').value}
  $('importRadio').onclick=()=>$('logFile').click()
  $('logFile').onchange=safe(async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return
