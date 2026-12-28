@@ -1,5 +1,6 @@
 """Create a new TraceField case containing a draft transcript for a hashed asset."""
 import argparse
+import os
 import hashlib
 import json
 from pathlib import Path
@@ -27,8 +28,22 @@ if __name__ == '__main__':
         parser.add_argument(arg, type=Path)
     parser.add_argument('--english', action='store_true')
     args = parser.parse_args()
-    import whisper
+    if os.environ.get('TRACE_WHISPER_MODEL'):
+        from faster_whisper import WhisperModel
+
+        class Local:
+            engine = WhisperModel(os.environ['TRACE_WHISPER_MODEL'], device='cpu',
+                                  compute_type='int8', local_files_only=True)
+
+            def transcribe(self, path, task, fp16=False):
+                segments, _ = self.engine.transcribe(path, task=task, beam_size=3)
+                return {'segments': [dict(start=s.start, end=s.end, text=s.text)
+                                     for s in segments]}
+        model = Local()
+    else:
+        import whisper
+        model = whisper.load_model('small')
     case = enrich(json.loads(args.case.read_text(encoding='utf8')), args.media,
-                  whisper.load_model('small'), 'translate' if args.english else 'transcribe')
+                  model, 'translate' if args.english else 'transcribe')
     with args.output.open('x', encoding='utf8') as output:
         json.dump(case, output, ensure_ascii=False)
