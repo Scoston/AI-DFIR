@@ -1,6 +1,14 @@
-# TraceField | OSINT review workbench v0.6
+# TraceField | OSINT review workbench v0.7
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v0.7 Photo location and video claims
+
+Open **Photo location → Try GPS example** to see a synthetic geotagged JPEG, fix time, reported error and nearby case reports. Choose **Add photo to Explorer** to retain the observation. Original files stay local. The optional detailed map sends coordinates to OpenStreetMap after confirmation.
+
+Open **Video claims → Try video example**. Select the first cue, then the Harbor closure notice match. Compare dates and wording, enter a reason and save a proposed link. Review it under **Link analysis**. A discrepancy alone cannot identify deliberate deception.
+
+Read [media research, limitations and testing](MEDIA.md) before using real evidence. Export full case JSON before leaving. The separate video review JSON contains only one assessment. Protect unmasked exports.
 
 ## v0.6 Case desk
 
@@ -80,7 +88,7 @@ The authenticated GET /team/near?lat=0&lon=0&km=100 returns zero-based event ind
 
 ## Validation and limits
 
-Run npm test for the JavaScript suites. Run python -B -m unittest test_media test_benchmark for four more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
+Run npm test for the JavaScript suites. Run python -B -m unittest test_media test_benchmark for five more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
 
 Still outside this release are automated radio ingestion, camera, social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, automated imagery acquisition, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
 
