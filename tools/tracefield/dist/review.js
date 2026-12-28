@@ -65,7 +65,7 @@ $('aiIdeas').onclick=guarded(async()=>{
 for(let input of ['beforePic','afterPic'])$(input).onchange=()=>{$('pair').replaceChildren();$('saveMap').hidden=$('changes').hidden=true;$('changeResult').textContent=''}
 for(let input of ['anchor','packet'])$(input).oninput=()=>$('verified').textContent=''
 function previewText(){
- const value=TF.report(shown,$('mask').checked,$('extraMask').value.split(',').slice(0,50))
+ const value=TF.report(shown,$('mask').checked,$('extraMask').value.split(',').slice(0,50),rows)
  $('reportPreview').textContent=value;return value
 }
 $('previewReport').onclick=previewText
