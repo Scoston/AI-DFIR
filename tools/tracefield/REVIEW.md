@@ -1,5 +1,7 @@
 # TraceField 0.5 critical review
 
+Historical review of v0.5. The [v0.6 design](DESIGN.md) records implemented changes and outstanding validation.
+
 The highest risk in the previous source table was confusing repeated reporting with corroboration. A label could group reports, but a reviewer could not retrace the reasoning behind an association. Adding a network creates another risk. A visually short connection can conceal a weak identity claim or reverse the direction of a statement.
 
 ## Decisions and tests
