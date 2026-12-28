@@ -2,7 +2,7 @@
 let panel='map'
 function switchPanel(name){
  if(panel==="radio"&&name!=="radio")$("player").pause()
- panel=name
+ window.pauseReplay?.();panel=name
  for(const b of $('tabs').querySelectorAll('button')){
  $(b.dataset.view).hidden=b.dataset.view!==name
  b.classList.toggle('active',b.dataset.view===name)
@@ -11,7 +11,8 @@ function switchPanel(name){
 }
 function refreshPanel(){
  if(panel==='radio')window.drawRadio?.()
- if(panel==='brief')briefing()
+ if(panel==='brief'){$('reportPreview').textContent='';briefing()}
+ if(panel==='reviewLab')window.reviewCase?.()
  if(panel==='graph'){
  $('nodes').innerHTML=groups(shown).map(group=>`<article><b class=mint>${esc(group[0].origin)}</b> · ${group.length} report(s)${group.length>1?' · Check dependence':''}${group.map(r=>`<div class=branch>${esc(r.source)} → <button data-row="${shown.indexOf(r)}">${esc(r.title)} · ${stamp(r)} UTC</button></div>`).join('')}</article>`).join('')||'No matching events.'
  }
@@ -26,7 +27,7 @@ $('stix').onclick=()=>{if(shown.length)saveJSON('tracefield-stix.json',bundle(sh
 $('geo').onclick=()=>saveJSON('tracefield.geojson',{type:'FeatureCollection',features:shown.map(({lat,lon,...properties})=>({type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties}))})
 function addRows(items,source){
  if(!items.length||items.length+rows.length>2000)throw Error('No usable points or the combined case exceeds 2,000 records.')
- rows.push(...items);selected=items[0];mode=mode.includes('ynthetic')||source.includes('ynthetic')?'Mixed · includes synthetic data':'Working case'
+ window.endReplay?.();rows.push(...items);selected=items[0];mode=mode.includes('ynthetic')||source.includes('ynthetic')?'Mixed · includes synthetic data':'Working case'
  change('Added '+items.length+' from '+source);layers();$('query').value='';$('status').selectedIndex=0;fit();render();switchPanel('map');$('notice').textContent='Added '+items.length+' events. Export to keep your work.'
 }
 function guarded(fn){return async e=>{try{$('notice').textContent='';await fn(e)}catch(err){$('notice').textContent=err.message}}}
@@ -74,7 +75,7 @@ function audioControls(m,el,samples,rate){
 }
 let version=null,token=''
 if(location.protocol!=='file:'&&['localhost','127.0.0.1'].includes(location.hostname))fetch('/team/info').then(r=>r.json()).then(d=>{if(d.service==='TraceField')$('teamtab').hidden=false}).catch(()=>{})
-$('logout').onclick=()=>{version=null;token='';$('key').value='';$('report').textContent=''}
+$('logout').onclick=()=>{version=null;token='';$('key').value='';$('report').textContent='';location.reload()}
 for(let action of ['push','pull','log'])$(action).onclick=guarded(async()=>{
  let key=$('key').value
  if(!key)throw Error('Enter your server token.')
@@ -86,6 +87,7 @@ for(let action of ['push','pull','log'])$(action).onclick=guarded(async()=>{
  let d=await res.json()
  if(action==='log'){$('report').textContent=JSON.stringify(d,null,2);return}
  if(rev!==revision||key!==$('key').value)throw Error('Local state changed. Reload the shared version.')
+ if(action==='pull'&&token&&token!==key)throw Error('Open a fresh tab before changing team credentials.')
  if(action==='pull'&&!replace(parse(d),d.mode||'Team case',d.trail))return
  token=key;version=d.version;dirty=false;$('report').textContent='Shared revision '+version;$('notice').textContent='Shared revision '+version
 })
