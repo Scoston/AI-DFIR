@@ -1,8 +1,14 @@
-# TraceField | OSINT review workbench v0.4
+# TraceField | OSINT review workbench v0.5
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
 
 Use the synthetic harbor exercise to compare three reports. The ferry desk cites the port bulletin. The swell advisory comes from a separate desk and provides context, not proof of the closure. Change the radius to 75 km and see which report remains. The original source field is analyst supplied, defaults to the source label, and compares trimmed, lowercased strings. Unique labels are not proof of independent observations.
+
+## v0.5 link analysis
+
+Open **Link analysis** in the demo and choose **Find shortest path**. The proposed signer and Blue Quay Transit are four links apart. Read the arrows and evidence cards. Switch Claims to **Supported only** and the proposed signer disappears. Reset filters and try excluding Port bulletin. Select the two Mira Vale entries to compare their identifiers and roles.
+
+Use **+ Relationship** to attach a claim to a report. Reuse an existing node only after checking its identity. Enter the basis for each assertion. Open **Review relationships** to dispute or withdraw a link. Export the full case before closing the tab. GraphML exports the active graph in clear text, including aliases and evidence. GeoJSON omits the relationship ledger. Read the [critical review and testing plan](REVIEW.md) before using real records.
 
 ## v0.4 review guide
 
