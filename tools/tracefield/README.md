@@ -1,4 +1,4 @@
-# TraceField | OSINT review workbench v0.1
+# TraceField | OSINT review workbench v0.2
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
 
@@ -26,8 +26,28 @@ Use authorized media only. Install FFmpeg and Python 3.11 in an isolated environ
 python transcribe.py case.json clip.mp4 reviewed.json --english
 ```
 
-Omit --english for original language transcription. Import reviewed.json. Only events with a matching digest receive timestamped draft notes. Review against the recording before relying on them. Model output can omit or invent speech. The adapter was tested with a simulated response, not accuracy-tested. See [Whisper](https://github.com/openai/whisper).
+Omit --english for original language transcription. Import reviewed.json. Only events with a matching digest receive timestamped draft notes. Review against the recording before relying on them. Model output can omit or invent speech. Synthetic checks are described below. See [Whisper](https://github.com/openai/whisper).
 
-## Scope
+For an offline CTranslate2 small model directory, install faster-whisper==1.2.1 and av==16.1.0 instead, and set TRACE_WHISPER_MODEL to the local path. The int8 CPU path was exercised on synthetic speech. PyAV 19 failed to decode with this faster-whisper version.
 
-The prototype implements local review and correlation from the broader OSINT platform proposal. It has no live scanner, flight, maritime or social tracking, OpenCTI graph, PostGIS backend, lip reading, caliber identification, authenticity verdicts or multi-user permissions. The demo is fictional. Map geometry was simplified from Natural Earth 1:110m via GeoPandas 0.14.4.
+## Public v0.2
+
+Data sources adds observations to a case. The header Import and Load USGS controls replace the case. Repeated additions can duplicate points. Use the graph to select events by their stated origin. Briefing exports the filtered records, including notes, as Markdown. Browser translation and automatic summaries depend on native Translator and Summarizer availability, language packs and device support. No hosted model is provided. AI text is for human review.
+
+- NASA EONET fetches the last point per available event from up to 100 open entries. Polygons are omitted. USGS uses the past-day magnitude 2.5+ feed.
+- OpenSky states JSON, NOAA AIS rows (JSON array with LAT, LON, BaseDateTime and MMSI), AISStream PositionReport arrays and recent TLE pairs are imported files. No permanent feed credentials. TLE propagation uses satellite.js with a 14-day age limit. No imagery or independent position validation. Rebuild the browser bundle via npm run orbit.
+- STIX 2.1 exchange is limited to Notes referencing Locations with coordinates. Export creation time records generation. The location description carries TraceField event time and origin. External STIX without these fields uses Note creation time as a fallback. Verify timestamps. A STIX parser accepted the test bundle. A running OpenCTI connector was not tested. Use full case JSON for round trips.
+- Inspect media at several speeds. Video seeks move by 100 ms, not frame count. Preview contrast does not change saved PNGs. Audio transient suggestions use 10 ms amplitude windows, not a trained classifier. Verify a digest under Data sources. Browser history keeps up to 5,000 case actions. Local history and imported labels are editable.
+- Run python media_review.py input.mp4 new_folder with FFmpeg and ffprobe available. It produces stream metadata, audio statistics, a spectrum, a filtered listening copy, sampled PNGs as applicable, and hashes. Only the first minute is analyzed. Keep originals separate. Use trusted local recordings in an isolated environment. Derivatives and metadata can contain private data.
+
+## Local team pilot
+
+Node 22+ with npm ci then npm test. The loopback server uses PGlite with its experimental PostGIS extension. It keeps a single shared case (5 MB limit) and a GiST point index in TRACE_DB or ~/.tracefield-db. Set TRACE_USERS through a private environment variable containing a JSON array of objects with name, role and token. Generate independent tokens per user with a password manager, using 64 random hex characters. Do not commit secrets. Roles are reader, editor and auditor. Editors can load and save. Readers can load. Auditors can inspect the latest 500 audit records only. Run npm run team, open http://127.0.0.1:8080, choose Team and load before saving. Server revision conflicts return HTTP 409. Export local changes before reloading. Forget token clears the credential, not the current workspace. Close the browser session when finished.
+
+The authenticated GET /team/near?lat=0&lon=0&km=100 returns zero-based event indexes using PostGIS geography. The frontend continues to use spherical distances. Server logs cover successful reads, saves, spatial queries and log access. This is a development pilot, not a hosted tenant service. No SSO, encryption at rest, immutable ledger, automated retention or external access is provisioned.
+
+## Validation and limits
+
+Run npm test for 35 checks. Run python -B -m unittest test_media for two more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
+
+Still outside this release are continuous radio, camera, social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, imagery, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
