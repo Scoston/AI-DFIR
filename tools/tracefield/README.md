@@ -1,6 +1,13 @@
-# TraceField | OSINT review workbench v0.7
+# TraceField | OSINT review workbench v0.8
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v0.8 Satellite globe, spatial analysis and forensic review
+
+* **Satellite globe** starts with fictional orbits. Select **Load active satellites**, then **Use my location** or enter a point and choose **Apply point**. Select a result for its track. Set a UTC time to review an event within the orbital data window.
+* **Spatial analysis** traces sources, checks nearby records against a boundary with uncertainty and models terrain visibility. The optional watch operates on new records in the open session.
+* **Media lab** offers a generated audio signal and a video example. Run **Scan scenes**, select a thumbnail and inspect the original. Signed provenance and OCR require the Python companion.
+* [Read the comparison, methods, test results and outstanding work](RESEARCH.md). The sections below describe earlier versions. The new image overlap option can also compare north-up images of different extents.
 
 ## v0.7 Photo location and video claims
 
@@ -56,7 +63,7 @@ Choose New case, then + Event, or import a case JSON or GeoJSON FeatureCollectio
 
 The optional [USGS feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) replaces the case with a past-day M2.5+ snapshot. Loading it contacts USGS. Source links open external sites. No background collection or application database. The browser normalizes times to UTC, plots points on a simplified Natural Earth world map, and compares great-circle distance (6,371 km sphere) and absolute time difference against the selected point. Overlapping pins can be selected from the timeline. Do not infer causation from matches.
 
-Select a record to annotate it. Local media review computes SHA-256 over the complete file up to 100 MB and previews browser-supported formats. Audio below 15 MB gets a first-channel peak waveform when decodable. Export before closing. JSON includes all events, notes, filenames, review timestamps and digests, never media bytes. Store exports securely. Preserve originals separately. Imported metadata is untrusted. This is an editable research aid, not an authenticated custody log, precision map or forensic validation system.
+Select a record to annotate it. Local media review computes SHA-256 over the complete file up to 100 MB and previews browser-supported formats. Within the original record inspector, audio below 15 MB gets a first-channel peak waveform when decodable. Export before closing. JSON includes all events, notes, filenames, review timestamps and digests, never media bytes. Store exports securely. Preserve originals separately. Imported metadata is untrusted. This is an editable research aid, not an authenticated custody log, precision map or forensic validation system.
 
 ## Optional local speech processing
 
