@@ -13,6 +13,7 @@ function refreshPanel(){
  if(panel==='radio')window.drawRadio?.()
  if(panel==='brief'){$('reportPreview').textContent='';briefing()}
  if(panel==='reviewLab')window.reviewCase?.()
+ if(panel==='desk')window.drawDesk?.()
  if(panel==='graph'){
  window.showNetwork?.()
  $('nodes').innerHTML=groups(shown).map(group=>`<article><b class=mint>${esc(group[0].origin)}</b> · ${group.length} report(s)${group.length>1?' · Check dependence':''}${group.map(r=>`<div class=branch>${esc(r.source)} → <button data-row="${shown.indexOf(r)}">${esc(r.title)} · ${stamp(r)} UTC</button></div>`).join('')}</article>`).join('')||'No matching events.'
@@ -25,7 +26,7 @@ function saveJSON(name,data){
  let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),15000)
 }
 $('stix').onclick=()=>{if(shown.length)saveJSON('tracefield-stix.json',bundle(shown));else $('notice').textContent='No events to export.'}
-$('geo').onclick=()=>saveJSON('tracefield.geojson',{type:'FeatureCollection',features:shown.map(({lat,lon,links,...properties})=>({type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties}))})
+$('geo').onclick=()=>saveJSON('tracefield.geojson',{type:'FeatureCollection',features:shown.map(({lat,lon,links,project,...properties})=>({type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties}))})
 function addRows(items,source){
  if(!items.length||items.length+rows.length>2000)throw Error('No usable points or the combined case exceeds 2,000 records.')
  Net.validate([...rows,...items]);window.endReplay?.();rows.push(...items);selected=items[0];mode=mode.includes('ynthetic')||source.includes('ynthetic')?'Mixed · includes synthetic data':'Working case'
@@ -74,7 +75,18 @@ function audioControls(m,el,samples,rate){
  let times=impulses(samples,rate),p=document.createElement('p');p.textContent=times.length+' candidate audio transients · first 30 shown. These are amplitude changes, not firearm or caliber identification.';m.append(p)
  for(let t of times.slice(0,30))control(m,t.toFixed(2)+' s',()=>{el.pause();el.currentTime=t})
 }
-let version=null,token=''
+let version=null,token='',sharedRevision=null
+for(const kind of ['approve','summary'])$(kind+'6').onclick=guarded(async()=>{
+ if(!token||token!==$('key').value||revision!==sharedRevision||dirty)throw Error('Load the current shared revision first.')
+ const rev=version
+ if(kind==='approve'&&!confirm('Record your peer sign-off on shared revision '+rev+'?'))return
+ const result=await fetch('/team/'+kind+'?revision='+rev,{method:kind==='approve'?'PUT':'GET',headers:{Authorization:'Bearer '+token},cache:'no-store'})
+ if(!result.ok)throw Error('Review refused. Verify the revision, independent editor and disclosure requirements.')
+ const value=await result.json()
+ if(rev!==version||revision!==sharedRevision)return
+ if(kind==='summary')saveJSON('approved-counts.json',value)
+ $('report').textContent=JSON.stringify(value,null,2)
+})
 if(location.protocol!=='file:'&&['localhost','127.0.0.1'].includes(location.hostname))fetch('/team/info').then(r=>r.json()).then(d=>{if(d.service==='TraceField')$('teamtab').hidden=false}).catch(()=>{})
 $('logout').onclick=()=>{version=null;token='';$('key').value='';$('report').textContent='';location.reload()}
 for(let action of ['push','pull','log'])$(action).onclick=guarded(async()=>{
@@ -90,7 +102,7 @@ for(let action of ['push','pull','log'])$(action).onclick=guarded(async()=>{
  if(rev!==revision||key!==$('key').value)throw Error('Local state changed. Reload the shared version.')
  if(action==='pull'&&token&&token!==key)throw Error('Open a fresh tab before changing team credentials.')
  if(action==='pull'&&!replace(parse(d),d.mode||'Team case',d.trail))return
- token=key;version=d.version;dirty=false;$('report').textContent='Shared revision '+version;$('notice').textContent='Shared revision '+version
+ token=key;version=d.version;sharedRevision=revision;dirty=false;$('report').textContent='Shared revision '+version+' · '+(d.approvedBy?'Signed off by '+d.approvedBy:'Awaiting independent sign-off');$('notice').textContent='Shared revision '+version
 })
 function languageTools(){
  const area=$('notes')
