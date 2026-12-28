@@ -1,6 +1,12 @@
-# TraceField | OSINT review workbench v0.8
+# TraceField | OSINT review workbench v0.9
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v0.9 Social monitoring and English drafts
+
+Open **Social monitor → Fetch latest** for the public Bluesky example, or choose Mastodon and enter a hashtag. **Watch every 90 s** polls one query while the browser tab is visible. **Try sample** adds a fictional Spanish alert. Use **Translate selected** after choosing an engine. For public text only, MyMemory requires confirmation and sends the text off device. A separate YouTube live listing search needs a restricted key.
+
+See [social review and stream translation](SOCIAL.md) for privacy, offline captions, validation and known gaps. No collection starts automatically. The inbox is temporary. Export it separately before leaving or switching cases.
 
 ## v0.8 Satellite globe, spatial analysis and forensic review
 
@@ -97,7 +103,7 @@ The authenticated GET /team/near?lat=0&lon=0&km=100 returns zero-based event ind
 
 Run npm test for the JavaScript suites. Run python -B -m unittest test_media test_benchmark for five more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
 
-Still outside this release are automated radio ingestion, camera, social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, automated imagery acquisition, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
+Still outside this release are automated radio ingestion, camera, continuous multi-platform social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, automated imagery acquisition, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
 
 ## Radio scanner v0.3
 
