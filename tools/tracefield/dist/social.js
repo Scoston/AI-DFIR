@@ -43,9 +43,16 @@ const Social9=(()=>{
   })
  }
  function merge(old,batch){
-  const keys=new Set(old.map(p=>p.link)),fresh=[]
-  for(const p of batch)if(!keys.has(p.link)){keys.add(p.link);fresh.push(p)}
-  return {fresh,items:fresh.concat(old).slice(0,200)}
+  const O=typeof module!=='undefined'?require('./observations.js'):Observations
+  const latest=new Map(old.map(p=>[p.link,p])),changes=new Map()
+  for(const p of batch){
+   const prior=latest.get(p.link)
+   if(prior&&(O.version(prior)===O.version(p)||Date.parse(prior.collected)>Date.parse(p.collected)))continue
+   const item=prior?{...p,history:[...(prior.history||[]),{text:prior.text,collected:prior.collected,author:prior.author,time:prior.time}].slice(-5)}:p
+   latest.set(p.link,item);changes.set(p.link,item)
+  }
+  const fresh=[...changes.values()].sort((a,b)=>Date.parse(b.collected)-Date.parse(a.collected))
+  return {fresh,items:fresh.concat(old.filter(p=>!changes.has(p.link))).slice(0,200)}
  }
  function event(p,a,b,why){
   if(!String(a).trim()||!String(b).trim()||!Number.isFinite(+a)||!Number.isFinite(+b)||Math.abs(+a)>90||Math.abs(+b)>180||!why.trim())throw Error('Supply valid coordinates and a location rationale, or keep the post in the inbox.')
