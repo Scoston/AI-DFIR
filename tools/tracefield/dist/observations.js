@@ -1,7 +1,7 @@
 'use strict'
 const Observations=(()=>{
  const clean=p=>{
-  if(!p||!['Bluesky','Mastodon','X','Training','Facebook','Instagram','TikTok','Other'].includes(p.type)||
+  if(!p||!['Telegram','Bluesky','Mastodon','X','Training','Facebook','Instagram','TikTok','Other'].includes(p.type)||
    !['Video','Post','Image','Live listing'].includes(p.kind)||!['author','text','link','time','collected'].every(k=>typeof p[k]==='string'&&p[k].length<=20000)||
    !p.author.trim()||![p.time,p.collected].every(s=>/T.*(Z|[+-]\d\d:\d\d)$/.test(s)&&Number.isFinite(Date.parse(s))))throw Error('Invalid post fields or timestamp. See setup guide.')
   const link=new URL(p.link)
