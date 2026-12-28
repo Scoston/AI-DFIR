@@ -1,6 +1,14 @@
-# TraceField | OSINT review workbench v0.5
+# TraceField | OSINT review workbench v0.6
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v0.6 Case desk
+
+In **Link analysis**, choose **Find shortest path**. Set **Effective on** to June 14, 2026, then June 15. The ferry suspension link ends on June 14. Unknown bounds are allowed by default. Turn on **Require both dates** for a stricter review. **Export path JSON** contains unmasked evidence, IDs, merge rationale and filter settings.
+
+Open **Case desk** to edit dates and citations, reconcile identities, compare effective dates, inspect communities, weigh competing explanations, prepare blind assessments and assign review tasks. Save changes within each panel before switching. Export case before closing the browser. See the [design, study protocol and limitations](DESIGN.md).
+
+**Team pilot** uses the existing separate loopback service. Save a shared case and load it with a different editor identity. That editor can sign off the exact loaded revision. Saving another revision resets approval. Approved counts require both authenticated sign-off and the disclosure checks in Case controls. Local summaries are separate and use typed names. The public deployment has no shared case database.
 
 Use the synthetic harbor exercise to compare three reports. The ferry desk cites the port bulletin. The swell advisory comes from a separate desk and provides context, not proof of the closure. Change the radius to 75 km and see which report remains. The original source field is analyst supplied, defaults to the source label, and compares trimmed, lowercased strings. Unique labels are not proof of independent observations.
 
@@ -72,7 +80,7 @@ The authenticated GET /team/near?lat=0&lon=0&km=100 returns zero-based event ind
 
 ## Validation and limits
 
-Run npm test for 94 checks. Run python -B -m unittest test_media test_benchmark for four more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
+Run npm test for the JavaScript suites. Run python -B -m unittest test_media test_benchmark for four more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
 
 Still outside this release are automated radio ingestion, camera, social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, automated imagery acquisition, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
 
