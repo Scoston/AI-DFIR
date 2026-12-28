@@ -81,7 +81,15 @@ function transcript(a,b){
  x.forEach((v,i)=>{let next=[i+1];y.forEach((w,j)=>next.push(Math.min(next[j]+1,row[j+1]+1,row[j]+Number(v!==w))));row=next})
  return {words:x.length,edits:row.at(-1),wer:row.at(-1)/x.length}
 }
-function report(rows,mask=true,extra=[]){
+function report(rows,mask=true,extra=[],identityScope=rows){
+ if(mask){
+  const names=new Set(extra)
+  for(const r of identityScope)for(const c of r.links||[])for(const n of [c.from,c.to])if(n?.type==='Person'){
+   if(n.label)names.add(n.label)
+   if(n.alias)names.add(n.alias)
+  }
+  extra=[...names].sort((a,b)=>b.length-a.length)
+ }
  const {scores,issues,groups}=analyze(rows)
  let clean=v=>mask?redact(String(v),extra):String(v)
  let lines=['TraceField | Investigation report',new Date().toISOString(),mask?'Masked draft · check manually before release':'Full draft · contains case information',rows.length+' reports / '+groups.size+' origin labels','', 'Findings and review priorities']
@@ -95,7 +103,7 @@ function report(rows,mask=true,extra=[]){
  if(rows.some(r=>r.links?.length)){
   lines.push('',mask?'Relationship details withheld. Review free text for names.':'Relationship ledger including withdrawn claims. Status is analyst supplied.')
   if(!mask)rows.forEach((r,i)=>{for(const x of r.links||[]){
-   if(label(x.from)&&label(x.to))lines.push('[E'+(i+1)+'] '+x.state+' | '+label(x.from)+' — '+x.verb+' → '+label(x.to)+' | '+x.basis)
+   if(label(x.from)&&label(x.to))lines.push('[E'+(i+1)+'] '+x.state+' | '+label(x.from)+' — '+x.verb+' → '+label(x.to)+' | '+x.basis+' | '+(x.locator||'No pinpoint citation')+' | '+(x.start||'?')+' to '+(x.end||'?'))
   }})
  }
  return lines.join('\n')
