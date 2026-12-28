@@ -130,6 +130,8 @@ function add(batch){
  if(auto)for(const p of fresh)enqueue(p)
  return fresh.length
 }
+window.inbox11=()=>items
+window.receive11=batch=>{generation++;stop();disable();say('status','Watch and incoming translation off after import.');return add(batch)}
 async function fetchPosts(){
  if(controller)return
  const job=controller=new AbortController(),type=val('provider')
@@ -271,7 +273,7 @@ $('mic9').onclick=async()=>{
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()})
 window.resetSocial9=$('clear9').onclick=()=>{
- generation++;for(const id of ['alert10','root10','file10'])$(id).value='';$('result10').textContent='';disconnect();stop();stopMic();disable();items=[];select(null)
+ window.clear11?.();generation++;for(const id of ['alert10','root10','file10'])$(id).value='';$('result10').textContent='';disconnect();stop();stopMic();disable();items=[];select(null)
  for(const id of ['key','raw','filter'])$(id+'9').value=''
  $('filmOnly9').checked=false;say('captions','');provider();say('status','Inbox cleared. Watch off.')
 }
