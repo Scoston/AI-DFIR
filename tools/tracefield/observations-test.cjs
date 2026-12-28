@@ -1,0 +1,33 @@
+const a=require('node:assert/strict'),O=require('./dist/observations.js'),S=require('./dist/social.js'),C=require('./collector.cjs')
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path')
+;(async()=>{
+const t='2026-01-01T00:00:00Z',p=O.clean({type:'Mastodon',author:'a',time:t,collected:t,kind:'Post',language:'en',text:'The port has closed for the evening.',link:'https://example.org/a'})
+a.throws(()=>O.clean({...p,link:'data:text/plain,test'}))
+a.throws(()=>O.clean({...p,time:'invalid'}))
+const q={...p,author:'b',type:'Bluesky',link:'https://example.org/b',text:p.text+' https://example.org'}
+const r=O.review([p,q],'PORT')
+a.equal(r.clusters.length,1);a.equal(r.hits,2);a.equal(r.accounts,2)
+const newer={...p,text:'Reopened',collected:'2026-01-01T01:00:00Z'}
+a.equal(S.merge([p],[newer]).items[0].history[0].text,p.text)
+a.equal(S.merge([newer],[p]).fresh.length,0)
+const many=Array.from({length:210},(_,i)=>({...p,link:p.link+i,collected:new Date(i*1000).toISOString()}))
+a.equal(S.merge([],many).items[0].link,p.link+'209')
+const x=C.xPosts({data:[{id:'456',author_id:'123',created_at:t,text:'News',attachments:{media_keys:['k']}}],includes:{media:[{media_key:'k',type:'video'}]}})
+a.equal(x[0].kind,'Video');a.equal(x[0].link,'https://x.com/i/web/status/456')
+a.deepEqual(C.xPosts({meta:{result_count:0}}),[])
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'observations-')),file=path.join(tmp,'test.jsonl')
+try{
+ const first=await C.write(file,[p,p],'port')
+ a.equal(first.added,1);a.equal(first.hits,1)
+ const last=await C.write(file,[p,newer],'port')
+ a.equal(last.added,1)
+ const log=fs.readFileSync(file,'utf8').trim().split('\n').map(l=>JSON.parse(l))
+ a.equal((await O.verify(log,last.head)).posts.length,2)
+ await a.rejects(O.verify(log.slice(0,1),last.head))
+ await a.rejects(O.verify(log.slice().reverse()))
+ log[0].data.text='Changed';await a.rejects(O.verify(log))
+}finally{fs.rmSync(tmp,{recursive:true})}
+a.deepEqual(O.tile(28.5,-80.7,'2024-01-01',7).bounds,[-81,27,-78.75,29.25])
+a.throws(()=>O.tile(91,1,t,6));a.throws(()=>O.tile(0,1,'2023-02-29',6))
+console.log('Observation revisions, summary, X adapter, collector, digest and NASA checks passed')
+})()
