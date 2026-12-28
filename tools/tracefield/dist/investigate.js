@@ -114,6 +114,12 @@ listen('refs',async e=>{
  }
  if(n!==refId)return
  put('refResult',hits.length+' usable references of '+files.length+'. Check the scene manually before selecting.')
+ const estimate=Atlas.candidate(hits)
+ if(estimate){
+  const info=document.createElement('p')
+  info.textContent='Three-neighbor candidate · '+coords(estimate.g)+' · '+estimate.f.name+'. Verify independently. No GPS inferred beyond the reference set.'
+  $('refResult7').append(info)
+ }
  for(const h of hits.sort((a,b)=>a.diff.order-b.diff.order).slice(0,5)){
   const button=document.createElement('button')
   button.textContent=h.f.name+' · '+coords(h.g)+' · '+(h.sha===photo.asset.sha256?'identical file':h.diff.count+'/64 bits differ · brightness gap '+h.diff.gray.toFixed(1)+'/255')+' · Use candidate'
@@ -148,15 +154,15 @@ function comparison(){return shown.find(r=>r.uid===val('event'))}
 function explain(){
  const r=comparison()
  if(!r){put('explain','');return}
- const hints=M.flags(val('quote'),r)
+ const hints=[...new Set([...M.flags(val('quote'),r),...Atlas.evidence(val('quote'),r)])]
  if(video&&r.media.some(m=>m.sha256===video.asset.sha256))hints.unshift('Same video digest in this record. Check source independence.')
  $('explain7').innerHTML='<div class=msg7>'+esc(r.origin)+' · '+esc(stamp(r))+' UTC<br>'+esc(r.note.slice(0,800))+'</div><p>'+esc(hints.join(' · ')||'No simple wording flags. Check context manually.')+'</p>'
 }
 function rank(){
  need(val('quote'),'Enter or select a statement first.')
- const base={title:val('quote'),note:''}
- const matches=Studio.suggest([base,...shown],base)
- put('match',matches.length?'TF-IDF text similarity · select a report. Scores describe word overlap only.':'No shared terms. Choose a report manually or adjust Explorer filters.')
+ const base={title:Atlas.canonical(val('quote')),note:''}
+ const matches=Studio.suggest([base,...shown.map(r=>({original:r,title:Atlas.canonical(r.title),note:Atlas.canonical(r.note.slice(0,4000))}))],base).map(v=>({...v,q:v.q.original}))
+ put('match',matches.length?'TF-IDF with limited English, Spanish, French and Portuguese term matching · select a report. Scores describe word overlap only.':'No shared terms. Choose a report manually or adjust Explorer filters.')
  for(const {q,score,shared} of matches){
   const btn=document.createElement('button')
   btn.textContent=q.title+' · '+score.toFixed(3)+' · '+shared.slice(0,6).join(', ')
