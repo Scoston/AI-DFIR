@@ -13,6 +13,7 @@ function switchPanel(name){
  refreshPanel()
 }
 function refreshPanel(){
+ if(panel==='research11')window.timeline11?.()
  if(panel==='sky8')window.openSky8?.()
  if(panel==='geo8')window.viewGeo8?.()
  if(panel==='radio')window.drawRadio?.()
@@ -88,19 +89,24 @@ function audioControls(m,el,samples,rate){
  let times=impulses(samples,rate),p=document.createElement('p');p.textContent=times.length+' candidate audio transients · first 30 shown. These are amplitude changes, not firearm or caliber identification.';m.append(p)
  for(let t of times.slice(0,30))control(m,t.toFixed(2)+' s',()=>{el.pause();el.currentTime=t})
 }
-let version=null,token='',sharedRevision=null
+let version=null,token='',sharedRevision=null,gateway11=false
+function workspaceHeaders(key){return gateway11?{'X-TraceField':'workspace'}:{Authorization:'Bearer '+key}}
 for(const kind of ['approve','summary'])$(kind+'6').onclick=guarded(async()=>{
  if(!token||token!==$('key').value||revision!==sharedRevision||dirty)throw Error('Load the current shared revision first.')
  const rev=version
  if(kind==='approve'&&!confirm('Record your peer sign-off on shared revision '+rev+'?'))return
- const result=await fetch('/team/'+kind+'?revision='+rev,{method:kind==='approve'?'PUT':'GET',headers:{Authorization:'Bearer '+token},cache:'no-store'})
+ const result=await fetch('/team/'+kind+'?revision='+rev,{method:kind==='approve'?'PUT':'GET',headers:workspaceHeaders(token),cache:'no-store'})
  if(!result.ok)throw Error('Review refused. Verify the revision, independent editor and disclosure requirements.')
  const value=await result.json()
  if(rev!==version||revision!==sharedRevision)return
  if(kind==='summary')saveJSON('approved-counts.json',value)
  $('report').textContent=JSON.stringify(value,null,2)
 })
-if(location.protocol!=='file:'&&['localhost','127.0.0.1'].includes(location.hostname))fetch('/team/info').then(r=>r.json()).then(d=>{if(d.service==='TraceField')$('teamtab').hidden=false}).catch(()=>{})
+if(location.protocol!=='file:'&&(['localhost','127.0.0.1'].includes(location.hostname)||location.pathname==='/team-workspace'))fetch('/team/info').then(r=>r.json()).then(d=>{
+ if(d.service!=='TraceField')return
+ $('teamtab').hidden=false;gateway11=!!d.gateway
+ if(gateway11){$('key').value='gateway';$('key').parentElement.hidden=true;$('logout').textContent='Clear local workspace'}
+}).catch(()=>{})
 $('logout').onclick=()=>{version=null;token='';$('key').value='';$('report').textContent='';location.reload()}
 for(let action of ['push','pull','log'])$(action).onclick=guarded(async()=>{
  let key=$('key').value
@@ -108,7 +114,7 @@ for(let action of ['push','pull','log'])$(action).onclick=guarded(async()=>{
  if(action==='push'&&(version===null||token!==key))throw Error('Load a team case with this token first.')
  if(action==='push'&&!confirm('Upload all case metadata, notes and digests to the team server?'))return
  let rev=revision
- let res=await fetch(action==='log'?'/team/log':'/team/case',{method:action==='push'?'PUT':'GET',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:action==='push'?JSON.stringify({version,events:rows,mode,trail}):undefined,cache:'no-store'})
+ let res=await fetch(action==='log'?'/team/log':'/team/case',{method:action==='push'?'PUT':'GET',headers:{...workspaceHeaders(key),'Content-Type':'application/json'},body:action==='push'?JSON.stringify({version,events:rows,mode,trail}):undefined,cache:'no-store'})
  if(!res.ok)throw Error('Team server returned '+res.status+(res.status===409?' · Reload before saving.':''))
  let d=await res.json()
  if(action==='log'){$('report').textContent=JSON.stringify(d,null,2);return}
