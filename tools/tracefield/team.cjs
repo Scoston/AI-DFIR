@@ -3,13 +3,16 @@ const http=require('node:http'),fs=require('node:fs'),crypto=require('node:crypt
 const {PGlite}=require('@electric-sql/pglite')
 const {postgis}=require('@electric-sql/pglite-postgis')
 const digest=v=>crypto.createHash('sha256').update(v).digest()
-async function start(users,dir,port,authenticate){
+async function start(users,dir,port,authenticate,options={}){
+ const {origin,days}=options
+ if(origin&&(!authenticate||new URL(origin).origin!==origin||!origin.startsWith('https://')))throw Error('Gateway mode requires HTTPS origin and token verification.')
  if(!users.length&&!authenticate||users.some(u=>!Number.isInteger(u.caseId??1)||(u.caseId??1)<1||(u.caseId??1)>2147483647||!u.name||!['reader','editor','auditor'].includes(u.role)||!/^\w{32,128}$/.test(u.token))||new Set(users.map(u=>u.token)).size!==users.length)throw Error('Configure unique user tokens and roles.')
  const db=new PGlite(dir,{extensions:{postgis}})
  await db.exec(`
  CREATE EXTENSION IF NOT EXISTS postgis;
  CREATE TABLE IF NOT EXISTS workspace (id int PRIMARY KEY, version int, data jsonb);
  INSERT INTO workspace VALUES (1,0,'{"events":[],"mode":"Team case"}') ON CONFLICT DO NOTHING;
+ ALTER TABLE workspace ADD COLUMN IF NOT EXISTS saved_at timestamptz;
  ALTER TABLE workspace ADD COLUMN IF NOT EXISTS saved_by text;
  ALTER TABLE workspace ADD COLUMN IF NOT EXISTS approved_by text;
  CREATE TABLE IF NOT EXISTS points (idx int primary key, point geography(Point,4326));
@@ -20,6 +23,8 @@ async function start(users,dir,port,authenticate){
  ALTER TABLE points DROP CONSTRAINT IF EXISTS points_pkey;
  ALTER TABLE points ADD PRIMARY KEY (case_id,idx);
  `)
+ const sweep=()=>require('./retention.cjs').sweep(db,days)
+ if(days)await sweep()
  const app=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store')
   res.setHeader('X-Content-Type-Options','nosniff')
@@ -28,15 +33,19 @@ async function start(users,dir,port,authenticate){
   try{
    let current=app.address().port
    if(!['localhost:'+current,'127.0.0.1:'+current].includes(req.headers.host))return send(403)
-   if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return send(403)
+   if(origin){
+    if(req.headers.origin&&req.headers.origin!==origin||req.method!=='GET'&&req.headers.origin!==origin)return send(403)
+   }else if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return send(403)
    const url=new URL(req.url,'http://localhost'),p=url.pathname
-   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/exifr.js','/training.js','/verify-media.js','/investigate.js','/globe.js','/atlas.js','/spatial.js','/forensics.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js','/observations.js','/monitor.js','/social.js','/setup.js'].includes(p)){
+   if(origin&&p==='/team-workspace'&&req.method==='GET'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(fs.readFileSync(__dirname+'/dist/index.html'))}
+   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/exifr.js','/training.js','/verify-media.js','/investigate.js','/globe.js','/atlas.js','/spatial.js','/forensics.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js','/observations.js','/monitor.js','/social.js','/setup.js','/sources.js','/research.js'].includes(p)){
     res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':'text/html; charset=utf-8')
     return res.end(fs.readFileSync(__dirname+'/dist'+(p==='/'?'/index.html':p)))
    }
-   if(p==='/team/info')return send(200,{service:'TraceField'})
-   let u=authenticate?await authenticate(req.headers.authorization):users.find(user=>crypto.timingSafeEqual(digest('Bearer '+user.token),digest(req.headers.authorization||'')))
+   if(p==='/team/info')return send(200,{service:'TraceField',gateway:!!origin})
+   let u=authenticate?await authenticate(origin?'Bearer '+(req.headers['x-forwarded-access-token']||''):req.headers.authorization):users.find(user=>crypto.timingSafeEqual(digest('Bearer '+user.token),digest(req.headers.authorization||'')))
    if(!u)return send(401)
+   if(origin&&req.headers['x-tracefield']!=='workspace')return send(403)
    const cid=u.caseId??1
    await db.query(`INSERT INTO workspace VALUES ($1,0,'{"events":[],"mode":"Team case"}') ON CONFLICT DO NOTHING`,[cid])
    const log=(tx,act,rev)=>tx.query('INSERT INTO audit(actor,action,revision,case_id) VALUES($1,$2,$3,$4)',[u.name,act,rev,cid])
@@ -92,7 +101,8 @@ async function start(users,dir,port,authenticate){
     events.forEach((e,i)=>{if(e.project)e.project=checked[i].project})
    }catch{return send(400)}
    let updated=await db.transaction(async tx=>{
-    let r=await tx.query('UPDATE workspace SET version=version+1,data=$1,saved_by=$4,approved_by=NULL WHERE id=$3 AND version=$2 RETURNING version',[JSON.stringify({events,mode,trail}),version,cid,u.name])
+    if(days){const existing=(await tx.query("SELECT data FROM workspace WHERE id=$1",[cid])).rows[0];if(existing.data.events.some(e=>e.project?.hold))return false}
+    let r=await tx.query('UPDATE workspace SET saved_at=now(),version=version+1,data=$1,saved_by=$4,approved_by=NULL WHERE id=$3 AND version=$2 RETURNING version',[JSON.stringify({events,mode,trail}),version,cid,u.name])
     if(!r.rows.length)return false
     await tx.query('DELETE FROM points WHERE case_id=$1',[cid])
     await tx.query("INSERT INTO points(idx,point,case_id) SELECT ord-1,ST_SetSRID(ST_MakePoint((v->>'lon')::float8,(v->>'lat')::float8),4326)::geography,$2 FROM jsonb_array_elements($1::jsonb) WITH ORDINALITY t(v,ord)",[JSON.stringify(events),cid])
@@ -102,7 +112,11 @@ async function start(users,dir,port,authenticate){
   }catch(err){send(err instanceof SyntaxError?400:500)}
  })
  await new Promise((resolve,reject)=>app.once('error',reject).listen(port,'127.0.0.1',resolve))
+ if(days){
+  const timer=setInterval(()=>sweep().catch(()=>console.error('Retention sweep failed. Inspect database.')),3600000)
+  timer.unref();app.once('close',()=>clearInterval(timer))
+ }
  return {app,db}
 }
 module.exports=start
-if(require.main===module)start(JSON.parse(process.env.TRACE_USERS||'[]'),process.env.TRACE_DB||require('node:os').homedir()+'/.tracefield-db',8080,process.env.TRACE_OIDC?require('./identity.cjs')(JSON.parse(process.env.TRACE_OIDC)):null).then(()=>console.log('http://127.0.0.1:8080'))
+if(require.main===module)start(JSON.parse(process.env.TRACE_USERS||'[]'),process.env.TRACE_DB||require('node:os').homedir()+'/.tracefield-db',8080,process.env.TRACE_OIDC?require('./identity.cjs')(JSON.parse(process.env.TRACE_OIDC)):null,{origin:process.env.TRACE_GATEWAY_ORIGIN,days:Number(process.env.TRACE_RETENTION_DAYS||0)}).then(()=>console.log('http://127.0.0.1:8080'))
