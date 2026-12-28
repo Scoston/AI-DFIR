@@ -19,7 +19,9 @@ async function get(type,q){
  return x?xPosts(data):S.parse(type,data)
 }
 async function write(path,posts,term){
+ if(fs.existsSync(path)&&fs.statSync(path).size>10000000)throw Error('Oversized collector log. Use a new log.')
  const raw=fs.existsSync(path)?fs.readFileSync(path,'utf8'):''
+
  if(raw&&!raw.endsWith('\n'))throw Error('Incomplete log. Preserve and inspect before continuing.')
  const log=raw?raw.trim().split('\n').map(s=>JSON.parse(s)):[]
  const prev=log.length?await O.verify(log):{head:'',posts:[]}
