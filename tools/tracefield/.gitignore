@@ -5,3 +5,6 @@ node_modules/
 *.jsonl
 .venv/
 __pycache__/
+*.jsonl.cursor*
+*.cursor
+*.health.json
