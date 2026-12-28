@@ -24,7 +24,7 @@ async function start(users,dir,port){
    if(!['localhost:'+current,'127.0.0.1:'+current].includes(req.headers.host))return send(403)
    if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return send(403)
    const url=new URL(req.url,'http://localhost'),p=url.pathname
-   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js'].includes(p)){
+   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/radio.js','/sample.js'].includes(p)){
     res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':'text/html; charset=utf-8')
     return res.end(fs.readFileSync(__dirname+'/dist'+(p==='/'?'/index.html':p)))
    }
