@@ -1,5 +1,7 @@
 # Social monitor | TraceField 0.9
 
+
+**v0.10 update.** See [the setup guide](SETUP.md) for the optional background collector, X recent search and authorized file imports. The current inbox tracks up to five earlier versions of changed items. The remainder of this page records the v0.9 release.
 ## Critical review
 
 The earlier version could review imported media and translate a recording offline. An investigator still had to find every social post elsewhere. The highest-risk mistake was treating the time and location of a post as the time and location of the underlying event. The new inbox separates discovery from case evidence. A second risk is circular reporting. Five posts can point to one video.
