@@ -23,7 +23,7 @@ $('setup10').innerHTML=`<div class=row><h2>Setup & access</h2><span class=push>$
 <button id=social10>Open social monitor</button><h2>Optional tools</h2>
 <p>Historical imagery · NASA GIBS, no key. Select an event, then open the Media lab.</p>
 <button id=media10>Open Media lab</button>
-<p>Background collection · run the Node companion on your own host. X requires a developer token and may incur charges. Facebook, Instagram and TikTok use authorized file import only.</p>
+<p>Background collection · run the Node companion on your own host. X requires a developer token and may incur charges. Facebook, Instagram and TikTok adapters require approved provider access.</p>
 <p>Offline media · FFmpeg, Tesseract, C2PA and Whisper. See the ${link(guide,'setup and troubleshooting guide')}.</p></article></div>`
 $('yt10').onclick=()=>{switchPanel('social9');$('provider9').value='YouTube';$('provider9').onchange();$('key9').focus()}
 $('social10').onclick=()=>switchPanel('social9')
