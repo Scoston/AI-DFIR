@@ -1,6 +1,7 @@
 'use strict'
 let panel='map'
 function switchPanel(name){
+ if(panel==='lab'&&name!=='lab')window.stopAV8?.()
  if(panel==='video7'&&name!=='video7')$('player7').pause()
  if(panel==="radio"&&name!=="radio")$("player").pause()
  window.pauseReplay?.();panel=name
@@ -11,6 +12,8 @@ function switchPanel(name){
  refreshPanel()
 }
 function refreshPanel(){
+ if(panel==='sky8')window.openSky8?.()
+ if(panel==='geo8')window.viewGeo8?.()
  if(panel==='radio')window.drawRadio?.()
  if(panel==='brief'){$('reportPreview').textContent='';briefing()}
  if(panel==='reviewLab')window.reviewCase?.()
@@ -24,8 +27,15 @@ function refreshPanel(){
 }
 $('tabs').onclick=e=>{if(e.target.dataset.view)switchPanel(e.target.dataset.view)}
 $('nodes').onclick=e=>{if(e.target.dataset.row!=null){switchPanel('map');choose(shown[+e.target.dataset.row])}}
+function reviewExport8(name){
+ const cfg=rows.find(r=>r.project)?.project
+ const people=new Set(rows.flatMap(r=>r.links.flatMap(x=>[x.from,x.to])).filter(n=>n.type==='Person').map(n=>n.id))
+ const msg=[name,'Case classification · '+(cfg?.level||'Restricted'),rows.length+' events with coordinates · '+people.size+' person IDs · '+rows.reduce((n,r)=>n+r.media.length,0)+' file references',cfg?.hold?'Preservation hold is active. Retain originals.':'','Review the destination, precise locations, notes, identifiers, recorded media and any private answer keys. Export only if authorized.'].filter(Boolean).join('\n')
+ return confirm(msg)
+}
 function saveJSON(name,data){
- let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),15000)
+ if(!reviewExport8(name))return false
+ let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),15000);return true
 }
 $('stix').onclick=()=>{if(shown.length)saveJSON('tracefield-stix.json',bundle(shown));else $('notice').textContent='No events to export.'}
 $('geo').onclick=()=>saveJSON('tracefield.geojson',{type:'FeatureCollection',features:shown.map(({lat,lon,links,project,...properties})=>({type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties}))})
@@ -70,7 +80,7 @@ function mediaControls(m,el,r,file){
  control(m,'Save unfiltered frame',()=>{
  if(!el.videoWidth)throw Error('Wait for the video to load.')
  el.pause();let c=document.createElement('canvas');c.width=el.videoWidth;c.height=el.videoHeight;c.getContext('2d').drawImage(el,0,0)
- let a=document.createElement('a');a.href=c.toDataURL();a.download='frame-'+el.currentTime.toFixed(3)+'s.png';a.click();change('Derived frame at '+el.currentTime.toFixed(3)+'s from '+file.name)
+ if(!reviewExport8('Video frame'))return;let a=document.createElement('a');a.href=c.toDataURL();a.download='frame-'+el.currentTime.toFixed(3)+'s.png';a.click();change('Derived frame at '+el.currentTime.toFixed(3)+'s from '+file.name)
  })
 }
 function audioControls(m,el,samples,rate){
@@ -140,7 +150,7 @@ function briefing(){
  const literal=v=>String(v).replace(/[\r\n]+/g,' ').replace(/[^\p{L}\p{N}\s.,:·-]/gu,c=>'\\'+c)
  $('briefing').onclick=()=>{
  const result=['# TraceField review',literal(mode),new Date().toISOString(),...stats.map(([k,v])=>'- '+k+' — '+v),'## Events',...shown.flatMap(r=>['### '+literal(r.title),stamp(r)+' UTC · '+r.review+' · '+r.lat+', '+r.lon,'Source — '+literal(r.source),'Origin — '+literal(r.origin),literal(r.note),...r.media.map(m=>literal(m.name)+' · SHA-256 '+literal(m.sha256))])]
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result.join('\n\n')],{type:'text/markdown'}));a.download='Review.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
+ if(!reviewExport8('Review.md'))return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result.join('\n\n')],{type:'text/markdown'}));a.download='Review.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
  }
  $('draft').onclick=guarded(async()=>{
  let snapshot=shown
