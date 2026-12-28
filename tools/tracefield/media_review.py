@@ -37,6 +37,30 @@ def review(path, folder):
         run(*ff, '-map', '0:v:0', '-vf',
             'trim=duration=60,fps=1/5:start_time=0:round=up,scale=320:-2',
             '-frames:v', '12', folder/'frame-%02d.png')
+    # Independently check decoded frame timing and detect sustained uniform signals.
+    checks = {}
+    for stream, filters, keys in [
+        ('audio', 'silencedetect=noise=-50dB:d=0.5', ('silence_start:', 'silence_end:')),
+        ('video', 'freezedetect=n=-50dB:d=0.5,blackdetect=d=0.5', ('freeze_start:', 'freeze_end:', 'black_start:'))
+    ]:
+        if stream not in kinds:
+            continue
+        prefix = stream[0]
+        proc = subprocess.run([*map(str,ff), '-loglevel','info','-map','0:'+prefix+':0','-t','60',
+                               '-'+prefix+'f',filters,'-f','null','-'], stdin=subprocess.DEVNULL,
+                              capture_output=True, text=True, check=True)
+        checks[stream] = [line[:300] for line in proc.stderr.splitlines() if any(k in line for k in keys)][:200]
+        timing = json.loads(run('ffprobe', *args, '-read_intervals','%+60','-select_streams',prefix+':0',
+                                '-show_entries','frame=best_effort_timestamp_time','-of','json'))
+        times = [float(x['best_effort_timestamp_time']) for x in timing['frames'] if 'best_effort_timestamp_time' in x]
+        if len(times)>1:
+            import statistics
+            gaps = [b-a for a,b in zip(times,times[1:])]
+            median = statistics.median(gaps)
+            checks[stream+'_timing'] = {'frames':len(times), 'median_step_s':median,
+                    'review_positions_s':[times[i] for i,g in enumerate(gaps) if g<=0 or g>3*median][:200]}
+    info['continuity'] = checks
+    info['interpretation'] = 'Review flags can reflect ordinary pauses, still scenes, compression or variable frame rate. No determination of manipulation.'
     info['derivatives'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                            for p in folder.iterdir() if p.is_file()}
     (folder/'manifest.json').write_text(json.dumps(info, indent=2), encoding='utf8')
