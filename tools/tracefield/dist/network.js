@@ -1,5 +1,6 @@
 'use strict'
 const Net=(()=>{
+ const S=typeof module!=='undefined'?require('./studio.js'):Studio
  const types=['Person','Organization','Place','Asset','Account','Document','Other']
  const states=['Proposed','Supported','Disputed','Withdrawn']
  const id=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(v)
@@ -17,12 +18,12 @@ const Net=(()=>{
   if(!id(x.id)||!states.includes(x.state))throw Error('Invalid link ID or status.')
   const from=endpoint(x.from),to=endpoint(x.to)
   if(from.id===to.id&&from.type===to.type)throw Error('Select two different nodes.')
-  return {id:x.id,from,to,verb:str(x.verb,60),basis:str(x.basis,500),state:x.state}
+  return {...S.detail(x),id:x.id,from,to,verb:str(x.verb,60),basis:str(x.basis,500),state:x.state}
  }
  function normalize(r){
   if(r.links!=null&&(!Array.isArray(r.links)||r.links.length>100))throw Error('Maximum 100 relationships per event.')
   if(r.uid!=null&&!id(r.uid))throw Error('Invalid event ID.')
-  return {uid:r.uid||crypto.randomUUID(),links:(r.links||[]).map(claim)}
+  return {...(r.project?{project:r.project}:{}),uid:r.uid||crypto.randomUUID(),links:(r.links||[]).map(claim)}
  }
  function validate(rows){
   let ids=new Set(),links=new Set(),identities=new Map()
@@ -40,11 +41,14 @@ const Net=(()=>{
    }
   }
   for(const r of rows)for(const e of r.links)for(const n of [e.from,e.to])if(n.type==='Event'&&!ids.has(n.id))throw Error('Relationship refers to an event outside the case.')
+  const projects=rows.filter(r=>r.project)
+  if(projects.length>1)throw Error('Import managed cases separately.')
+  if(projects.length)projects[0].project=S.settings(projects[0].project,rows)
   return rows
  }
  const norm=v=>v.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')
  const key=n=>(n.type==='Event'?'e:':'n:')+n.id
- function build(rows,{origins=true,files=true,policy='working',omit=''}={}){
+ function build(rows,{origins=true,files=true,policy='working',omit='',date='',strict=false,aliases=S.aliases(rows,rows.find(r=>r.project)?.project)}={}){
   const nodes=new Map(),edges=[],adj=new Map()
   const add=(k,type,label,extra={})=>{if(!nodes.has(k)){nodes.set(k,{k,type,label,...extra});adj.set(k,new Map())}return k}
   const join=(a,b,verb,r,state,basis,id)=>{
@@ -68,11 +72,14 @@ const Net=(()=>{
    }
    if(files)for(const f of r.media)if(/^[a-f0-9]{64}$/i.test(f.sha256))join(ev,add('h:'+f.sha256.toLowerCase(),'File',f.name||'File',{hash:f.sha256}),'contains',r,'Recorded',f.sha256)
    for(const x of r.links){
+    if(!S.active(x,date,strict))continue
     if(x.state==='Withdrawn'||(policy==='supported'&&x.state!=='Supported')||(policy==='working'&&x.state==='Disputed'))continue
-    const pair=[x.from,x.to]
+    const pair=[x.from,x.to].map(n=>n.type==='Event'?n:aliases.get(n.id)||n)
+    if(key(pair[0])===key(pair[1]))continue
     if(pair.some(n=>n.type==='Event'&&!nodes.has(key(n))))continue
     for(const n of pair)if(n.type!=='Event')add(key(n),n.type,n.label,{entity:n})
-    join(key(x.from),key(x.to),x.verb,r,x.state,x.basis,x.id)
+    join(key(pair[0]),key(pair[1]),x.verb,r,x.state,x.basis,x.id)
+    Object.assign(edges.at(-1),S.detail(x))
    }
   }
   const components=[],seen=new Set()
@@ -127,6 +134,12 @@ const Net=(()=>{
   link(b,agency,'issued',ref(b),'Advisory names the weather office.')
   link(b,ref(b),'covers',port,'Area of the swell advisory.')
   link(b,ref(b),'caused',ref(a),'No cause stated in the closure bulletin.','Disputed')
+  a.note='Bulletin 14 announces a harbor closure at Quay 7 on June 14 and 15. Signed M. Vale.'
+  b.note='Bay Weather Office issued a swell advisory covering Quay 7. Observer roster lists Mira Vale.'
+  c.note='Blue Quay Transit operates Ferry 12. The June 14 ferry suspension notice cites Bulletin 14.'
+  Object.assign(a.links[2],{start:'2026-06-14',end:'2026-06-15',locator:'Bulletin 14 · page 1, paragraph 2'})
+  Object.assign(c.links[1],{start:'2026-06-14',end:'2026-06-14',locator:'Ferry notice · page 1'})
+  Object.assign(c.links[0],{start:'2026-01-01',end:'2026-12-31',locator:'Fleet register · row 12'})
   return rows
  }
  return {types,states,normalize,validate,claim,build,path,walk,split,norm,key,demo}
