@@ -71,6 +71,7 @@ function previewText(){
 $('previewReport').onclick=previewText
 $('extraMask').oninput=$('mask').onchange=()=>$('reportPreview').textContent=''
 function downloadBlob(blob,name){
+ if(!reviewExport8(name))return
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
 }
 $('downloadReport').onclick=()=>downloadBlob(new Blob([previewText()],{type:'text/plain'}),'TraceField-cited.txt')
@@ -82,7 +83,7 @@ $('seal').onclick=guarded(async()=>{
  const data=structuredClone({trail,events:rows,mode,exported:new Date().toISOString()}),rev=revision
  const evidence=await TF.seal(data)
  if(rev!==revision)throw Error('Case changed. Seal again.')
- saveJSON('TraceField-sealed.json',{format:'TF-seal-1',data,...evidence})
+ if(!saveJSON('TraceField-sealed.json',{format:'TF-seal-1',data,...evidence}))return
  $('rootHash').textContent='Retain independently · SHA-256\n'+evidence.root
  refreshPanel()
 })
@@ -106,6 +107,7 @@ async function raster(id){
  }finally{bitmap.close()}
 }
 function compareImages(a,b){
+ $('overlap8').textContent=''
  if(a.width!==b.width||a.height!==b.height)throw Error('Match dimensions and alignment before comparing.')
  const {width:w,height:h}=a,pixels=c=>c.getContext('2d').getImageData(0,0,w,h).data
  const out=TF.diffs(pixels(a),pixels(b),+$('threshold').value)
@@ -114,6 +116,24 @@ function compareImages(a,b){
  $('changeResult').textContent=out.changed.toLocaleString()+' / '+out.total.toLocaleString()+' pixels changed ('+(100*out.changed/out.total).toFixed(2)+'%). Red marks differences, not inferred damage.'
  $('saveMap').hidden=false
 }
+$('align8').onclick=guarded(async()=>{
+ const bounds=id=>{
+  const t=$(id).value.split(',')
+  if(t.length!==4||t.some(x=>!x.trim()))throw Error('Enter four bounds.')
+  const [west,south,east,north]=t.map(Number);return {west,south,east,north}
+ }
+ const reg=Atlas.register(bounds('earlier8'),bounds('later8'))
+ const a=await raster('beforePic'),b=await raster('afterPic')
+ const w=Math.floor(Math.min(a.width*reg.first[2],b.width*reg.second[2])),h=Math.floor(Math.min(a.height*reg.first[3],b.height*reg.second[3]))
+ if(w<2||h<2)throw Error('Overlap too small.')
+ function crop(img,[x,y,dx,dy]){
+  const c=document.createElement('canvas');c.width=w;c.height=h
+  c.getContext('2d').drawImage(img,x*img.width,y*img.height,dx*img.width,dy*img.height,0,0,w,h)
+  return c
+ }
+ compareImages(crop(a,reg.first),crop(b,reg.second))
+ $('overlap8').textContent='Overlap · '+reg.bounds.join(', ')+' · '+w+' × '+h
+})
 $('compare').onclick=guarded(async()=>compareImages(await raster('beforePic'),await raster('afterPic')))
 $('compareDemo').onclick=()=>{
  function scene(newer){
