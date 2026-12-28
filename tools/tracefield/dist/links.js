@@ -23,7 +23,7 @@ function rebuild(clear=false){
  let oldA=$('pathStart').value,oldB=$('pathEnd').value
  const origins=[...new Map(shown.map(r=>[Net.norm(r.origin),r.origin])).entries()]
  options($('omit'),[['','Use all origins'],...origins],$('omit').value)
- g=Net.build(shown,{policy:$('policy').value,origins:$('showOrigins').checked,files:$('showFiles').checked,omit:$('omit').value})
+ g=Net.build(shown,{policy:$('policy').value,origins:$('showOrigins').checked,files:$('showFiles').checked,omit:$('omit').value,date:$('asOf').value,strict:$('bounded').checked,aliases:Studio.aliases(rows,rows.find(r=>r.project)?.project)})
  registered=[...g.nodes.keys()];scope=shown
  names=new Map()
  for(let [k,n] of g.nodes)if(n.entity)for(let v of [n.label,n.entity.alias].filter(Boolean)){
@@ -42,7 +42,7 @@ function rebuild(clear=false){
 }
 function linkCard(edge,k){
  const other=edge.a===k?edge.b:edge.a
- return '<div class=netcard><small>'+esc(edge.state)+' · '+stamp(edge.r)+' UTC</small><p>'+ (edge.a===k?esc(edge.verb)+' → ':'← '+esc(edge.verb)+' ')+nodeButton(other)+'</p><p>'+esc(edge.basis)+'</p>'+eventButton(edge.r)+'<p>Origin · '+esc(edge.r.origin)+'</p></div>'
+ return '<div class=netcard><small>'+esc(edge.state)+' · '+stamp(edge.r)+' UTC</small><p>'+ (edge.a===k?esc(edge.verb)+' → ':'← '+esc(edge.verb)+' ')+nodeButton(other)+'</p><p>'+esc(edge.basis+' · '+(edge.locator||'No pinpoint citation')+' · '+(edge.start||'?')+' to '+(edge.end||'?'))+'</p>'+eventButton(edge.r)+'<p>Origin · '+esc(edge.r.origin)+'</p></div>'
 }
 function inspect(){
  if(!focus){$('inspectNode').textContent='No nodes in this view.';$('netEdges').replaceChildren();return}
@@ -68,7 +68,7 @@ function drawRoute(move=true){
  else if(!route.length)box.textContent='Select different endpoints.'
  else{
   let origins=new Set(route.map(x=>Net.norm(x.edge.r.origin)))
-  box.innerHTML='<p>'+route.length+' hops · '+origins.size+(origins.size===1?' origin label':' distinct origin labels')+'. Paths use the fewest links, regardless of evidentiary strength.</p>'+route.map(({edge:e,from},i)=>'<div class=netcard>'+(i+1)+'. '+nodeButton(e.a)+' '+esc(e.verb)+' → '+nodeButton(e.b)+(from!==e.a?' (traversed backward)':'')+' · '+esc(e.state)+' · '+eventButton(e.r)+'<br><small>'+esc(e.basis)+' · '+esc(e.r.origin)+'</small></div>').join('')
+  box.innerHTML='<p>'+Studio.interval(route.map(s=>s.edge))+'</p><p>'+route.length+' hops · '+origins.size+(origins.size===1?' origin label':' distinct origin labels')+'. Paths use the fewest links, regardless of evidentiary strength.</p>'+route.map(({edge:e,from},i)=>'<div class=netcard>'+(i+1)+'. '+nodeButton(e.a)+' '+esc(e.verb)+' → '+nodeButton(e.b)+(from!==e.a?' (traversed backward)':'')+' · '+esc(e.state)+' · '+eventButton(e.r)+'<br><small>'+esc(e.basis)+' · '+esc(e.locator||'No pinpoint citation')+' · '+esc(e.r.origin)+'</small></div>').join('')
  }
  focus=a;filterNames();paint()
 }
@@ -142,13 +142,13 @@ $('focusNode').onchange=e=>{if(e.target.value){focus=e.target.value;drawRoute(fa
 $('findNode').oninput=filterNames
 $('traceRoute').onclick=()=>drawRoute()
 for(const id of ['pathStart','pathEnd','arrowOnly'])$(id).onchange=()=>{drawRoute(false);paint()}
-for(const id of ['showOrigins','showFiles','policy','omit'])$(id).onchange=()=>{let traced=route!==null,a=$('pathStart').value,b=$('pathEnd').value;rebuild();if(traced){
+for(const id of ['showOrigins','showFiles','policy','omit','asOf','bounded'])$(id).onchange=()=>{let traced=route!==null,a=$('pathStart').value,b=$('pathEnd').value;rebuild();if(traced){
  if(g.nodes.has(a)&&g.nodes.has(b))drawRoute()
  else $('routeText').textContent='A previous endpoint is absent under this filter. Select new endpoints to run a new search.'
  }}
 $('lessScale').onclick=()=>zoom(.8);$('moreScale').onclick=()=>zoom(1.25)
 $('fitNet').onclick=()=>{svg.style.width='100%';svg.style.height='100%'}
-window.clearNetwork=()=>{focus=null;scope=[];route=null;$('findNode').value='';$('policy').value='working';$('omit').replaceChildren();$('showOrigins').checked=$('showFiles').checked=true;$('arrowOnly').checked=false;for(const id of ['pathStart','pathEnd','inspectNode','netEdges','routeText','networkSvg','claimsTable','nodes','focusNode'])$(id).replaceChildren()}
+window.clearNetwork=()=>{$('asOf').value='';$('bounded').checked=false;focus=null;scope=[];route=null;$('findNode').value='';$('policy').value='working';$('omit').replaceChildren();$('showOrigins').checked=$('showFiles').checked=true;$('arrowOnly').checked=false;for(const id of ['pathStart','pathEnd','inspectNode','netEdges','routeText','networkSvg','claimsTable','nodes','focusNode'])$(id).replaceChildren()}
 $('restoreNet').onclick=()=>{clearNetwork();showNetwork()}
 window.showNetwork=()=>rebuild(scope!==shown)
 const form=$('linkForm')
@@ -182,21 +182,25 @@ form.onsubmit=e=>{
   let choice=$(id+'Node').value
   return choice?pool.get(choice):{type:$(id+'Type').value,label:$(id+'Label').value,alias:$(id+'Alias').value,id:crypto.randomUUID()}
  }
- let x=Net.claim({id:crypto.randomUUID(),from:endpoint('from'),to:endpoint('to'),verb:$('verb').value,basis:$('basis').value,state:$('confidence').value})
+ let x=Net.claim({id:crypto.randomUUID(),from:endpoint('from'),to:endpoint('to'),locator:$('newLocator').value,start:$('newStart').value,end:$('newEnd').value,verb:$('verb').value,basis:$('basis').value,state:$('confidence').value})
  if(r.links.length>=100)throw Error('100 relationships per record maximum.')
  Net.validate(rows.map(a=>a===r?{...a,links:[...a.links,x]}:a))
  r.links.push(x);record('Added '+x.state+' relationship '+x.id+' · '+r.title);dirty=true;revision++
  $('linkEditor').close();$('omit').value='';$('policy').value='all';$('findNode').value='';focus=Net.key(x.from);rebuild()
  }catch(err){$('linkWarning').textContent=err.message}
 }
+$('pathFile').onclick=()=>{
+ if(!route?.length)return alert('Find a path first.')
+ saveJSON('TraceField-path.json',{asOf:$('asOf').value,bounded:$('bounded').checked,policy:$('policy').value,omit:$('omit').value,files:$('showFiles').checked,sources:$('showOrigins').checked,directed:$('arrowOnly').checked,scope:shown.map(r=>r.uid),merges:rows.find(r=>r.project)?.project.merges||[],steps:route.map(({from,to,edge:e})=>({from,to,a:e.a,b:e.b,verb:e.verb,state:e.state,start:e.start,end:e.end,claim:e.id,evidence:e.r.uid,origin:e.r.origin,locator:e.locator,basis:e.basis}))})
+}
 $('networkExport').onclick=()=>{
  const xml=s=>esc(String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''))
- const fields=['label','type','alias','relation','state','source','time','evidence','basis','identity','claimId','reportedBy']
+ const fields=['label','type','alias','relation','state','source','time','evidence','basis','identity','claimId','reportedBy','start','end','locator']
  const data=(key,v)=>'<data key="'+key+'">'+xml(v)+'</data>'
  let ids=new Map(registered.map((v,i)=>[v,'n'+i]))
  let s='<?xml version="1.0" encoding="UTF-8"?><graphml xmlns="http://graphml.graphdrawing.org/xmlns">'+fields.map(f=>'<key id="'+f+'" for="all" attr.name="'+f+'" attr.type="string"/>').join('')+'<graph edgedefault="directed">'
  for(let [k,n] of g.nodes)s+='<node id="'+ids.get(k)+'">'+data('label',n.label)+data('type',n.type)+data('identity',k)+data('alias',n.entity?.alias||'')+'</node>'
- for(let e of g.edges)s+='<edge source="'+ids.get(e.a)+'" target="'+ids.get(e.b)+'">'+data('relation',e.verb)+data('state',e.state)+data('time',e.r.time)+data('evidence',e.r.uid)+data('source',e.r.origin)+data('basis',e.basis)+data('claimId',e.id||'')+data('reportedBy',e.r.source)+'</edge>'
+ for(let e of g.edges)s+='<edge source="'+ids.get(e.a)+'" target="'+ids.get(e.b)+'">'+data('relation',e.verb)+data('state',e.state)+data('time',e.r.time)+data('evidence',e.r.uid)+data('source',e.r.origin)+data('basis',e.basis)+data('claimId',e.id||'')+data('reportedBy',e.r.source)+data('start',e.start||'')+data('end',e.end||'')+data('locator',e.locator||'')+'</edge>'
  downloadBlob(new Blob([s+'</graph></graphml>'],{type:'application/graphml+xml'}),'TraceField.graphml')
 }
 })()
