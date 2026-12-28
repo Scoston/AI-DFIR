@@ -1,5 +1,6 @@
 # TraceField setup and provider access
 
+See [v0.11 operations](OPERATIONS.md) for Telegram, local report search, optional credentialed collectors, sign-in, retention and media review.
 [Launch the public workbench](https://tracefield.stephencoston27.chatgpt.site) and choose **Setup & access**. The first exercise requires no credentials. In **Social monitor** choose **Try sample**, type `puerto` in Keyword alert and check for one match. Use **Clear** before real work.
 
 ## What you need
@@ -15,7 +16,7 @@
 | English drafts | Compatible browser language packs or explicit opt-in for MyMemory | Translate the Spanish sample |
 | Background polling | Node.js 22+ on a machine you operate | Start with a single Bluesky request |
 | X recent search | Node.js plus approved X developer access and bearer token | Review cost before running a single query |
-| Facebook, Instagram, TikTok | Authorized material converted to the JSON format below | No native live connection |
+| Facebook, Instagram, TikTok | Approved local API access or normalized JSON | See OPERATIONS.md |
 | Offline evidence tools | Only the components for the task below | Run `python check_setup.py` locally |
 
 ## YouTube Data API v3
