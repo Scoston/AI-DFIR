@@ -1,5 +1,6 @@
 # TraceField 0.8 | What an analyst can verify
 
+**v0.10 update.** [Setup and access](SETUP.md) covers the new optional local collector, historic NASA tile retrieval, revision review and remaining validation gaps.
 The most consequential risk is counting repeated reporting as independent corroboration. Start with **Spatial analysis → Evidence lineage**. Check the original bulletin, source, event, claim locator and file digest before counting sources. Two publications can share an upstream observation. A label is an analyst entry and may be wrong.
 
 ## Product comparison
