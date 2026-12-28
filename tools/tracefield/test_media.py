@@ -25,6 +25,8 @@ class Review(unittest.TestCase):
             self.assertEqual(before,m['sha256'])
             self.assertEqual(before,hashlib.sha256(p.read_bytes()).hexdigest())
             self.assertIn('lavfi.astats.Overall.DC_offset', m['audio'])
+            self.assertGreater(m['continuity']['video_timing']['frames'],100)
+            self.assertGreater(m['continuity']['audio_timing']['frames'],100)
             self.assertEqual(len(m['derivatives']),3)
             for name,digest in m['derivatives'].items():
                 self.assertEqual(hashlib.sha256((out/name).read_bytes()).hexdigest(),digest)
