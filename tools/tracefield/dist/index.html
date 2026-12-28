@@ -4,10 +4,38 @@
 @media(max-width:850px){.layout{grid-template-columns:1fr}#list{max-height:310px}header .tag{display:none}header{gap:6px}button,select,input,.upload{padding:9px;font-size:13px}.tools{display:flex;bottom:4px}.tools button{padding:4px 8px}main{margin-top:15px}.pad,.bar{padding:12px}nav>*{flex:auto}.map svg{min-height:215px}header b.logo{margin-right:auto}header .push{margin:0}}
 
 .panel{margin-top:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}article{background:#0b1420;padding:18px;border-radius:9px;overflow-wrap:anywhere}article button{margin:4px 0}#tabs{border-bottom:1px solid #284052;margin:16px 0;gap:4px}#tabs button{background:transparent;border:none;border-radius:0;border-bottom:2px solid transparent}#tabs .active{border-color:#58e6ca}.branch{border-left:1px solid #416371;padding:6px 15px;margin-left:12px;overflow-wrap:anywhere}.branch button{margin:4px;max-width:100%;text-align:left;overflow-wrap:anywhere}#history>div{padding:12px 0;border-bottom:1px solid #28384a}pre{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}#media button{margin:4px}#media input{max-width:140px}#detail,#links,.bar{overflow-wrap:anywhere}button{overflow-wrap:anywhere}
+#radio audio{width:100%}#radio input{width:100%}#radio button{margin:3px 0}#stations a{display:block;padding:12px 0;border-bottom:1px solid #253547;text-decoration:none}#stations a:hover{text-decoration:underline}#stations small{display:block;margin-top:4px}#entries{max-height:390px;overflow:auto}#entries>div{border-top:1px solid #324556;padding:12px 0}#entries p{white-space:pre-wrap}#feedback{color:#ffcf88}#tabs{flex-wrap:nowrap;overflow-x:auto}#tabs button{white-space:nowrap}#tabs small{white-space:nowrap}@media(max-width:670px){#tabs{flex-wrap:wrap}#tabs button{padding:8px}#tabs small{display:none}}
 </style>
 <header><svg width="32" height="32" style="width:32px" viewBox="0 0 32 32" fill="none" stroke="#58e6ca" stroke-width="2"><circle cx="16" cy="16" r="12"/><path d="M16 0v9m0 14v9M0 16h9m14 0h9M16 16L28 4"/><circle cx="16" cy="16" r="3"/></svg><b class=logo>Trace<span>Field</span></b><span class=tag> / OSINT workbench</span><button class=push id=imp>Import</button><button id=add>+ Event</button><button class=primary id=exp>Export case</button></header>
 <main><div class=row><h1>Event explorer</h1><small class="mint push" id=mode></small></div>
-<div class="row" id=tabs><button class=active data-view="map">Explorer</button><button data-view="data">Data sources</button><button data-view="graph">Source graph</button><button data-view="brief">Briefing</button><button data-view="audit">Activity</button><button data-view="team" id=teamtab hidden>Team</button><small class=push>v0.2 · LOCAL SESSION</small></div>
+<div class="row" id=tabs><button class=active data-view="map">Explorer</button><button data-view="radio">Radio scanner</button><button data-view="data">Data sources</button><button data-view="graph">Source graph</button><button data-view="brief">Briefing</button><button data-view="audit">Activity</button><button data-view="team" id=teamtab hidden>Team</button><small class=push>v0.3 · LOCAL SESSION</small></div>
+<section class="pad panel" id=radio hidden>
+<div class=row><h2>Police, fire &amp; EMS scanner</h2><small class="push mint">LISTEN &amp; REVIEW</small></div>
+<p>Public feeds may be delayed, incomplete or offline. Use official emergency alerts for safety decisions.</p>
+<div class=cards>
+<article><h2>Find a public channel</h2><p>Open a provider in a separate tab. Audio stays with the provider. Return here to log what you heard.</p>
+<div id=stations></div></article>
+<article><h2>Listen here</h2>
+<label>Authorized direct audio URL<input id=stream type=url autocomplete=off placeholder="https://…/stream.mp3"></label>
+<div class=row><button id=tune>Play stream</button><button id=clip>Open recording</button><button id=example>Try sample</button></div>
+<input id=recording hidden type=file accept="audio/*">
+<audio id=player controls preload=metadata></audio><div class=row><button id=rewind>Replay 5 s</button><button id=stop>Disconnect</button></div>
+<p role=status id=signal>Use a browser-compatible HTTPS audio stream, not a provider page. Recordings up to 100 MB stay local.</p>
+</article></div>
+<div class=cards style="margin-top:14px"><article>
+<h2>Log an observation</h2>
+<label>Source or channel<input id=channel maxlength=140 placeholder="Agency and dispatch channel"></label>
+<label>Recording start in UTC, if known<input id=startUTC type=datetime-local step=1></label>
+<div class=row><button id=mark>Mark time now</button><small id=marked></small></div>
+<label>Observation<textarea id=observation maxlength=2000 rows=3 placeholder="Separate what was said from what you inferred. Omit personal details."></textarea></label>
+<button id=redact>Mask emails &amp; US phone numbers</button> <button class=primary id=saveCall>Save observation</button><p id=feedback role=status></p>
+</article><article>
+<div class=row><h2>Radio log</h2><small id=total class=push></small></div>
+<p>Separate from your map case. Export this log before leaving. Link individual observations to the selected map event after review.</p>
+<div class=row><button id=exportRadio>Export log</button><button id=importRadio>Import log</button></div>
+<input type=file hidden id=logFile accept=".json">
+<p id=target></p><div id=entries></div>
+</article></div></section>
 <section class="pad panel" id=data hidden>
 <h2>Bring observations into this case</h2><p>Choose New case to start without the example. Adding data here keeps existing records. Header Import replaces the case.</p>
 <div class=cards><article><h2>Public events</h2><p>Fetch a snapshot from the provider. Requests include no case data.</p><button id=nasa>NASA EONET · recent points</button> <button id=quake>Add USGS M2.5+</button></article>
@@ -136,6 +164,6 @@ $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value
 $('feed').onclick=async()=>{let rev=revision;$('notice').textContent='Requesting the past day of M2.5+ earthquakes…';try{let response=await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error();let data=parse(await response.json(),true);if(rev!==revision){$('notice').textContent='Case changed. Feed load canceled.';return}if(rev===revision){$('notice').textContent='';replace(data,'USGS · M2.5+ · snapshot '+new Date().toISOString().slice(11,16)+' UTC')}}catch{$('notice').textContent='USGS unavailable. Your case is unchanged. Try importing GeoJSON.'}}
 $('clear').onclick=()=>replace([],'Working case')
 $('reset').onclick=()=>replace(demo.map(([title,source,layer,lat,lon,h])=>normalize({title,source,layer,lat,lon,origin:h===14?'Port bulletin':source,time:Date.UTC(2026,5,14,h)})),'Synthetic demo · 14 Jun 2026')
-window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+window.onbeforeunload=e=>{if(dirty||window.radioDirty){e.preventDefault();e.returnValue=true}}
 $('reset').click()
-</script><script src="workbench.js"></script></html>
+</script><script src="workbench.js"></script><script src="sample.js"></script><script src="radio.js"></script></html>
