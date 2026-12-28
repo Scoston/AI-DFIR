@@ -1,6 +1,14 @@
-# TraceField | OSINT review workbench v0.10
+# TraceField | OSINT review workbench v0.11
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v0.11 Source review
+
+[Telegram, provider access, team deployment and validation](OPERATIONS.md) · [YouTube and other prerequisites](SETUP.md)
+
+Open **Source review → Try training channel**. At 15:03 UTC the fictional ferry report says service is suspended. Select **Show latest** to see the 15:06 correction. Use **Try training reports** and search for harbor. The examples use synthetic data.
+
+New local components include supervised collectors, opt-in retention, sign-in gateway support, automatic masking, optional model adapters and a blind media exercise. The public site is session-local. No enterprise tenant, credentialed feeds, model weights or examiner validation are included. The sections below describe prior releases.
 
 ## Start here
 
