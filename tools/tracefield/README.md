@@ -1,4 +1,4 @@
-# TraceField | OSINT review workbench v0.2
+# TraceField | OSINT review workbench v0.3
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
 
@@ -48,6 +48,16 @@ The authenticated GET /team/near?lat=0&lon=0&km=100 returns zero-based event ind
 
 ## Validation and limits
 
-Run npm test for 35 checks. Run python -B -m unittest test_media for two more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
+Run npm test for 53 checks. Run python -B -m unittest test_media for two more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
 
-Still outside this release are continuous radio, camera, social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, imagery, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
+Still outside this release are automated radio ingestion, camera, social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, imagery, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
+
+## Radio scanner v0.3
+
+Open Radio scanner → Try sample. Mark the first announcement, save a note, then add a correction when the inspection moves to 2 PM. The synthetic exercise uses FFmpeg Flite speech. It is separate from the map demo. Each observation records your UTC marking time, not dispatch or incident time. File offsets are relative to the recording. Estimated recording UTC uses the optional start value supplied by the listener. Verify those times against the source.
+
+OpenMHz and Broadcastify open in their own tabs. Feed availability, delay and player restrictions vary. Use the direct player only with authorized browser-compatible HTTPS audio links. It requests media from the provider and does not proxy or record it. Do not paste secrets. Use Disconnect to clear the stream. Local audio up to 100 MB is hashed with SHA-256. Reopen the same file to seek to an imported marker. No automatic scanner transcription, nationwide embedded feed, location inference or background monitoring.
+
+The separate log holds up to 500 entries in memory. Export log and Import log use JSON without audio or stream URLs. The log persists across map case switches within the tab. Confirm the selected event before linking. Linking copies one unverified note, reopens review and leaves the map time and location intact. Later corrections require separate linking. Case export includes linked text only. Contact masking is optional, handles common emails and formatted US phone numbers, and requires manual review. No automatic redaction of names, addresses or audio.
+
+Public directories: [OpenMHz](https://openmhz.com/) and [Broadcastify](https://www.broadcastify.com/listen/). See [provider embedding instructions](https://support.broadcastify.com/hc/en-us/articles/204740035-Embedding-Audio-Feeds-in-Your-Own-Web-Pages).
