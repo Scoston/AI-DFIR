@@ -1,6 +1,7 @@
 'use strict'
 let panel='map'
 function switchPanel(name){
+ if(panel==='video7'&&name!=='video7')$('player7').pause()
  if(panel==="radio"&&name!=="radio")$("player").pause()
  window.pauseReplay?.();panel=name
  for(const b of $('tabs').querySelectorAll('button')){
@@ -13,6 +14,7 @@ function refreshPanel(){
  if(panel==='radio')window.drawRadio?.()
  if(panel==='brief'){$('reportPreview').textContent='';briefing()}
  if(panel==='reviewLab')window.reviewCase?.()
+ if(panel==='video7'||panel==='photo7')window.refreshMedia7?.(panel)
  if(panel==='desk')window.drawDesk?.()
  if(panel==='graph'){
  window.showNetwork?.()
