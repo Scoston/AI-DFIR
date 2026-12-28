@@ -1,6 +1,20 @@
-# TraceField | OSINT review workbench v0.9
+# TraceField | OSINT review workbench v0.10
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## Start here
+
+**[API keys, applications and setup instructions](SETUP.md)** · [YouTube walkthrough](SETUP.md#youtube-data-api-v3) · [Background collector](SETUP.md#social-sources-and-continuous-polling) · [Media dependencies](SETUP.md#local-media-tools)
+
+Use **Setup & access** on the public site to check device support and open the YouTube key field. Basic review works without credentials. For offline components run `python check_setup.py` to see which optional packages are installed.
+
+## v0.10 Source history and historical imagery
+
+- Social monitor keeps up to five previous observations per link, groups repeated wording and shows keyword matches. Export aggregate counts separately from the raw inbox.
+- The optional local Node collector polls Bluesky, Mastodon or authorized X recent search. It records new or changed observations in a linked JSONL log. Keep a separate final digest to detect changes. The hosted site does not run a persistent collector.
+- Import collector logs and authorized normalized JSON records. Native Meta and TikTok live API access is outside this release.
+- Media lab can retrieve two dated NASA MODIS Terra tiles and export their references and digests. Inspect both sources before interpreting pixel changes.
+- The local team pilot now serves the social monitor and setup scripts. Earlier version notes below describe the corresponding releases.
 
 ## v0.9 Social monitoring and English drafts
 
@@ -59,7 +73,7 @@ The public workbench stores case data in memory. Keep original files separate. F
 
 ## Start
 
-Serve this directory's dist folder with `python -m http.server 8080 --bind 127.0.0.1 --directory dist` and visit http://127.0.0.1:8080. For public hosting serve dist over HTTPS. No build or API keys. Run `node test.cjs` with Node 22+ for parser, round-trip, escaping and distance checks.
+Serve this directory's dist folder with `python -m http.server 8080 --bind 127.0.0.1 --directory dist` and visit http://127.0.0.1:8080. For public hosting serve dist over HTTPS. The base app needs no build or API key. Optional integrations are listed in SETUP.md. Run `node test.cjs` with Node 22+ for parser, round-trip, escaping and distance checks.
 
 Choose New case, then + Event, or import a case JSON or GeoJSON FeatureCollection of up to 2,000 Points (25 MB). Example:
 
@@ -101,9 +115,9 @@ The authenticated GET /team/near?lat=0&lon=0&km=100 returns zero-based event ind
 
 ## Validation and limits
 
-Run npm test for the JavaScript suites. Run python -B -m unittest test_media test_benchmark for five more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
+Run npm test for the JavaScript suites. Run python -B -m unittest test_media test_benchmark test_live for six more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
 
-Still outside this release are automated radio ingestion, camera, continuous multi-platform social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, automated imagery acquisition, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
+Still outside this release are automated radio ingestion, camera, continuous multi-platform social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, automated multi-provider imagery acquisition, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
 
 ## Radio scanner v0.3
 
