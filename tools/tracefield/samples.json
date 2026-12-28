@@ -1,0 +1,4 @@
+[
+ {"language":"en","reference":"The harbor is closed. Check the original weather report before making a decision.","hypothesis":"The harbor is closed. Check the original weather report before making a decision."},
+ {"language":"es","reference":"El puerto está cerrado. Por favor revise el informe original antes de tomar una decisión.","hypothesis":"El puerto está cerrado. Por favor, dice el informe original antes de tomar una decisión."}
+]
