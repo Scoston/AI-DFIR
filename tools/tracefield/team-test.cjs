@@ -4,6 +4,7 @@ const start=require('./team.cjs'),assert=require('node:assert/strict')
  users.push({...users[1],name:'second',token:require('crypto').randomBytes(32).toString('hex')})
  const {app,db}=await start(users,'memory://',0)
  try{
+ for(const asset of ["social","monitor","observations","setup"])assert.equal((await fetch("http://127.0.0.1:"+app.address().port+"/"+asset+".js")).status,200)
  const req=async(i,path='case',obj)=>fetch('http://127.0.0.1:'+app.address().port+'/team/'+path,{method:obj?'PUT':'GET',headers:{authorization:'Bearer '+users[i]?.token},body:obj?JSON.stringify(obj):undefined})
  let data={version:0,events:[0,5].map(lon=>({lat:0,lon,title:'Test',layer:'Test',source:'Test',time:new Date().toISOString()}))}
  assert.equal((await req(4)).status,401)
@@ -33,6 +34,6 @@ const start=require('./team.cjs'),assert=require('node:assert/strict')
  assert.equal((await req(0,'summary?revision=4')).status,409)
  assert.equal((await req(3,'approve?revision=4',{})).status,200)
  assert.equal((await req(0,'summary?revision=4')).status,403)
- console.log('22 team and PostGIS checks passed')
+ console.log('26 team, static asset and PostGIS checks passed')
  }finally{app.close();await db.close()}
 })()
