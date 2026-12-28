@@ -1,6 +1,7 @@
 'use strict'
 let panel='map'
 function switchPanel(name){
+ if(panel==="radio"&&name!=="radio")$("player").pause()
  panel=name
  for(const b of $('tabs').querySelectorAll('button')){
  $(b.dataset.view).hidden=b.dataset.view!==name
@@ -9,6 +10,7 @@ function switchPanel(name){
  refreshPanel()
 }
 function refreshPanel(){
+ if(panel==='radio')window.drawRadio?.()
  if(panel==='brief')briefing()
  if(panel==='graph'){
  $('nodes').innerHTML=groups(shown).map(group=>`<article><b class=mint>${esc(group[0].origin)}</b> · ${group.length} report(s)${group.length>1?' · Check dependence':''}${group.map(r=>`<div class=branch>${esc(r.source)} → <button data-row="${shown.indexOf(r)}">${esc(r.title)} · ${stamp(r)} UTC</button></div>`).join('')}</article>`).join('')||'No matching events.'
