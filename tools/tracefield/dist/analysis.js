@@ -90,6 +90,14 @@ function report(rows,mask=true,extra=[]){
  if(!issues.length)lines.push('No conflicts detected by the limited claim rules. This does not establish agreement.')
  lines.push('','Evidence register · source descriptions and notes are unverified.')
  rows.forEach((r,i)=>lines.push('', '[E'+(i+1)+'] '+clean(r.title)+' | '+r.time+' | '+r.review,mask?'Source S'+([...groups.keys()].indexOf(key(r.origin||r.source))+1)+' · coordinates and file details withheld':r.source+' / '+r.origin+' / '+r.lat+', '+r.lon+' / '+r.media.map(m=>m.sha256).join(', '),'Dependency '+scores[i].dependency+' / provenance fields '+scores[i].provenance+' (heuristics, not truth scores)',clean(r.note)))
+ const refs=new Map(rows.map((r,i)=>[r.uid,'[E'+(i+1)+']']))
+ const label=n=>n.type==='Event'?refs.get(n.id):n.label+' ('+n.type+' '+n.id+')'
+ if(rows.some(r=>r.links?.length)){
+  lines.push('',mask?'Relationship details withheld. Review free text for names.':'Relationship ledger including withdrawn claims. Status is analyst supplied.')
+  if(!mask)rows.forEach((r,i)=>{for(const x of r.links||[]){
+   if(label(x.from)&&label(x.to))lines.push('[E'+(i+1)+'] '+x.state+' | '+label(x.from)+' — '+x.verb+' → '+label(x.to)+' | '+x.basis)
+  }})
+ }
  return lines.join('\n')
 }
 return {redact,analyze,search,diffs,sha,seal,verify,transcript,report}
