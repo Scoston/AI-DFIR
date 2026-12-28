@@ -30,3 +30,19 @@ class Review(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((out/name).read_bytes()).hexdigest(),digest)
             with self.assertRaises(FileExistsError):
                 review(p,out)
+
+    def test_video_cues(self):
+        from types import SimpleNamespace
+        from video_cues import generate
+        class Stub:
+            def transcribe(self, path, **kwargs):
+                return [SimpleNamespace(start=0, end=2, text=' Draft ')], SimpleNamespace(language='en')
+        with tempfile.TemporaryDirectory() as tmp:
+            video, output = Path(tmp)/'clip', Path(tmp)/'cues.json'
+            video.write_bytes(b'fixture')
+            generate(video, Stub(), output)
+            data = json.loads(output.read_bytes())
+            self.assertEqual(data['mediaSha256'], hashlib.sha256(b'fixture').hexdigest())
+            self.assertEqual(data['segments'][0]['text'], 'Draft')
+            with self.assertRaises(FileExistsError):
+                generate(video, Stub(), output)
