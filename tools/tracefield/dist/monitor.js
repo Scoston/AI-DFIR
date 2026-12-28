@@ -8,8 +8,12 @@ $('social9').innerHTML=`
 <div class=row><label>Source <select id=provider9><option>Bluesky</option><option>Mastodon</option><option>YouTube</option></select></label><label><span id=hint9>Account handle</span> <input id=query9 value="bsky.app" maxlength=100></label><input id=key9 type=password placeholder="Restricted YouTube API key" aria-label="YouTube API key" autocomplete=off hidden>
 <button class=primary id=get9>Fetch latest</button><button id=watch9>Watch every 90 s</button><button id=sample9>Try sample</button></div>
 <output id=status9 role=status>Watching is off. Requests go directly to the provider. Watching pauses when this browser tab is hidden.</output>
+<div class=row><button id=help10>Setup and YouTube key</button><label>Keyword alert <input id=alert10 maxlength=100 placeholder="e.g. port closure"></label><button id=brief10>Export count summary</button></div>
+<output id=insight10 role=status></output><details><summary>Repeated wording and source review</summary><div id=groups10></div></details>
+<details><summary>Import a collector log or authorized posts</summary><p>Use collector JSONL or a JSON posts file in the setup guide format. Import only material you may retain. Import turns off incoming translation. It keeps up to 200 source links and five earlier versions per link.</p>
+<label>Independent final SHA-256, optional for logs <input id=root10 size=32></label><input id=file10 type=file accept=".json,.jsonl"><button id=import10>Inspect and import</button><output id=result10></output></details>
 <div class=skygrid><article><h2>Inbox</h2><div class=row><input id=filter9 placeholder="Filter text or author" aria-label="Filter posts"><label><input id=filmOnly9 type=checkbox> Video / live only</label><button id=save9>Export inbox</button><button id=clear9>Clear</button></div><div id=feed9></div></article>
-<article><h2>Review source</h2><div id=post9>Select a result or try the sample.</div><output id=english9 class=mint></output>
+<article><h2>Review source</h2><div id=post9>Select a result or try the sample.</div><details id=edits10 hidden><summary>Earlier observations</summary><output id=history10></output></details><output id=english9 class=mint></output>
 <div class=row><button id=translate9>Translate selected</button><button id=copy9>Use original below</button></div>
 <details><summary>Promote to Explorer</summary><p>Give an independently checked location. Leave unlocated posts in the inbox.</p>
 <label>Latitude <input id=lat9 type=number step=any></label> <label>Longitude <input id=lon9 type=number step=any></label>
@@ -39,7 +43,52 @@ $('play9').onclick=()=>{
 }
 viewer.onloadedmetadata=()=>say('viewMsg','Ready. Press play to review.')
 viewer.onerror=()=>say('viewMsg','Unable to open this stream. Check permissions and browser codec support.')
+const O=Observations
+let generation=0
+$('help10').onclick=()=>switchPanel('setup10')
+function summarize(){
+ const r=O.review(items,$('alert10').value)
+ $('insight10').textContent=items.length?r.accounts+' account labels · '+r.video+' video posts · '+r.edits+' earlier versions · '+r.clusters.length+' repeated text groups'+($('alert10').value.trim()?' · '+r.hits+' keyword matches':''):''
+ const parent=$('groups10');parent.replaceChildren()
+ for(const g of r.clusters){
+  const box=document.createElement('details'),label=document.createElement('summary')
+  label.textContent=g.length+' matches · '+g[0].text.slice(0,65);box.append(label)
+  for(const p of g){
+   const b=document.createElement('button');b.textContent=p.type+' · '+p.author;b.onclick=()=>select(p);box.append(b)
+  }
+  parent.append(box)
+ }
+ parent.append('Matching wording after removing links and punctuation is a lead. Account counts do not establish independent sources.')
+ return r
+}
+$('brief10').onclick=()=>{
+ const {clusters,...counts}=summarize()
+ saveJSON('observation-counts.json',{generated:new Date().toISOString(),...counts,repeatedGroups:clusters.map(g=>g.length),trainingIncluded:items.some(p=>p.type==='Training'),scope:'Entire current inbox. Account labels are unverified. Hits use the optional keyword.'})
+}
+$('alert10').oninput=summarize
+$('import10').onclick=async()=>{
+ const rev=++generation
+ try{
+  const f=$('file10').files[0],anchor=$('root10').value.trim().toLowerCase()
+  if(!f||f.size>10000000)throw Error('Select a file up to 10 MB.')
+  const raw=await f.text()
+  let batch,summary
+  if(/\.jsonl$/i.test(f.name)){
+   const result=await O.verify(raw.trim().split('\n').map(l=>JSON.parse(l)),anchor)
+   batch=result.posts;summary=(anchor?'Independent reference matched.':'Internal consistency only. Keep a separate reference.')+' Final digest '+result.head
+  }else{
+   if(anchor)throw Error('Use a JSONL log to check the final digest.')
+   const a=JSON.parse(raw).posts
+   if(!Array.isArray(a)||!a.length||a.length>10000)throw Error('Expected 1–10,000 posts.')
+   batch=a.map(O.clean);summary='Imported source fields only. No independent validation.'
+  }
+  if(rev!==generation)return
+  stop();disable();say('status','Watch off. Import complete.')
+  const n=add(batch);$('result10').textContent=n+' new or revised links. '+summary
+ }catch(e){if(rev===generation)$('result10').textContent=e instanceof SyntaxError?'Invalid JSON. Check the setup guide.':e.message}
+}
 function list(){
+ summarize()
  const q=val('filter').toLowerCase(),box=$('feed9')
  box.replaceChildren()
  for(const p of items){
@@ -53,6 +102,8 @@ function list(){
 }
 function detail(){
  const p=current
+ $('edits10').hidden=!p?.history?.length
+ $('history10').textContent=(p?.history||[]).map(h=>h.collected+' · '+h.author+' · '+h.text).join('\n')
  say('post',p?[p.type+' · '+p.author+' · '+p.kind,'Published '+p.time,'Collected '+p.collected,p.text,''].join('\n'):'Select an item.')
  if(p&&p.link&&p.type!=='Training'){
   const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noreferrer noopener';a.textContent='Open original on '+p.type;$('post9').append(a)
@@ -75,7 +126,7 @@ function provider(){
 }
 function add(batch){
  const {fresh,items:next}=S.merge(items,batch);items=next
- if(!current||!items.includes(current))select(items[0]||null);else list()
+ if(!current||!items.includes(current))select(items.find(i=>i.link===current?.link)||items[0]||null);else list()
  if(auto)for(const p of fresh)enqueue(p)
  return fresh.length
 }
@@ -85,12 +136,17 @@ async function fetchPosts(){
  say('status','Requesting '+type+'…')
  try{
   const endpoint=S.request(type,val('query'),val('key'))
+  if(type==='YouTube')$('key9').value=''
   const r=await fetch(endpoint,{credentials:'omit',referrerPolicy:type==='YouTube'?'origin':'no-referrer',cache:'no-store',signal:AbortSignal.any([job.signal,AbortSignal.timeout(18000)])})
+  if(!r.ok&&type==='YouTube'){
+   const code=(await r.json().catch(()=>null))?.error?.errors?.[0]?.reason
+   throw Error('YouTube HTTP '+r.status+' · '+(code==='quotaExceeded'?'Quota exceeded. Check project usage.':'Check key restrictions, enabled API and quota under Setup and access.'))
+  }
   if(!r.ok)throw Error('Provider returned HTTP '+r.status+'. Check access, query and rate limits.')
   const data=await r.json()
   if(job!==controller)return
   const batch=S.parse(type,data),n=add(batch)
-  say('status',type+' · '+n+' new of '+batch.length+' returned · '+new Date().toISOString()+(timer?' · Watching every 90 s when visible':' · Watch off'))
+  say('status',type+' · '+n+' new or revised of '+batch.length+' returned · '+new Date().toISOString()+(timer?' · Watching every 90 s when visible':' · Watch off'))
  }catch(e){
   if(job!==controller)return
   stop();say('status','Watch stopped. '+(e instanceof TypeError?'Provider unreachable or browser access restricted.':e.message))
@@ -215,7 +271,7 @@ $('mic9').onclick=async()=>{
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()})
 window.resetSocial9=$('clear9').onclick=()=>{
- disconnect();stop();stopMic();disable();items=[];select(null)
+ generation++;for(const id of ['alert10','root10','file10'])$(id).value='';$('result10').textContent='';disconnect();stop();stopMic();disable();items=[];select(null)
  for(const id of ['key','raw','filter'])$(id+'9').value=''
  $('filmOnly9').checked=false;say('captions','');provider();say('status','Inbox cleared. Watch off.')
 }
