@@ -8,10 +8,11 @@
 #tabs{flex-wrap:wrap}.scrollBox,#matches,#conflicts{max-height:320px;overflow:auto}#reviewLab article,#lab article{min-width:0}#lab input[type=checkbox],#mask{width:15px}label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px}#lab .cards,#reviewLab .cards{grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr))}.scoreRow{border-bottom:1px solid #314052;padding:10px 0}#lab canvas{width:100%;height:auto;max-height:none}#pair{display:flex;gap:6px}#pair canvas{width:49%}#matches button,#conflicts button,#scores button{padding:6px;margin:3px 0}.panel pre{overflow-wrap:anywhere;line-height:1.6}#brief article{margin:12px 0}#slider{flex:1}
 .netgrid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:12px;margin:12px 0}.netgrid article{padding:13px;min-width:0}.nettools{align-items:center}.nettools label{max-width:100%}.nettools select{max-width:260px}.netplot select,.netplot input{flex:1;min-width:125px;width:195px}.netdetails{max-height:620px;overflow:auto}.netdetails button,#routeText button{padding:6px 8px;font-size:13px}.netplot p,#graph>p{font-size:13px}.netcard{border-top:1px solid #263c4f;padding:9px 0;overflow-wrap:anywhere}.netcard p{margin:5px 0}.netcard small{line-height:1.5}#networkBoard{background-color:#0c1825;background-image:radial-gradient(#273a49 1px,transparent 1px);background-size:18px 18px;overflow:auto;height:440px;margin:12px 0;border-radius:9px;border:1px solid #223544}#networkSvg{min-width:100%;min-height:100%}#networkSvg g[role]{cursor:pointer}#networkSvg g[role]:focus{outline:2px solid #fff}#netLegend{gap:13px}#netHint{margin-bottom:0}#linkEditor select{width:100%}#linkEditor label{min-width:0}#linkWarning{color:#ffce83}#claimsTable select{max-width:155px}#routeText{overflow-wrap:anywhere}#netEdges p{font-size:13px}#graph .tag{font-size:11px}#netStats{white-space:normal}#netLegend i{border-radius:3px}.netgrid .row{gap:5px}@media(max-width:980px){.netgrid{grid-template-columns:1fr}.netdetails{max-height:330px}#networkBoard{height:385px}.nettools select{max-width:100%}.nettools label{min-width:0}.netplot input{flex-basis:100%}}
 #desk input:not([type=checkbox]),#desk select,#desk textarea{max-width:100%;width:100%;min-width:0;box-sizing:border-box}#desk article{min-width:0}#desk label{margin:8px 0;display:block}#desk input[type=checkbox]{width:auto}#desk .row>label{flex:1;min-width:112px}#desk .cards{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}#desk .deskline{border-top:1px solid #294053;padding:10px 0}#desk p{line-height:1.5}#desk .row{flex-wrap:wrap}#desk .selected{color:#60e7cf;border-color:#60e7cf}#desk output{display:block;color:#ffcf90;white-space:pre-wrap}#desk .scrollBox{max-height:420px}
+ .grid7{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.grid7 article{min-width:0}.grid7 label{display:block;margin:10px 0;flex:1;min-width:min(100%,150px)}.grid7 input,.grid7 textarea,.grid7 select{display:block;width:100%;margin-top:6px}.grid7 img,.grid7 video{width:100%;max-height:340px;object-fit:contain;background:#08111a;border-radius:8px}.grid7 details{margin-top:16px}.grid7 output{color:#ffd198;display:block;line-height:1.55}.grid7 .row{gap:8px}.msg7{border-left:3px solid #55e2ca;padding:10px 13px;margin:10px 0;background:#112434;white-space:pre-wrap}.grid7 .scrollBox button{text-align:left;width:100%}#previewMap7{margin-top:12px;border-radius:10px;overflow:hidden}#fix7{color:#60e7cf}.grid7 code{overflow-wrap:anywhere}@media(max-width:810px){.grid7{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header><svg width="32" height="32" style="width:32px" viewBox="0 0 32 32" fill="none" stroke="#58e6ca" stroke-width="2"><circle cx="16" cy="16" r="12"/><path d="M16 0v9m0 14v9M0 16h9m14 0h9M16 16L28 4"/><circle cx="16" cy="16" r="3"/></svg><b class=logo>Trace<span>Field</span></b><span class=tag> / OSINT workbench</span><button class=push id=imp>Import</button><button id=add>+ Event</button><button class=primary id=exp>Export case</button></header>
 <main><div class=row><h1>Event explorer</h1><small class="mint push" id=mode></small></div>
-<div class="row" id=tabs><button class=active data-view="map">Explorer</button><button data-view="graph">Link analysis</button><button data-view="desk">Case desk</button><button data-view="reviewLab">Review</button><button data-view="lab">Media lab</button><button data-view="radio">Radio scanner</button><button data-view="data">Data sources</button><button data-view="brief">Briefing</button><button data-view="audit">Activity</button><button data-view="team" id=teamtab hidden>Team</button><small class=push>v0.6 · LOCAL SESSION</small></div>
+<div class="row" id=tabs><button class=active data-view="map">Explorer</button><button data-view="graph">Link analysis</button><button data-view="desk">Case desk</button><button data-view="reviewLab">Review</button><button data-view="photo7">Photo location</button><button data-view="video7">Video claims</button><button data-view="lab">Media lab</button><button data-view="radio">Radio scanner</button><button data-view="data">Data sources</button><button data-view="brief">Briefing</button><button data-view="audit">Activity</button><button data-view="team" id=teamtab hidden>Team</button><small class=push>v0.7 · LOCAL SESSION</small></div>
 <section class="panel pad" id=desk hidden></section>
 <section class="pad panel" id=reviewLab hidden>
 <div class=row><h2>Evidence review</h2><small class=push id=scope></small></div>
@@ -21,6 +22,53 @@
 <article style="margin:14px 0"><h2>Potential contradictions</h2><p>Looks for opposite status reports about common facilities or notes formatted as <code>Claim: Pier 5 = open</code>. Checks the same day-length window (24 hours) within 0.05° on both axes. A status can change. Verify before concluding the reports conflict.</p><div id=conflicts></div></article>
 <details open><summary>Source dependency and provenance</summary><p>Dependency is 100 for shared file digests, otherwise 100 × (1 − 1 / reports with this origin). Provenance awards 25 points each for source, time, distinct origin label and file digest. Neither measures truth. An origin label can be wrong.</p><div class=scrollBox id=scores></div></details>
 </section>
+<section id=photo7 class="panel pad verify7" hidden>
+<div class=row><h2>Photo location</h2><small class="push mint">LOCAL FILES · NO IMAGE UPLOAD TO A SERVER</small></div>
+<p>Read embedded coordinates or investigate a location with reference images. A camera position can differ from the place in view. Metadata can be edited.</p>
+<div class=grid7><article>
+<div class=row><label>Choose a photo<input type=file id=pic7 accept="image/jpeg,image/png,image/webp,image/heic,image/tiff,.heif"></label><button id=picDemo7>Try GPS example</button></div>
+<p>Up to 40 MB. JPEG is recommended. Other EXIF formats and previews depend on file and browser support.</p>
+<img id=image7 hidden alt="Selected photograph">
+<p role=status id=picStatus7>Choose an original file to preserve its metadata.</p>
+<details><summary>Compare local reference photos</summary><p>Choose up to 20 geotagged images. Compares thumbnail brightness and 64 horizontal contrast bits. Lower differences suggest a closer visual match. Similar layouts and blank images can match unrelated places.</p>
+<label>Geotagged references<input type=file multiple id=refs7 accept="image/jpeg,image/png,image/webp"></label><div id=refResult7 class=scrollBox></div></details>
+</article>
+<article><h2 id=fix7>Location pending</h2><div id=previewMap7 class=map></div>
+<p id=place7></p><div class=row><label>Latitude<input id=lat7 inputmode=decimal placeholder="−33.9100"></label><label>Longitude<input id=lon7 inputmode=decimal placeholder="18.4300"></label></div>
+<div class=row><button id=locate7>Check candidate</button><button id=restore7>Use embedded GPS</button></div>
+<p id=offset7></p><button id=detailMap7>Open detailed map</button><small> External · shares the selected coordinates with OpenStreetMap</small><div class=row><label>Search radius in km<input id=radius7 type=number min=0 max=20100 value=100></label><label>Time window ± hours<input id=hours7 type=number min=0 max=876000 placeholder="Any time"></label></div>
+<label>Observation time in UTC<input id=observed7 type=datetime-local step=1></label>
+<p>GPS time is a fix time. Confirm it against the capture time or enter a reviewed time. An unzoned camera clock is never treated as UTC automatically.</p>
+<button id=near7>Find nearby reports</button><div id=neighbors7 class=scrollBox></div>
+<label>Location evidence or correction<input id=why7 maxlength=350 placeholder="Required for a manual location or changed time"></label>
+<div class=row><button class=primary id=toMap7>Add photo to Explorer</button><button id=download7>Export location GeoJSON</button></div>
+<p>Exports and case data include precise coordinates and file identifiers. Keep originals separately.</p><output id=picMessage7></output>
+</article></div></section>
+<section id=video7 class="panel pad verify7" hidden>
+<div class=row><h2>Video claim review</h2><small class="push mint">LOCAL REVIEW · HUMAN DECISION</small></div>
+<p>Compare a specific statement with independent records. Facial movements, gaze, hesitation and vocal stress cannot reliably establish a lie. A contradiction may reflect a mistake, missing context or different dates. Use Media lab for file authenticity checks.</p>
+<div class=grid7><article>
+<div class=row><label>Choose a video<input type=file id=movie7 accept="video/*"></label><button id=vidDemo7>Try video example</button></div>
+<video id=player7 controls playsinline preload=metadata></video>
+<p id=vidStatus7 role=status>Up to 100 MB in a browser-playable format. Files remain local.</p>
+<label>Timed transcript · SRT, WebVTT or Whisper JSON<input type=file id=transcript7 accept=".srt,.vtt,.json"></label>
+<p>Import subtitles or enter a statement manually. Check automated transcripts against the video. Select a cue to seek. For local speech recognition, use <a target="_blank" rel=noreferrer href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/video_cues.py">the optional Whisper companion</a>. Its JSON includes a hash for matching the original video.</p>
+<div id=cues7 class=scrollBox></div><output id=cueStatus7></output>
+<details><summary>Research and limitations</summary><p>The local model retrieves reports using shared words. It does not analyze faces or predict intent. Models developed with game-show or staged clips may perform differently in real interviews.</p>
+<a href="https://pubmed.ncbi.nlm.nih.gov/30609913/" target="_blank" rel=noreferrer>Nonverbal evidence review</a> · <a href="https://aclanthology.org/2025.sicon-1.3/" target="_blank" rel=noreferrer>DecepBench</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0957417424005505" target="_blank" rel=noreferrer>Dataset bias</a></details>
+</article><article>
+<h2>Check a statement</h2>
+<div class=row><label>Start in seconds<input type=number step=.001 min=0 id=in7></label><label>End in seconds<input type=number step=.001 min=0 id=out7></label></div>
+<div class=row><button id=markIn7>Mark start</button><button id=markOut7>Mark end</button><button id=replay7>Play segment</button></div>
+<label>Statement or observed text<textarea id=quote7 rows=3 maxlength=360></textarea></label>
+<button id=rank7>Find related evidence</button><div id=match7></div>
+<label>Case evidence<select id=event7></select></label>
+<div id=explain7></div>
+<label>Analyst assessment<select id=decision7><option>Unresolved against</option><option>Consistent with</option><option>In tension with</option></select></label>
+<label>Reason and alternative explanation<textarea id=reason7 rows=3 maxlength=350></textarea></label>
+<div class=row><button id=link7 class=primary>Save proposed link</button><button id=save7>Export review JSON</button></div>
+<p>Each saved assessment links the hashed video and time range to one event in Link analysis. Exports contain the unmasked statement and rationale. Export the case to preserve all links.</p>
+<output id=vidMessage7></output></article></div></section>
 <section class="pad panel" id=lab hidden>
 <h2>Media lab</h2><p>Local processing only. Files and scores here stay separate from the case. Export or copy findings before closing.</p>
 <div class=cards><article><h2>Satellite image change</h2><p>Choose two aligned images with identical dimensions and extent. Compare visible RGB pixels. Weather and registration errors can dominate results.</p><label>Earlier image<input type=file id=beforePic accept="image/png,image/jpeg,image/webp"></label><label>Later image<input type=file id=afterPic accept="image/png,image/jpeg,image/webp"></label>
@@ -139,7 +187,7 @@ function record(action){trail.push({time:new Date().toISOString(),action});if(tr
 function change(action='Edited event'){dirty=true;revision++;record(action+' · '+(selected?.title||'case'))}
 function replace(items,label,entries=[]){
  if(dirty&&!confirm('Replace unsaved work? Cancel to export first.'))return
- window.endReplay?.();window.resetDesk?.();window.resetAnalysis?.();window.clearNetwork?.();trail=Array.isArray(entries)?entries.slice(-4999).map(e=>({action:String(e?.action),time:String(e?.time)})):[]
+ window.endReplay?.();window.resetMedia7?.();window.resetDesk?.();window.resetAnalysis?.();window.clearNetwork?.();trail=Array.isArray(entries)?entries.slice(-4999).map(e=>({action:String(e?.action),time:String(e?.time)})):[]
  record('Opened '+label);revision++;dirty=false;rows=items;mode=label;selected=null;$('query').value='';$('status').selectedIndex=0;$('notice').textContent='';layers();fit();render();window.switchPanel?.("map");return true
 }
 function layers(){let a=[...new Set(rows.map(r=>r.layer))];$('layer').innerHTML='<option value="">All layers</option>'+a.map(l=>'<option>'+esc(l)+'</option>').join('');$('legend').innerHTML=a.map((l,i)=>'<span><i style="background:'+colors[i%5]+'"></i>'+esc(l)+'</span>').join('')}
@@ -213,4 +261,4 @@ $('clear').onclick=()=>replace([],'Working case')
 $('reset').onclick=()=>replace(Net.demo(demo.map(([title,source,layer,lat,lon,h])=>normalize({title,source,layer,lat,lon,origin:h===14?'Port bulletin':source,time:Date.UTC(2026,5,14,h)}))),'Synthetic demo · 14 Jun 2026')
 window.onbeforeunload=e=>{if(dirty||window.radioDirty){e.preventDefault();e.returnValue=true}}
 $('reset').click()
-</script><script src="workbench.js"></script><script src="sample.js"></script><script src="radio.js"></script><script src="hypotheses.js"></script><script src="analysis.js"></script><script src="review.js"></script><script src="links.js"></script><script src="desk.js"></script></html>
+</script><script src="workbench.js"></script><script src="sample.js"></script><script src="radio.js"></script><script src="hypotheses.js"></script><script src="analysis.js"></script><script src="review.js"></script><script src="links.js"></script><script src="desk.js"></script><script src="exifr.js"></script><script src="training.js"></script><script src="verify-media.js"></script><script src="investigate.js"></script></html>
