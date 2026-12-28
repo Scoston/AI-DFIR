@@ -14,6 +14,7 @@ function refreshPanel(){
  if(panel==='brief'){$('reportPreview').textContent='';briefing()}
  if(panel==='reviewLab')window.reviewCase?.()
  if(panel==='graph'){
+ window.showNetwork?.()
  $('nodes').innerHTML=groups(shown).map(group=>`<article><b class=mint>${esc(group[0].origin)}</b> · ${group.length} report(s)${group.length>1?' · Check dependence':''}${group.map(r=>`<div class=branch>${esc(r.source)} → <button data-row="${shown.indexOf(r)}">${esc(r.title)} · ${stamp(r)} UTC</button></div>`).join('')}</article>`).join('')||'No matching events.'
  }
  if(panel==='audit')$('history').innerHTML=trail.slice().reverse().map(r=>`<div><time>${esc(r.time)}</time> · ${esc(r.action)}</div>`).join('')
@@ -24,10 +25,10 @@ function saveJSON(name,data){
  let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),15000)
 }
 $('stix').onclick=()=>{if(shown.length)saveJSON('tracefield-stix.json',bundle(shown));else $('notice').textContent='No events to export.'}
-$('geo').onclick=()=>saveJSON('tracefield.geojson',{type:'FeatureCollection',features:shown.map(({lat,lon,...properties})=>({type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties}))})
+$('geo').onclick=()=>saveJSON('tracefield.geojson',{type:'FeatureCollection',features:shown.map(({lat,lon,links,...properties})=>({type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties}))})
 function addRows(items,source){
  if(!items.length||items.length+rows.length>2000)throw Error('No usable points or the combined case exceeds 2,000 records.')
- window.endReplay?.();rows.push(...items);selected=items[0];mode=mode.includes('ynthetic')||source.includes('ynthetic')?'Mixed · includes synthetic data':'Working case'
+ Net.validate([...rows,...items]);window.endReplay?.();rows.push(...items);selected=items[0];mode=mode.includes('ynthetic')||source.includes('ynthetic')?'Mixed · includes synthetic data':'Working case'
  change('Added '+items.length+' from '+source);layers();$('query').value='';$('status').selectedIndex=0;fit();render();switchPanel('map');$('notice').textContent='Added '+items.length+' events. Export to keep your work.'
 }
 function guarded(fn){return async e=>{try{$('notice').textContent='';await fn(e)}catch(err){$('notice').textContent=err.message}}}
