@@ -10,6 +10,8 @@ async function start(users,dir,port,authenticate){
  CREATE EXTENSION IF NOT EXISTS postgis;
  CREATE TABLE IF NOT EXISTS workspace (id int PRIMARY KEY, version int, data jsonb);
  INSERT INTO workspace VALUES (1,0,'{"events":[],"mode":"Team case"}') ON CONFLICT DO NOTHING;
+ ALTER TABLE workspace ADD COLUMN IF NOT EXISTS saved_by text;
+ ALTER TABLE workspace ADD COLUMN IF NOT EXISTS approved_by text;
  CREATE TABLE IF NOT EXISTS points (idx int primary key, point geography(Point,4326));
  CREATE INDEX IF NOT EXISTS nearby ON points USING gist(point);
  CREATE TABLE IF NOT EXISTS audit (id bigserial primary key, at timestamptz default now(), actor text, action text, revision int);
@@ -28,7 +30,7 @@ async function start(users,dir,port,authenticate){
    if(!['localhost:'+current,'127.0.0.1:'+current].includes(req.headers.host))return send(403)
    if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return send(403)
    const url=new URL(req.url,'http://localhost'),p=url.pathname
-   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js'].includes(p)){
+   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js'].includes(p)){
     res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':'text/html; charset=utf-8')
     return res.end(fs.readFileSync(__dirname+'/dist'+(p==='/'?'/index.html':p)))
    }
@@ -50,19 +52,47 @@ async function start(users,dir,port,authenticate){
     await log(db,'spatial search',null)
     return send(200,(await db.query('SELECT idx FROM points WHERE case_id=$4 AND ST_DWithin(point, ST_SetSRID(ST_MakePoint($1,$2),4326)::geography,$3) ORDER BY idx',[lon,lat,km*1000,cid])).rows)
    }
+   if(p==='/team/approve'&&req.method==='PUT'){
+    if(u.role!=='editor')return send(403)
+    const rev=Number(url.searchParams.get('revision'))
+    if(!Number.isSafeInteger(rev)||rev<1)return send(400)
+    const approved=await db.transaction(async tx=>{
+     const result=await tx.query('UPDATE workspace SET approved_by=$1 WHERE id=$2 AND version=$3 AND saved_by<>$1 AND approved_by IS NULL RETURNING version',[u.name,cid,rev])
+     if(!result.rows.length)return false
+     await log(tx,'peer sign-off',rev)
+     return true
+    })
+    return send(approved?200:409,{version:rev,approvedBy:approved?u.name:null})
+   }
+   if(p==='/team/summary'&&req.method==='GET'){
+    const row=(await db.query('SELECT * FROM workspace WHERE id=$1',[cid])).rows[0]
+    if(!row.approved_by||row.version!==Number(url.searchParams.get('revision')))return send(409)
+    let counts
+    try{
+     const records=row.data.events.map(e=>({...e,links:e.links||[]}))
+     counts=require('./dist/studio.js').release(records,records.find(e=>e.project)?.project,new Date().toISOString().slice(0,10))
+    }catch{return send(403)}
+    await log(db,'cleared counts',row.version)
+    return send(200,counts)
+   }
    if(p!=='/team/case')return send(404)
    if(req.method==='GET'){
     let r=(await db.query('SELECT * FROM workspace WHERE id=$1',[cid])).rows[0]
     await log(db,'read',r.version)
-    return send(200,{...r.data,version:r.version})
+    return send(200,{...r.data,version:r.version,savedBy:r.saved_by,approvedBy:r.approved_by})
    }
    if(req.method!=='PUT'||u.role!=='editor')return send(403)
    let body='',size=0;req.setEncoding('utf8')
    for await(const part of req){size+=Buffer.byteLength(part);if(size>5000000)return send(413);body+=part}
    let {version,events,trail,mode}=JSON.parse(body)
    if(!Number.isInteger(version)||!Array.isArray(events)||events.length>2000||events.some(e=>![e.lat,e.lon].every(Number.isFinite)||Math.abs(e.lat)>90||Math.abs(e.lon)>180||![e.title,e.layer,e.source].every(s=>typeof s==='string'&&s.trim())||!Number.isFinite(Date.parse(e.time))))return send(400)
+   try{
+    const N=require('./dist/network.js')
+    const checked=N.validate(events.map(N.normalize))
+    events.forEach((e,i)=>{if(e.project)e.project=checked[i].project})
+   }catch{return send(400)}
    let updated=await db.transaction(async tx=>{
-    let r=await tx.query('UPDATE workspace SET version=version+1,data=$1 WHERE id=$3 AND version=$2 RETURNING version',[JSON.stringify({events,mode,trail}),version,cid])
+    let r=await tx.query('UPDATE workspace SET version=version+1,data=$1,saved_by=$4,approved_by=NULL WHERE id=$3 AND version=$2 RETURNING version',[JSON.stringify({events,mode,trail}),version,cid,u.name])
     if(!r.rows.length)return false
     await tx.query('DELETE FROM points WHERE case_id=$1',[cid])
     await tx.query("INSERT INTO points(idx,point,case_id) SELECT ord-1,ST_SetSRID(ST_MakePoint((v->>'lon')::float8,(v->>'lat')::float8),4326)::geography,$2 FROM jsonb_array_elements($1::jsonb) WITH ORDINALITY t(v,ord)",[JSON.stringify(events),cid])
