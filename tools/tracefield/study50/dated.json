@@ -1,0 +1,26 @@
+{
+  "tiles": [
+    {
+      "day": "2026-12-20",
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/2026-12-20/250m/7/27/43.jpeg",
+      "sha256": "83519ca986a8a64ec4f9758dbdb290c606527f70eecf9e033bfb7b3d4f94e009",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "day": "2026-12-27",
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/2026-12-27/250m/7/27/43.jpeg",
+      "sha256": "fcd0a77d69f689fe03b49989e21752548d47c508c29ac9d3895a9a3f244eae48",
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "threshold": 45,
+  "pixels": 262144,
+  "flagged": 144252,
+  "sameImage": 0
+}

@@ -29,6 +29,12 @@ Exploratory software work, no preregistration, no field accuracy estimates. The 
 | TF-511 | [Automation-bias rehearsal](rehearsal.json). Synthetic initially correct participants switched to incorrect advice in the injected AI condition. The scorer recovered 120 harmful switches in each time band. | Zero participants. No measured behavioral effect. |
 | TF-512 | Same rehearsal, 30 scripted identities, 24 cases each. Each of six cells contained 120 observations. The scorer detected all 120 injected deadline overruns. | The 45 and 180 second budgets are design candidates. No human performance result. |
 
+### Dated imagery and source checks
+
+[NOAA-20 VIIRS comparison](dated.py) used the same NASA GIBS layer, resolution and tile address on 20 and 27 December 2026. The comparison flagged 144,252 of 262,144 pixels (55.0%). The same-scene control flagged zero. Swapping the dates preserved the absolute difference count. No corresponding truth mask was available. Atmosphere, viewing conditions and surface changes can all affect the result. The separate labeled benchmark above measures a different sample.
+
+For authenticated narrow text claims, pass the assessment, private source directory, signed custody40 packets indexed by origin, and independently obtained Ed25519 public keys to study50.receipts.screen. The [test](test_receipts.py) shows a complete local example. A missing key, repeated signer key, wrong signer, clipped quote or changed source must fail. Never obtain trust keys from the packet being verified. A valid signature binds the submitted data to a key. The source can still be mistaken or dependent. The browser offers analyst triage only.
+
 ### Checkpoint details
 
 [Inference](infer.py) uses greedy decoding, a 2,048-token context, 24 generated tokens maximum, seed 509, fresh requests and existing prepared evidence. [Rescoring](score.py) checks prompt digests, case order and published model hashes. Invalid answers count as errors. Llama 3.2 1B and Qwen 2.5 0.5B each returned 32 open labels, with eight correct each. SmolLM2 360M returned 24 open labels and eight invalid outputs with eight correct. SmolLM2 135M returned 32 invalid outputs. Repeating a single answer produces 8/32 on this balanced bank. The [raw logs](logs/) contain generated replies and case identifiers. No private evidence was used.
@@ -46,19 +52,19 @@ Done means a bounded capability was implemented and checked. Partial identifies 
 | 01 | Done | Individual USGS and NWS transitions plus newly encountered recent SEC filings in [collector](../ops/engine.mjs). Limited to the configured provider windows. |
 | 02 | Done | NWS status, effective time, expiry, ends and references checked. Expired signals removed from cached active view. |
 | 03 | Done | [Genealogy](../dist/assurance.js) connects declared acquisition, citations, translations, common publishers, original IDs, syndication and exact digests. |
-| 04 | Partial | Missing proof fields trigger a hold. Independent authentication of submitted receipts and concealed origins remains open. |
+| 04 | Partial | [Offline receipt verification](receipts.py) checks signed manifests against pinned keys, file contents and origin. Browser attestations remain unverified. Concealed origins require independent information. |
 | 05 | Done | Concentration and low-validity checks on mixed-label batches. |
-| 06 | Partial | Exact quotation and controlled-language checks for open/closed claims. Semantic support for free text requires review. |
+| 06 | Partial | Exact whole-file quotation in the offline verifier and controlled-language checks for open/closed claims. Semantic support for free text requires review. |
 | 07 | Done | Domain-specific decay and decline checks using the last two ten-outcome windows. A 30-point fall triggers review. |
 | 08 | Done | Default 24-hour assessment cutoff, validity windows and chronology. Review freshness policy for each domain. |
 | 09 | Partial | Tested [encrypted local vault](vault.py) and separation of public feed summaries. Team storage migration and organizational controls remain open. |
 | 10 | Running | [Run history](../MONITOR.md) began on 29 December 2026. Evaluate actual gap distribution and successful polls after 30 days. |
 | 11 | Partial | Seven-language proxy rerun and added Russian and Chinese phrase and uncertainty rules. Independent bilingual validation outstanding. |
 | 12 | Done | Ambiguous registry candidates cause a hold. Reviewed aliases are required. |
-| 13 | Partial | Alternative, response, challenge and reconsideration fields required. An analyst must judge plausibility. |
-| 14 | Partial | Family removal and existing causal sensitivity tools. Effects still depend on analyst-supplied assumptions. |
+| 13 | Done | Compare open and closed by supporting, opposing and unresolved record. Require an alternative, challenge, response and reconsideration condition. An analyst must judge narrative plausibility. |
+| 14 | Done | Recompute the minimum evidence test assuming one shared origin, a halved validity window or removal of sources with limited history. Existing causal sensitivity depends on the stated causal assumptions. |
 | 15 | Done | [Persistent temporal edges](graph.py) include observation, expiry and recorded time. Date-cutoff tests passed. |
-| 16 | Partial | Browser comparison with paired dates and TF-507 reference masks. Georegistration, clouds and independent dated scenes remain open. |
+| 16 | Done | Browser RGB comparison tested with [dated NASA tiles](dated.json) and TF-507 masks. Fixed grid and threshold only. Additional georegistration, cloud masking and physical interpretation remain outside this screen. |
 | 17 | Done | [Two transient lab signers](media.py) each yielded Trusted with its own anchor, Valid under the other, Invalid after modification. [Results](media.json). No claims about real signers or depicted events. |
 | 18 | Done | Show how removing each family changes the independent count, alongside the existing probability scenarios. |
 | 19 | Done | Per-ID Brier score, incorrect and pending forecasts, resolution date and supporting reference checks. A prospective cohort remains open. |
@@ -82,10 +88,11 @@ From tools/tracefield use Node 24 and Python 3.12. Run in an isolated copy. Some
 npm test
 python -B -m study50.score
 python -B -m study50.participants
-python -B -m unittest study50.test_vault
+python -B -m unittest study50.test_vault study50.test_receipts
 python -B study50/graph.py local
 python -B study50/media.py
 python -B study50/languages.py /path/to/verified-language-zips
+python -B study50/dated.py
 python -B study50/imagery.py /path/to/empty-image-cache
 node study50/run.cjs --verify
 python study50/build.py

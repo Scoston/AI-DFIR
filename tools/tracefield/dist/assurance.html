@@ -433,8 +433,26 @@ const Assurance=(()=>{
   if(model?.hold)add('Model output is concentrated or the sample is insufficient')
   const gaps=(data.requirements||[]).filter(q=>!items.some((r,i)=>!resolutions[i].fail.length&&r.requirements?.includes(q.id)&&(!q.categories?.length||q.categories.includes(r.category)))).map(q=>q.id)
   if(gaps.length)add('Unmet collection requirements · '+gaps.join(', '))
+  // Compare only mutually exclusive status predicates. Keep narrative alternatives separate.
+  const eligible=resolutions.filter(x=>x.fail.every(y=>y==='contrary evidence'))
+  const competing=['open','closed'].map(status=>{
+   const supports=eligible.filter(x=>clean(items[+x.ref.slice(1)-1].value)===status)
+   const opposes=eligible.filter(x=>!supports.includes(x))
+   return {status,support:supports.map(x=>x.ref),against:opposes.map(x=>x.ref),origins:unique(supports.map(x=>x.family)).length}
+  })
+  const hypotheses={competing,unresolved:resolutions.filter(x=>!eligible.includes(x)).map(x=>x.ref),alternative:f.alternative,discriminator:f.trigger}
+  const count=xs=>unique(xs.map(x=>x.family)).length
+  const agreed=resolutions.filter(x=>!x.fail.length)
+  function branch(assumption,remaining){
+   return {assumption,remaining,withhold:remaining<2||issues.length>0}
+  }
+  const counterfactuals=[
+   branch('All reported origins share one upstream source',Math.min(1,families.size)),
+   branch('Reports expire after half the chosen window',count(agreed.filter(x=>now-when(items[+x.ref.slice(1)-1].collected)<=ttl*1800000))),
+   branch('Any source with fewer than 20 known outcomes is unavailable',count(agreed.filter(x=>sources.get(items[+x.ref.slice(1)-1].origin).n>=20)))
+  ]
   const influence=[...families].map(family=>({family,remaining:families.size-1,belowMinimum:families.size<=2}))
-  return {state:issues.length?'Hold':'Peer review only',issues,graph,resolutions,families:families.size,influence,gaps,model,sources:[...sources.values()],timeline:timeline.sort((a,b)=>when(a.acquired)-when(b.acquired)),forecast:score(data.forecasts||[],now),release:false}
+  return {state:issues.length?'Hold':'Peer review only',issues,graph,resolutions,hypotheses,counterfactuals,families:families.size,influence,gaps,model,sources:[...sources.values()],timeline:timeline.sort((a,b)=>when(a.acquired)-when(b.acquired)),forecast:score(data.forecasts||[],now),release:false}
  }
  return {genealogy,drift,collapse,score,context,review}
 })()
@@ -454,10 +472,14 @@ function evaluate(){
   const r=Assurance.review(data,Date.now(),Reliability40.interpret)
   add('small','ADVISORY REVIEW')
   add('h2',r.state,r.issues.length?'metric warn':'metric mint')
-  add('p',r.families+' eligible families · '+r.issues.length+' issues · '+r.graph.edges.length+' shared links')
+  add('p','Eligible families · '+r.families+'   /   Issues · '+r.issues.length+'   /   Shared links · '+r.graph.edges.length)
   const ul=add('ul','');for(const issue of r.issues)add('li',issue,'',ul)
   add('h2','Challenge the judgment')
   for(const [k,v] of [['Alternative',data.inputs.alternative],['Assumption',data.inputs.assumptions],['Reconsider when',data.inputs.trigger],['Dissent',data.inputs.dissent]])add('p',k+' · '+(v||'Unrecorded'))
+  for(const x of r.hypotheses.competing)add('p',x.status.toUpperCase()+' · supporting records '+(x.support.join(', ')||'none')+' · contrary records '+(x.against.join(', ')||'none')+' · independent groups '+x.origins)
+  if(r.hypotheses.unresolved.length)add('p','Unresolved · '+r.hypotheses.unresolved.join(', '),'warn')
+  add('h2','Change the assumptions')
+  for(const x of r.counterfactuals)add('p',x.assumption+' → '+x.remaining+' groups · '+(x.withhold?'hold':'peer review only'),x.withhold?'warn':'')
   for(const x of r.influence)add('p','Remove family '+x.family+' → '+x.remaining+' remain'+(x.belowMinimum?' · below minimum':''),x.belowMinimum?'warn':'')
   details('Source links and entity matches',{links:r.graph.edges,rows:r.resolutions})
   details('Timeline and collection gaps',{timeline:r.timeline,gaps:r.gaps})
@@ -476,7 +498,7 @@ $('demo').onclick=()=>{
 }
 $('clear').onclick=()=>{for(const id of ['source','file','batch','phrase','before','after','date1','date2'])$(id).value='';for(const id of ['report','meaning','delta','screened'])$(id).textContent='';$('map').width=1}
 $('translate').onclick=()=>{$('meaning').textContent='Suggestion · '+Assurance.context($('phrase').value,Review40.classify)}
-$('screen').onclick=()=>{const x=Assurance.collapse($('batch').value.split(/\r?\n/).filter(s=>s.trim()));$('screened').textContent=(x.hold?'Hold':'Check evidence')+' · '+x.valid+' valid of '+x.n+' · '+x.distinct+' labels · largest class '+x.peak}
+$('screen').onclick=()=>{const x=Assurance.collapse($('batch').value.split(/\r?\n/).filter(s=>s.trim()));$('screened').textContent=(x.hold?'Hold':'Check evidence')+' · '+x.valid+' valid of '+x.n+' · distinct labels '+x.distinct+' · largest class '+x.peak}
 $('compare').onclick=async()=>{
  const c=$('map');c.width=1
  try{

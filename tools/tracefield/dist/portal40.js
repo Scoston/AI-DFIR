@@ -65,6 +65,8 @@
    const hold=a.assurance.issues.length>0||b.result.decision==='Abstain'||a.plan.some(x=>!x.readyForReview)
    box.append(el('h3',hold?'Hold for review':'Peer review only'),el('p',a.assurance.families+' eligible families · '+a.assurance.issues.length+' review issues'))
    for(const issue of a.assurance.issues.slice(0,8))box.append(el('p',issue))
+   for(const x of a.assurance.hypotheses.competing)box.append(el('p',x.status.toUpperCase()+' · support '+(x.support.join(', ')||'none')+' · contrary '+(x.against.join(', ')||'none')))
+   for(const x of a.assurance.counterfactuals)box.append(el('p',x.assumption+' → '+x.remaining+' groups · '+(hold||x.withhold?'hold':'peer review only')))
    const h=el('h2',hold?'Abstain':'Draft · '+b.result.decision);h.style.color=hold?'#ffbd79':'#58e6ca'
    box.append(h,el('p',b.scope.families.length+' supporting families · '+b.scope.events+' calibration events · '+b.scope.coverage.pairs+' pairs screened'))
    for(const reason of b.result.reasons.slice(0,5))box.append(el('p',reason))

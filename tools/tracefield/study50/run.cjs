@@ -55,3 +55,13 @@ const file=__dirname+'/results.json'
 if(process.argv.includes('--verify'))assert.deepEqual(result,JSON.parse(fs.readFileSync(file)))
 else fs.writeFileSync(file,JSON.stringify(result,null,2)+'\n')
 console.log(result.TF502,result.TF503,result.TF505,result.TF510)
+
+const mixed=fixture()
+Object.assign(mixed.items[1],{value:'open',text:'Pier 7 is open',quote:'Pier 7 is open'})
+const review=evaluate(mixed)
+assert.equal(review.state,'Hold')
+assert.deepEqual(review.hypotheses.competing[0].support,['E2'])
+assert.deepEqual(review.hypotheses.competing[0].against,['E1'])
+assert.equal(evaluate(fixture()).counterfactuals[0].withhold,true)
+assert.equal(evaluate(fixture()).counterfactuals[1].withhold,false)
+assert.equal(evaluate(fixture()).counterfactuals[2].withhold,true)

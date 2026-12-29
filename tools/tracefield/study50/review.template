@@ -34,10 +34,14 @@ function evaluate(){
   const r=Assurance.review(data,Date.now(),Reliability40.interpret)
   add('small','ADVISORY REVIEW')
   add('h2',r.state,r.issues.length?'metric warn':'metric mint')
-  add('p',r.families+' eligible families · '+r.issues.length+' issues · '+r.graph.edges.length+' shared links')
+  add('p','Eligible families · '+r.families+'   /   Issues · '+r.issues.length+'   /   Shared links · '+r.graph.edges.length)
   const ul=add('ul','');for(const issue of r.issues)add('li',issue,'',ul)
   add('h2','Challenge the judgment')
   for(const [k,v] of [['Alternative',data.inputs.alternative],['Assumption',data.inputs.assumptions],['Reconsider when',data.inputs.trigger],['Dissent',data.inputs.dissent]])add('p',k+' · '+(v||'Unrecorded'))
+  for(const x of r.hypotheses.competing)add('p',x.status.toUpperCase()+' · supporting records '+(x.support.join(', ')||'none')+' · contrary records '+(x.against.join(', ')||'none')+' · independent groups '+x.origins)
+  if(r.hypotheses.unresolved.length)add('p','Unresolved · '+r.hypotheses.unresolved.join(', '),'warn')
+  add('h2','Change the assumptions')
+  for(const x of r.counterfactuals)add('p',x.assumption+' → '+x.remaining+' groups · '+(x.withhold?'hold':'peer review only'),x.withhold?'warn':'')
   for(const x of r.influence)add('p','Remove family '+x.family+' → '+x.remaining+' remain'+(x.belowMinimum?' · below minimum':''),x.belowMinimum?'warn':'')
   details('Source links and entity matches',{links:r.graph.edges,rows:r.resolutions})
   details('Timeline and collection gaps',{timeline:r.timeline,gaps:r.gaps})
@@ -56,7 +60,7 @@ $('demo').onclick=()=>{
 }
 $('clear').onclick=()=>{for(const id of ['source','file','batch','phrase','before','after','date1','date2'])$(id).value='';for(const id of ['report','meaning','delta','screened'])$(id).textContent='';$('map').width=1}
 $('translate').onclick=()=>{$('meaning').textContent='Suggestion · '+Assurance.context($('phrase').value,Review40.classify)}
-$('screen').onclick=()=>{const x=Assurance.collapse($('batch').value.split(/\r?\n/).filter(s=>s.trim()));$('screened').textContent=(x.hold?'Hold':'Check evidence')+' · '+x.valid+' valid of '+x.n+' · '+x.distinct+' labels · largest class '+x.peak}
+$('screen').onclick=()=>{const x=Assurance.collapse($('batch').value.split(/\r?\n/).filter(s=>s.trim()));$('screened').textContent=(x.hold?'Hold':'Check evidence')+' · '+x.valid+' valid of '+x.n+' · distinct labels '+x.distinct+' · largest class '+x.peak}
 $('compare').onclick=async()=>{
  const c=$('map');c.width=1
  try{

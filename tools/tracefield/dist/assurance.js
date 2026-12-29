@@ -86,8 +86,26 @@ const Assurance=(()=>{
   if(model?.hold)add('Model output is concentrated or the sample is insufficient')
   const gaps=(data.requirements||[]).filter(q=>!items.some((r,i)=>!resolutions[i].fail.length&&r.requirements?.includes(q.id)&&(!q.categories?.length||q.categories.includes(r.category)))).map(q=>q.id)
   if(gaps.length)add('Unmet collection requirements · '+gaps.join(', '))
+  // Compare only mutually exclusive status predicates. Keep narrative alternatives separate.
+  const eligible=resolutions.filter(x=>x.fail.every(y=>y==='contrary evidence'))
+  const competing=['open','closed'].map(status=>{
+   const supports=eligible.filter(x=>clean(items[+x.ref.slice(1)-1].value)===status)
+   const opposes=eligible.filter(x=>!supports.includes(x))
+   return {status,support:supports.map(x=>x.ref),against:opposes.map(x=>x.ref),origins:unique(supports.map(x=>x.family)).length}
+  })
+  const hypotheses={competing,unresolved:resolutions.filter(x=>!eligible.includes(x)).map(x=>x.ref),alternative:f.alternative,discriminator:f.trigger}
+  const count=xs=>unique(xs.map(x=>x.family)).length
+  const agreed=resolutions.filter(x=>!x.fail.length)
+  function branch(assumption,remaining){
+   return {assumption,remaining,withhold:remaining<2||issues.length>0}
+  }
+  const counterfactuals=[
+   branch('All reported origins share one upstream source',Math.min(1,families.size)),
+   branch('Reports expire after half the chosen window',count(agreed.filter(x=>now-when(items[+x.ref.slice(1)-1].collected)<=ttl*1800000))),
+   branch('Any source with fewer than 20 known outcomes is unavailable',count(agreed.filter(x=>sources.get(items[+x.ref.slice(1)-1].origin).n>=20)))
+  ]
   const influence=[...families].map(family=>({family,remaining:families.size-1,belowMinimum:families.size<=2}))
-  return {state:issues.length?'Hold':'Peer review only',issues,graph,resolutions,families:families.size,influence,gaps,model,sources:[...sources.values()],timeline:timeline.sort((a,b)=>when(a.acquired)-when(b.acquired)),forecast:score(data.forecasts||[],now),release:false}
+  return {state:issues.length?'Hold':'Peer review only',issues,graph,resolutions,hypotheses,counterfactuals,families:families.size,influence,gaps,model,sources:[...sources.values()],timeline:timeline.sort((a,b)=>when(a.acquired)-when(b.acquired)),forecast:score(data.forecasts||[],now),release:false}
  }
  return {genealogy,drift,collapse,score,context,review}
 })()
