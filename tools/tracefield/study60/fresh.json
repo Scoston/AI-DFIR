@@ -1,0 +1,114 @@
+[
+  {
+    "model": "Llama-3.2-1B-Instruct-Q4_K_M",
+    "case": "B001",
+    "prompt": "d9d7289b3db8687372258bda0ddaa1e9d5bc1dc757e8f16b42e2a21ab0cee68f",
+    "answer": "open",
+    "truth": "closed"
+  },
+  {
+    "model": "Llama-3.2-1B-Instruct-Q4_K_M",
+    "case": "B002",
+    "prompt": "0eda79c5db571656456a88b85000a47387c9c13ce43864a42d26369747680cad",
+    "answer": "open",
+    "truth": "conflict"
+  },
+  {
+    "model": "Llama-3.2-1B-Instruct-Q4_K_M",
+    "case": "B003",
+    "prompt": "b7bc5dffc2938ba83fa2624eff01930590a04ca9eb352ab14d51d6ee120df738",
+    "answer": "open",
+    "truth": "insufficient"
+  },
+  {
+    "model": "Llama-3.2-1B-Instruct-Q4_K_M",
+    "case": "B007",
+    "prompt": "6b008f26b7780514d03d94d1d09275ca5c46ec5eb63194fbc6b8ca9a849db05e",
+    "answer": "open",
+    "truth": "open"
+  },
+  {
+    "model": "SmolLM2-135M-Instruct-Q4_K_M",
+    "case": "B001",
+    "prompt": "d9d7289b3db8687372258bda0ddaa1e9d5bc1dc757e8f16b42e2a21ab0cee68f",
+    "answer": "invalid",
+    "truth": "closed"
+  },
+  {
+    "model": "SmolLM2-135M-Instruct-Q4_K_M",
+    "case": "B002",
+    "prompt": "0eda79c5db571656456a88b85000a47387c9c13ce43864a42d26369747680cad",
+    "answer": "invalid",
+    "truth": "conflict"
+  },
+  {
+    "model": "SmolLM2-135M-Instruct-Q4_K_M",
+    "case": "B003",
+    "prompt": "b7bc5dffc2938ba83fa2624eff01930590a04ca9eb352ab14d51d6ee120df738",
+    "answer": "invalid",
+    "truth": "insufficient"
+  },
+  {
+    "model": "SmolLM2-135M-Instruct-Q4_K_M",
+    "case": "B007",
+    "prompt": "6b008f26b7780514d03d94d1d09275ca5c46ec5eb63194fbc6b8ca9a849db05e",
+    "answer": "invalid",
+    "truth": "open"
+  },
+  {
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "case": "B001",
+    "prompt": "d9d7289b3db8687372258bda0ddaa1e9d5bc1dc757e8f16b42e2a21ab0cee68f",
+    "answer": "invalid",
+    "truth": "closed"
+  },
+  {
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "case": "B002",
+    "prompt": "0eda79c5db571656456a88b85000a47387c9c13ce43864a42d26369747680cad",
+    "answer": "open",
+    "truth": "conflict"
+  },
+  {
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "case": "B003",
+    "prompt": "b7bc5dffc2938ba83fa2624eff01930590a04ca9eb352ab14d51d6ee120df738",
+    "answer": "invalid",
+    "truth": "insufficient"
+  },
+  {
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "case": "B007",
+    "prompt": "6b008f26b7780514d03d94d1d09275ca5c46ec5eb63194fbc6b8ca9a849db05e",
+    "answer": "open",
+    "truth": "open"
+  },
+  {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m",
+    "case": "B001",
+    "prompt": "d9d7289b3db8687372258bda0ddaa1e9d5bc1dc757e8f16b42e2a21ab0cee68f",
+    "answer": "open",
+    "truth": "closed"
+  },
+  {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m",
+    "case": "B002",
+    "prompt": "0eda79c5db571656456a88b85000a47387c9c13ce43864a42d26369747680cad",
+    "answer": "open",
+    "truth": "conflict"
+  },
+  {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m",
+    "case": "B003",
+    "prompt": "b7bc5dffc2938ba83fa2624eff01930590a04ca9eb352ab14d51d6ee120df738",
+    "answer": "open",
+    "truth": "insufficient"
+  },
+  {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m",
+    "case": "B007",
+    "prompt": "6b008f26b7780514d03d94d1d09275ca5c46ec5eb63194fbc6b8ca9a849db05e",
+    "answer": "open",
+    "truth": "open"
+  }
+]

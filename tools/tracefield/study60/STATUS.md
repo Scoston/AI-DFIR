@@ -3,7 +3,7 @@ Scope is limited to the stated implementation or test. Partial means further wor
 
 |ID|Status|Evidence or remaining work|
 |---|---|---|
-601|Partial|Four primary triggers and separate hourly recovery configured. Observe unattended recovery and trigger coverage.|
+601|Partial|Four primary triggers and separate hourly recovery configured. Recovery attempt 5 on run 52605302298 passed. Trigger cadence remains unverified.|
 602|Implemented|timing.mjs includes the active gap, with boundary and idempotence tests.|
 603|Partial|Public checkpoint, cached database, private SQLite journal. Independent hosted evidence store outstanding.|
 604|Partial|Automatic checkpoint restore comparison passed. End-to-end recovery SLA unmeasured.|
@@ -37,7 +37,7 @@ Scope is limited to the stated implementation or test. Partial means further wor
 632|Partial|Smoothed binary update in drift simulation only.|
 633|Partial|Time-ordered forecast scoring tested. Prospective outcomes pending.|
 634|Partial|Simulated drift evaluation. Production continuous monitoring pending.|
-635|Open|Local model replay only. Commercial endpoints untested.|
+635|Partial|16 fresh local calls across four checkpoints. Commercial endpoints untested.|
 636|Partial|Duplicate and conflicting synthetic inputs. Representative deception benchmark outstanding.|
 637|Partial|Aggregate-only journal summary. No formal privacy guarantee.|
 638|Partial|Offline conflict rejection. No automated bidirectional synchronization.|
@@ -50,7 +50,7 @@ Scope is limited to the stated implementation or test. Partial means further wor
 645|Partial|Reproduction commands and checks. Clean independent replication pending.|
 646|Partial|Workspace ACL tests. Hosted isolation review pending.|
 647|Partial|Research metrics and feed flags. Formal scorecard acceptance pending.|
-648|Partial|Labels, status region, responsive layout. Live clear and reset checked. Full browser suite and user study pending.|
+648|Partial|Labels, status region, responsive layout. Eight live cases, clear, reset and download trigger checked. Full browser suite and user study pending.|
 649|Open|External replication required.|
 650|Pending|Existing 30-day evaluation scheduled for January 28, 2027.|
 

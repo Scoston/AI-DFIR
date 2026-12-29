@@ -19,20 +19,25 @@ export async function mirror(db,now=Date.now(),fetcher=fetch){
  const q=(sql,...args)=>db.prepare(sql).bind(...args)
  const old=(await db.prepare("SELECT sample,attempt FROM tf_status WHERE id='mirror'").all()).results[0]
  let state=old?JSON.parse(old.sample):null,delayed=false
- if(!old||now-old.attempt>2*minute){
+ const refresh=state&&now-state.last>25*minute?75000:2*minute
+ if(!old||now-old.attempt>refresh){
   try{
-   const r=await fetcher(origin+'?window='+Math.floor(now/(2*minute)),{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(12000)})
-   if(!r.ok)throw Error('Origin unavailable')
-   let d=verify((await r.json()).state,now)
-   if(now-d.last>25*minute){
+   let d
+   const window=Math.floor(now/refresh)
+   try{
+    const r=await fetcher(origin+'?window='+window,{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(8000)})
+    if(r.ok)d=verify((await r.json()).state,now)
+   }catch{/* try the fixed repository API below */}
+   if(!d||now-d.last>25*minute||(state&&d.last<state.last)){
     try{
-     const alt=await fetcher('https://api.github.com/repos/Scoston/AI-DFIR/contents/tracefield-public.json?ref=tracefield-data',{headers:{Accept:'application/vnd.github.raw+json','User-Agent':'TraceField-Mirror'},redirect:'error',signal:AbortSignal.timeout(5000)})
+     const alt=await fetcher('https://api.github.com/repos/Scoston/AI-DFIR/contents/tracefield-public.json?ref=tracefield-data',{headers:{Accept:'application/vnd.github.raw+json','User-Agent':'TraceField-Mirror','Cache-Control':'no-cache'},redirect:'error',signal:AbortSignal.timeout(5000)})
      if(alt.ok){
       const candidate=verify((await alt.json()).state,now)
-      if(candidate.last>d.last)d=candidate
+      if(!d||candidate.last>d.last)d=candidate
      }
-    }catch{/* expose age of verified copy */}
+    }catch{/* retain the newest verified copy */}
    }
+   if(!d)throw Error('No valid upstream snapshot')
    if(state&&d.last<state.last)throw Error('Older snapshot')
    await db.batch([
     q("INSERT INTO tf_status VALUES ('mirror',?,?,?,0,'',?,?,'') ON CONFLICT(id) DO UPDATE SET attempt=excluded.attempt,ok=excluded.ok,due=excluded.due,total=excluded.total,sample=excluded.sample WHERE excluded.ok>=tf_status.ok",now,d.last,now+2*minute,d.feeds.length,JSON.stringify(d)),

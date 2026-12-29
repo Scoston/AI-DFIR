@@ -57,6 +57,19 @@ broken.state.feeds[0].url='https://wrong.invalid/'
 assert.equal((await mirror(DB,now+500000,async()=>Response.json(broken))).mirror,'delayed')
 assert.equal((await mirror(DB,now+900000,async()=>Response.json(run2))).last,now+900000)
 assert.equal((await mirror(DB,now+6000000,async()=>Response.json(run))).heartbeat,'overdue')
+const newer=await cycle(run2,now+6100000,{},fake)
+let calls=0
+const recovered=await mirror(DB,now+6100000,async url=>{
+ calls++
+ if(url.startsWith('https://raw.githubusercontent.com/'))throw Error('simulated outage')
+ assert(url.startsWith('https://api.github.com/repos/Scoston/AI-DFIR/contents/'))
+ return Response.json(newer)
+})
+assert.equal(calls,2)
+assert.equal(recovered.last,now+6100000)
+assert.equal(recovered.mirror,'available')
+assert.equal((await mirror(DB,now+6300000,async()=>Response.json(run))).last,recovered.last)
+console.log('Verified fallback on primary outage and rejected older copies')
 console.log('Monitor checks passed: read-only, cache, lease, empty vs failure, retry, redaction, incident, recovery, last good data, overdue and retention.')
 
 // Exercise an entire retention window without contacting providers.
