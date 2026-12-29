@@ -38,9 +38,15 @@ async function start(users,dir,port,authenticate,options={}){
    }else if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return send(403)
    const url=new URL(req.url,'http://localhost'),p=url.pathname
    if(origin&&p==='/team-workspace'&&req.method==='GET'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(fs.readFileSync(__dirname+'/dist/index.html'))}
-   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/exifr.js','/training.js','/verify-media.js','/investigate.js','/globe.js','/atlas.js','/spatial.js','/forensics.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js','/observations.js','/monitor.js','/social.js','/setup.js','/sources.js','/research.js'].includes(p)){
+   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/exifr.js','/training.js','/verify-media.js','/investigate.js','/globe.js','/atlas.js','/spatial.js','/forensics.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js','/observations.js','/monitor.js','/social.js','/setup.js','/sources.js','/research.js','/maritime.js','/release.js'].includes(p)){
     res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':'text/html; charset=utf-8')
     return res.end(fs.readFileSync(__dirname+'/dist'+(p==='/'?'/index.html':p)))
+   }
+   if(req.method==='GET'&&/^\/face\/(face-api\.js|LICENSE\.txt|[a-z0-9_]+(\.bin|-weights_manifest\.json))$/.test(p)){
+    const file=__dirname+'/dist'+p
+    if(!fs.existsSync(file))return send(404)
+    res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':p.endsWith('.json')?'application/json':'application/octet-stream')
+    return res.end(fs.readFileSync(file))
    }
    if(p==='/team/info')return send(200,{service:'TraceField',gateway:!!origin})
    let u=authenticate?await authenticate(origin?'Bearer '+(req.headers['x-forwarded-access-token']||''):req.headers.authorization):users.find(user=>crypto.timingSafeEqual(digest('Bearer '+user.token),digest(req.headers.authorization||'')))
