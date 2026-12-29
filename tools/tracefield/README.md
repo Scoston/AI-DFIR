@@ -2,6 +2,12 @@
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
 
+## Research website and model comparison
+
+[Explore the interactive research website](https://tracefield.stephencoston27.chatgpt.site/research/) · [Experiment](MODELS22.md) · [Raw scores](MODELS22.json) · [Verification log](VERIFY22.md) · [Review and recruitment drafts](study22/)
+
+The public website covers the original validation, archive corrections, temporal replay, simulated analyst rehearsal and four-model comparison. No human performance or language-model results are claimed. Run `python compare22.py verify` and `python build-research.py` with Pandoc installed to regenerate the research pages in dist/research. Serve that directory as static content. Never deploy a private study directory.
+
 ## Three-arm analyst study · Rehearsal
 
 [Try the practice case](https://tracefield.stephencoston27.chatgpt.site/trial.html) · [Protocol and offline coordinator instructions](TRIAL.md) · [Software rehearsal](REHEARSAL.json)
