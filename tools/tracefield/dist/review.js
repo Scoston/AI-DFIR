@@ -36,7 +36,7 @@ function reviewCase(){
  $('scope').textContent=shown.length+' records · '+groups.size+' origin labels'
  $('ideaResult').textContent=''
  $('conflicts').innerHTML=issues.map(c=>'<div>'+esc(c.field)+' · '+cite(c.i)+' '+esc(c.value)+' vs '+cite(c.j)+' '+esc(c.other)+'</div>').join('')||'No matches under these rules. Check free text separately.'
- $('scores').innerHTML=scores.map((s,i)=>'<div class="row scoreRow">'+cite(i)+' <small>'+s.count+' with same origin · dependency '+s.dependency+' · provenance '+s.provenance+(s.shared?' · shared digest':'')+'</small></div>').join('')
+ $('scores').innerHTML=scores.map((s,i)=>'<div class="row scoreRow">'+cite(i)+' <small>'+s.count+' in dependency family · dependency '+s.dependency+' · provenance '+s.provenance+(s.shared?' · shared digest':'')+'</small></div>').join('')
  const i=shown.indexOf(selected)
  if(i<0)$('ideas').textContent='Select an event in Explorer.'
  if(i>=0){
