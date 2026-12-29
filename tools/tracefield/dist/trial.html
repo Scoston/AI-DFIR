@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TraceField | Decision study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:4vw 20px;background:#071423;color:#eef6fc;font:16px/1.55 system-ui}article,aside{border:1px solid #355365;background:#102438;padding:20px;border-radius:14px;margin:16px 0}small,a,strong{color:#73e9cb}h1,h2{line-height:1.2}button,select,input{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #618094;background:#102438;color:white;margin:6px 4px}button{background:#78f2cb;color:#061c23;font-weight:650;cursor:pointer}button:disabled{opacity:.45}button:focus-visible,select:focus-visible{outline:3px solid orange}table{font-size:14px;border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px;border-bottom:1px solid #345063}div{overflow:auto}label{display:block}progress{accent-color:#73e9cb;width:100%}summary{cursor:pointer}
+</style></head>
+<body><small>TRACEFIELD / DECISION STUDY &nbsp; 01</small>
+<main id="screen"></main>
+<script>
+'use strict'
+const packet=null/*PACKET*/
+const main=document.getElementById('screen')
+const options='<option value="">Choose a judgment</option>'+['open','closed','conflict','insufficient'].map(x=>'<option>'+x+'</option>').join('')
+const rules='<p>Determine the site status at 12:00 UTC on May 12, 2026. Ignore records collected or entered after noon. Include a record only when start ≤ noon &lt; end. Keep the latest eligible collection per record ID, including ties.</p><p>Any disagreement among retained reports means <strong>conflict</strong>. Otherwise require two distinct origins for <strong>open</strong> or <strong>closed</strong>. With fewer, choose <strong>insufficient</strong>.</p>'
+const demo={mode:'practice',cases:[{id:'Practice harbor',rows:[['a','North','closed',9,9,6,16],['b','South','open',11,11,9,16],['c','West','closed',10,14,9,15]].map(([link,origin,text,...times])=>{
+ const [collected,ingested,effective,until]=times.map(h=>'2026-05-12T'+String(h).padStart(2,'0')+':00:00Z')
+ return {link,origin,text,collected,ingested,effective,until}
+}),aid:{summary:[['a','closed',1],['b','open',2]],families:2,disagreement:true}}]}
+const study=packet||demo,responses=[]
+function welcome(){
+ main.innerHTML=packet?'<h1>Individual exercise</h1><p>'+study.cases.length+' synthetic cases · '+(packet.mode==='exercise'?'Software rehearsal':'Coordinator-issued packet')+'</p>':'<h1>How does assistance change a decision?</h1><p>Three conditions compare unaided review, a fixed AI classifier and TraceField evidence review. Scorers see coded groups until the analysis is locked.</p><aside><strong>Practice only · No human results</strong><p>One synthetic case. No registration, uploads or data collection.</p><a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/TRIAL.md">Read the study protocol ↗</a></aside>'
+ main.innerHTML+='<article><h2>Decision rules</h2>'+rules+'</article><p>Record a first judgment, review the evidence again, then record your final answer and confidence. Available aids may be wrong.</p>'+(packet?'<p>Stay on this page. Answers remain in memory until you download the file. Closing or reloading loses progress. You may withdraw by closing the page. Follow your coordinator’s private return instructions.</p><label><input id="confirm" type="checkbox"> I have received the study information and voluntarily agree to proceed.</label>':'')+'<button id="begin">'+(packet?'Begin exercise':'Try practice case')+'</button>'
+ const begin=document.querySelector('#begin')
+ if(packet){begin.disabled=true;document.querySelector('#confirm').onchange=e=>begin.disabled=!e.target.checked}
+ begin.onclick=show
+}
+function show(){
+ const c=study.cases[responses.length],hour=x=>x.slice(11,16)
+ main.innerHTML='<h1>'+c.id+'</h1>Case '+(responses.length+1)+' of '+study.cases.length+'<progress aria-label="Completed" value="'+responses.length+'" max="'+study.cases.length+'"></progress><details open><summary>Decision rules</summary>'+rules+'</details><div><table><caption>Reports · All times UTC</caption><thead><tr>'+['ID','Origin','Status','Collected','Entered','Start','End'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+c.rows.map(r=>'<tr>'+[r.link.split('/').pop(),r.origin,r.text,...[r.collected,r.ingested,r.effective,r.until].map(hour)].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><section><label>First judgment <select required>'+options+'</select></label><button id="commit">Lock first judgment</button></section>'
+ window.scrollTo(0,0)
+ const start=performance.now(),section=document.querySelector('section')
+ document.querySelector('#commit').onclick=()=>{
+  const select=section.querySelector('select')
+  if(!select.reportValidity())return
+  const first=select.value,a=c.aid
+  const help=!a?'Review the original reports again.':a.suggestion?'Classifier suggestion · '+a.suggestion+' ('+a.votes+' of 11 nearest training examples). Votes are not a probability.':'TraceField · '+a.families+' possible source families. Disagreement detected · '+(a.disagreement?'yes':'no')+'<br>'+a.summary.map(([id,text,f])=>id+' · '+text+' · family '+f).join('<br>')
+  section.innerHTML='<aside>First judgment · '+first+'<p>'+help+'</p></aside><label>Final judgment <select required>'+options+'</select></label><label>Chance that your final answer is correct (%) <input type="number" min="0" max="100" step="1" required></label><button id="next">Save final judgment</button>'
+  section.querySelector('button').onclick=()=>{
+   const sel=section.querySelector('select'),input=section.querySelector('input')
+   if(!sel.reportValidity()||!input.reportValidity())return
+   responses.push({id:c.id,first,final:sel.value,confidence:input.valueAsNumber,ms:Math.max(1,Math.round(performance.now()-start))})
+   if(responses.length<study.cases.length)return show()
+   if(!packet){
+    main.innerHTML='<h1>Practice complete</h1><article>Your answer · '+sel.value+'<p><strong>Expected judgment · conflict</strong></p>North and South disagree. West entered the system at 14:00 and was unavailable at noon.</article><button>Practice again</button> <a href="./">Return to TraceField</a>'
+    document.querySelector('button').onclick=()=>{responses.length=0;welcome()}
+    return
+   }
+   main.innerHTML='<h1>Responses complete</h1><p>Save the file and send it through the coordinator’s agreed private channel. Nothing has been uploaded.</p><button>Download responses</button>'
+   document.querySelector('button').onclick=()=>{
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(new Blob([JSON.stringify({id:packet.id,mode:packet.mode,confirmed:true,responses})],{type:'application/json'}))
+    link.download=packet.id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+   }
+  }
+ }
+}
+welcome()
+</script></body></html>
