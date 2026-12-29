@@ -63,3 +63,8 @@ async function exercise(){
  console.log('v3 assessment, lab, team decisions and expiry passed')
 }
 exercise().catch(e=>{console.error(e);process.exitCode=1})
+const linked=[{text:'Pier open'},{text:'Pier open via bulletin'}]
+a.deepEqual(L.dependencyReview(linked,[0,0]).signals,[])
+a.equal(L.dependencyReview(linked,[0,1]).signals.length,1)
+a.equal(L.dependencyReview([{text:'Порт'},{text:'Harbor'}],[0,1]).signals.length,0)
+a.equal(L.dependencyReview(Array.from({length:102},()=>({text:'x'})),Array.from({length:102},(_,i)=>i)).truncated,true)
