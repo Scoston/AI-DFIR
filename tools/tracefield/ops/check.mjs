@@ -58,3 +58,42 @@ assert.equal((await mirror(DB,now+500000,async()=>Response.json(broken))).mirror
 assert.equal((await mirror(DB,now+900000,async()=>Response.json(run2))).last,now+900000)
 assert.equal((await mirror(DB,now+6000000,async()=>Response.json(run))).heartbeat,'overdue')
 console.log('Monitor checks passed: read-only, cache, lease, empty vs failure, retry, redaction, incident, recovery, last good data, overdue and retention.')
+
+// Exercise an entire retention window without contacting providers.
+import {gzipSync,gunzipSync} from 'node:zlib'
+assert.equal(readFileSync('ops/tables.sql','utf8').trim(),readFileSync('drizzle/0000_tracefield.sql','utf8').trim())
+const day=86400000, tick=900000, start=Date.UTC(2026,10,30,23,55)
+const previous={archive:''}, history=[]
+for(const f of sources(start)){
+ for(let t=start-31*day;t<start;t+=f.minutes*60000)
+  history.push([history.length+1,f.id,t,history.length%123,'OK',0])
+}
+previous.archive=gzipSync(JSON.stringify({tf_history:history,tf_status:[],tf_pulse:[]})).toString('base64')
+let time=start
+async function scenarios(url){
+ if(url.includes('weather.gov'))return Response.json({features:time<start+2*tick?[{properties:{severity:'Severe',headline:'Test warning'}}]:[]})
+ if(url.includes('usgs.gov'))return Response.json({metadata:{generated:time},features:[{properties:{mag:time<start+2*tick?6.1:4,place:'Test region'}}]})
+ if(url.includes('data.sec.gov')){
+  const cik=Number(url.match(/CIK(\d+)/)[1])
+  return Response.json({cik,filings:{recent:{form:['8-K'],filingDate:['2026-11-30'],accessionNumber:[time===start?'A':'B']}}})
+ }
+ return new Response('',{status:503})
+}
+let batch=await cycle(previous,time,{},scenarios)
+const decode=b=>JSON.parse(gunzipSync(Buffer.from(b.archive,'base64')))
+const rows=decode(batch).tf_history
+assert(rows.length>12000&&rows.every(row=>row[2]>=start-30*day))
+assert(JSON.stringify(batch).length<1000000)
+assert.equal(batch.state.alerts.filter(x=>['weather','quake'].includes(x.source)).length,2)
+const firstId=batch.state.alerts[0].id
+time+=tick
+batch=await cycle(batch,time,{},scenarios)
+assert.equal(batch.state.alerts[0].id,firstId)
+time+=tick
+batch=await cycle(batch,time,{},scenarios)
+assert.equal(batch.state.alerts.filter(x=>x.message==='Event threshold cleared').length,2)
+time=start+12*tick
+batch=await cycle(batch,time,{},scenarios)
+assert.equal(batch.state.alerts.filter(x=>x.message.startsWith('Filing changed')).length,6)
+await assert.rejects(cycle({archive:'invalid'},time,{},scenarios))
+console.log('Synthetic rollover passed:',rows.length,'retained rows,',JSON.stringify(batch).length,'bytes. Threshold, duplicate, clearing, filing and corrupt checkpoint checks passed.')
