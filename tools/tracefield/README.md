@@ -2,11 +2,17 @@
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
 
+## Four-interface language-model pilot
+
+[Published report and archive](https://doi.org/10.5281/zenodo.25737430) · [Case explorer](https://scoston.github.io/AI-DFIR/#pilot) · [Methods](study23/README.md) · [Responses](study23/responses.csv)
+
+On one shared 24-case prompt per browser interface, GPT-6 Luna matched 22 references and Claude Haiku 5.5 and Gemini Helium each matched 24. Llama 4 Maverick supplied no first-turn labels. A separately prompted follow-up matched six. These interface observations cannot establish a general model ranking. This pilot is separate from the planned 480 independent requests per LLM and the earlier classifier benchmark. Run `python -B study23/score.py --verify` and `python -B -m unittest test_pilot23` to reproduce the scoring and verify every prompt row against the JavaScript source bank.
+
 ## Research website and model comparison
 
 [GitHub Pages research website](https://scoston.github.io/AI-DFIR/) · [Workbench research mirror](https://tracefield.stephencoston27.chatgpt.site/research/) · [Experiment](MODELS22.md) · [Raw scores](MODELS22.json) · [Verification log](VERIFY22.md) · [Review and recruitment drafts](study22/)
 
-The public website covers the original validation, archive corrections, temporal replay, simulated analyst rehearsal and four-model comparison. No human performance or language-model results are claimed. Run `python compare22.py verify` and `python build-research.py` with Pandoc installed to regenerate the research pages in dist/research. Serve that directory as static content. Never deploy a private study directory.
+The public website covers the original validation, archive corrections, temporal replay, simulated analyst rehearsal and four-model comparison. No human performance results are claimed. Run `python compare22.py verify` and `python build-research.py` with Pandoc installed to regenerate the research pages in dist/research. Serve that directory as static content. Never deploy a private study directory.
 
 ## Three-arm analyst study · Rehearsal
 
