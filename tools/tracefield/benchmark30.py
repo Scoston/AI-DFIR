@@ -1,5 +1,7 @@
 """Run from the project root. Only sends the fixed public evidence bank to local proxies."""
 import argparse,json,random,itertools
+from datetime import datetime, timezone
+from http.client import HTTPException
 from pathlib import Path
 from compare22 import load,prompts,eligible,reference,CODES,digest
 from llm22 import local
@@ -61,6 +63,14 @@ def paired_report(path,packets,jobs,draws=2000):
                 fingerprint=item.get('response')
                 if not isinstance(fingerprint,str) or len(fingerprint)!=64 or any(c not in '0123456789abcdef' for c in fingerprint):
                     raise ValueError('Missing or invalid response digest')
+            if 'runVersion' in item:
+                if item['runVersion']!=4 or item.get('body')!=request_body(lookup[cid],arm,model):
+                    raise ValueError('Changed prompt or settings')
+                if 'error' not in item:
+                    if digest(item.get('reply'))!=item['response'] or item['reply']['model']!=model:
+                        raise ValueError('Changed response')
+                    raw=item['reply']['choices'][0]['message']['content'].strip().lower()
+                    if answer!=(raw if raw in CODES else None):raise ValueError('Changed label')
             observed[key]=answer
     if observed.keys()!=expected or len(set(versions.values()))!=len(versions):
         raise ValueError('Incomplete schedule or reused model')
@@ -102,13 +112,16 @@ def collect(config,packets,jobs,path,send=local):
             model=config[family]['model']
             body=request_body(p,arm,model)
             result={'family':family,'model':model,'repeat':repeat,'arm':arm,'id':p['id'],'request':digest(body)}
+            result.update(runVersion=4,body=body,started=datetime.now(timezone.utc).isoformat(),
+                          settings='provider defaults unless changed by proxy')
             try:
                 reply=send(config[family]['port'],body)
                 if reply['model']!=model:raise ValueError('Version mismatch')
                 answer=reply['choices'][0]['message']['content'].strip().lower()
-                result.update(response=digest(reply),answer=answer if answer in CODES else None)
-            except (OSError,KeyError,ValueError,TypeError,IndexError,AttributeError) as err:
+                result.update(reply=reply,response=digest(reply),answer=answer if answer in CODES else None)
+            except (OSError,HTTPException,KeyError,ValueError,TypeError,IndexError,AttributeError) as err:
                 result.update(error=type(err).__name__,answer=None)
+            result['finished']=datetime.now(timezone.utc).isoformat()
             a=totals.setdefault((family,arm),[0,0,0])
             a[0]+=1
             a[1]+=int(result['answer'] is not None)

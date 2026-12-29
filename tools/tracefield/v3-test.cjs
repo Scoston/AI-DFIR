@@ -1,6 +1,6 @@
 'use strict'
 const a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),D=require('./dist/decision30'),E=require('./dist/evidence'),Q=require('./dist/science'),L=require('./dist/lab30')
-const {now,cal,fixture}=require('./study30/fixtures.cjs'),{rows,f}=fixture()
+const {now,cal,fixture}=require('./study40/fixture.cjs'),{rows,f}=fixture()
 const assess=(r=rows,b=f,c=cal)=>Q.assess(r,b,c,'file','test',now).result.decision
 const changed=x=>[rows[0],{...rows[1],...x}]
 a.equal(assess(),'Leans yes')
@@ -46,6 +46,12 @@ async function exercise(){
   a.deepEqual(await (await request(3)).json(),[])
   const vote={anchor,verdict:'approve',reason:'Independently checked'}
   for(const i of [0,3])a.equal((await request(i,vote)).status,409)
+  const blind=(await (await request(1,null,'?anchor='+anchor)).json())[0]
+  a(blind.blind&&!blind.journal&&!blind.verdict&&blind.evidence.length===2)
+  const first={anchor,initial:'closed',reason:'Independent view'}
+  a.equal((await request(1,vote)).status,409)
+  a.equal((await request(1,first)).status,200)
+  a.equal((await request(1,first)).status,409)
   a.equal((await request(1,vote)).status,200)
   a.equal((await request(1,vote)).status,409)
   const meta=await (await request(2)).json()
@@ -54,17 +60,25 @@ async function exercise(){
   $('m_confidence').value='low';await $('lock20').onclick()
   const j={history:window.snapshot30().history},b=j.history.at(-1).digest
   a.equal((await request(0,{journal:j,anchor:b})).status,200)
+  a.equal((await request(1,{...first,anchor:b})).status,200)
   a.equal((await request(1,{...vote,anchor:b})).status,409)
   a.equal((await request(1,{...vote,anchor:b,verdict:'dissent'})).status,200)
   a.equal((await (await request(1,null,'?anchor='+b)).json())[0].verdict,'dissent')
+  $('m_confidence').value='high';$('m_handling').value='restricted';await $('lock20').onclick()
+  const restricted={history:window.snapshot30().history},h=restricted.history.at(-1).digest
+  a.equal((await request(0,{journal:restricted,anchor:h})).status,200)
+  a.equal((await request(1,{...first,anchor:h})).status,200)
+  a.equal((await request(1,{...vote,anchor:h})).status,200)
+  a.equal((await (await request(2)).json()).length,1)
   await require('./retention.cjs').sweep(db,1,Date.now()+2*86400000)
   a.deepEqual(await (await request(1)).json(),[])
+  a.equal((await db.query('SELECT * FROM first40')).rows.length,0)
  }finally{app.close();await db.close()}
  console.log('v3 assessment, lab, team decisions and expiry passed')
 }
 exercise().catch(e=>{console.error(e);process.exitCode=1})
 const linked=[{text:'Pier open'},{text:'Pier open via bulletin'}]
 a.deepEqual(L.dependencyReview(linked,[0,0]).signals,[])
-a.equal(L.dependencyReview(linked,[0,1]).signals.length,1)
+a.equal(L.dependencyReview(linked,[0,1]).signals.length,2)
 a.equal(L.dependencyReview([{text:'Порт'},{text:'Harbor'}],[0,1]).signals.length,0)
-a.equal(L.dependencyReview(Array.from({length:102},()=>({text:'x'})),Array.from({length:102},(_,i)=>i)).truncated,true)
+a.equal(L.dependencyReview(Array.from({length:102},()=>({text:'x'})),Array.from({length:102},(_,i)=>i)).truncated,false)

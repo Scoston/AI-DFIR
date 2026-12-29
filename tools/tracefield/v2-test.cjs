@@ -1,5 +1,5 @@
 'use strict'
-const a=require('node:assert/strict'),E=require('./dist/evidence'),S=require('./dist/sources'),L=require('./dist/ledger'),Q=require('./dist/science'),W=require('./dist/watch'),D=require('./dist/studio')
+const a=require('node:assert/strict'),E=require('./dist/evidence'),S=require('./dist/sources'),L=require('./dist/ledger'),Q=require('./frozen30/science'),W=require('./dist/watch'),D=require('./dist/studio')
 const tests=[]
 function test(name,run){run();tests.push(name)}
 const t=Date.UTC(2026,0,1),at=n=>new Date(t+n*1000).toISOString()

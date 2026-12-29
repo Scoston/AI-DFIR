@@ -25,6 +25,10 @@ class Benchmark(unittest.TestCase):
             file.write_text(first+'\n')
             self.assertRaises(ValueError,b.paired_report,file,packets,jobs)
             row=b.json.loads(first)
+            self.assertEqual(row['runVersion'],4)
+            row['answer']='closed'
+            file.write_text(b.json.dumps(row)+'\n')
+            self.assertRaisesRegex(ValueError,'Changed label',b.paired_report,file,packets,jobs)
             row['request']='changed'
             file.write_text(b.json.dumps(row)+'\n')
             self.assertRaisesRegex(ValueError,'Request mismatch',b.paired_report,file,packets,jobs)

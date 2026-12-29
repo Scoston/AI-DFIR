@@ -30,20 +30,7 @@ const Lab30=(()=>{
    return {group,n:a.length,...(a.length>=40?Q.monitor(a):{alert:null})}
   })
  }
- function dependencyReview(items,ids){
-  const ledger=typeof module==='undefined'?Ledger:require('./ledger')
-  const signals=[],limit=5000
-  let pairs=0
-  for(let i=0;i<items.length;i++)for(let j=0;j<i;j++){
-   if(ids[i]===ids[j])continue
-   if(pairs===limit)return {pairs,truncated:true,signals}
-   pairs++
-   const pair=[j,i].map(k=>({text:String(items[k].text||items[k].title||''),english:String(items[k].english||''),link:'record-'+k}))
-   const r=ledger.compare(...pair)
-   if(r.signals.length)signals.push({records:[j+1,i+1],signals:r.signals})
-  }
-  return {pairs,truncated:false,signals}
- }
+ const dependencyReview=(typeof module==='undefined'?Reliability40:require('./reliability40')).screen
  function analyze({items,inputs,cal=[],source='Scenario',calOrigin='',hypotheses,exclude=[],reconcile=[],location,cost,replace=[]}){
   need(items.length&&items.length<=500&&hypotheses.length>=2&&hypotheses.length<=8,'Use 1–500 records and 2–8 competing values')
   const g=Q.matrix(items),s=D.scoped(items,inputs),ids=[...new Set(g.ids)]
@@ -112,12 +99,12 @@ else (()=>{
  window.reset20=()=>{clear();reset();$('input30').value=''}
  if(!['localhost','127.0.0.1'].includes(location.hostname)&&location.pathname!=='/team-workspace')return
  const peer=document.createElement('article')
- peer.innerHTML=`<h2>Team review</h2><p>Send the full journal, including evidence and calibration, only to your authorized case. A different editor decides once. Readers see approval metadata only.</p><button id=submit30>Submit latest journal</button> <button id=list30>List reviews</button><label>Digest<input id=anchor30></label><button id=read30>Inspect journal</button><label>Rationale<input id=why30></label><button id=approve30>Approve</button><button id=dissent30>Dissent</button><pre style="white-space:pre-wrap;max-height:350px;overflow:auto" id=verdict30></pre>`
+ peer.innerHTML=`<h2>Team review</h2><p>Send the full journal, including evidence and calibration, only to your authorized case. Inspect the masked evidence first. Lock your initial judgment and rationale before reopening the full journal. Dissent is retained with its revision. Readers see approval metadata only.</p><button id=submit30>Submit latest journal</button> <button id=list30>List reviews</button><label>Digest<input id=anchor30></label><button id=read30>Inspect evidence</button><select id=first40 aria-label="Initial judgment"><option>insufficient</option><option>open</option><option>closed</option><option>conflict</option></select><button id=first30>Lock initial judgment</button><label>Rationale<input id=why30></label><button id=approve30>Approve</button><button id=dissent30>Dissent</button><pre style="white-space:pre-wrap;max-height:350px;overflow:auto" id=verdict30></pre>`
  $('assess20').append(peer)
- for(const action of ['list','submit','read','approve','dissent'])$(action+'30').onclick=async()=>{
+ for(const action of ['list','submit','read','first','approve','dissent'])$(action+'30').onclick=async()=>{
   try{
    const anchor=$('anchor30').value.trim(),history=window.snapshot30().history
-   const body=action==='submit'?{journal:{history},anchor:history.at(-1)?.digest}:['approve','dissent'].includes(action)?{anchor,verdict:action,reason:$('why30').value}:null
+   const body=action==='submit'?{journal:{history},anchor:history.at(-1)?.digest}:action==='first'?{anchor,initial:$('first40').value,reason:$('why30').value}:['approve','dissent'].includes(action)?{anchor,verdict:action,reason:$('why30').value}:null
    const res=await fetch('/team/decisions'+(action==='read'?'?anchor='+encodeURIComponent(anchor):''),{method:body?'POST':'GET',headers:{...workspaceHeaders($('key').value),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
    if(!res.ok)throw Error('Request blocked · '+res.status+' · check access, revision, abstention and reviewer.')
    const data=await res.json()

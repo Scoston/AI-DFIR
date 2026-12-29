@@ -38,7 +38,7 @@ def pairs():
 
 def followup():
     result=json.loads(subprocess.check_output(['node','-e',"""
-const g=require('./dist/evidence').graph,review=require('./dist/lab30').dependencyReview
+const g=require('./dist/evidence').graph,review=require('./frozen30/lab30').dependencyReview
 const pairs=JSON.parse(require('fs').readFileSync(0,'utf8'))
 console.log(JSON.stringify(pairs.map(p=>{
  const rows=p.map((text,i)=>({text,origin:'reported-'+i}))

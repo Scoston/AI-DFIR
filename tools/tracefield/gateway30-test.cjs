@@ -2,7 +2,7 @@
 // Local integration rehearsal with disposable identities and storage.
 const a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const {generateKeyPair,SignJWT,exportJWK,createLocalJWKSet}=require('jose')
-const {fixture,cal}=require('./study30/fixtures.cjs'),Q=require('./dist/science')
+const {fixture,cal}=require('./study40/fixture.cjs'),Q=require('./dist/science')
 const {digest}=require('./verify20.cjs'),start=require('./team.cjs')
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'tf-gateway-'))
 async function run(){
@@ -12,7 +12,7 @@ async function run(){
  const mint=(sub,trace_case=1,trace_role='editor')=>new SignJWT({trace_case,trace_role}).setSubject(sub).setIssuer(origin).setAudience(config.audience).setIssuedAt().setExpirationTime('10m').setProtectedHeader({alg:'RS256'}).sign(privateKey)
  const [author,peer,other,reader]=await Promise.all([mint('one'),mint('two'),mint('two',2),mint('three',1,'reader')])
  const {rows:items,f:inputs}=fixture()
- const r={at:new Date().toISOString(),version:'3.0',items,inputs,source:'test',calibration:cal,calOrigin:'test',previous:null,...Q.assess(items,inputs,cal,'test','test')}
+ const r={at:new Date().toISOString(),version:'4.0',items,inputs,source:'test',calibration:cal,calOrigin:'test',previous:null,...Q.assess(items,inputs,cal,'test','test')}
  const anchor=r.digest=digest(r),journal={history:[r]},vote={anchor,verdict:'approve',reason:'Reviewed synthetic fixture'}
  for(const first of [true,false]){
   const {app,db}=await start([],dir,0,auth,{origin,days:7})
@@ -23,6 +23,8 @@ async function run(){
     a.equal((await req(author,{anchor,journal})).status,200)
     a.equal((await req(author,vote)).status,409)
     a.equal((await req(other,vote)).status,409)
+    a.equal((await req(peer,vote)).status,409)
+    a.equal((await req(peer,{anchor,initial:'closed',reason:'Read evidence'})).status,200)
     const choices=await Promise.all([req(peer,vote),req(peer,vote)])
     a.deepEqual(choices.map(x=>x.status).sort(),[200,409])
    }

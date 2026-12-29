@@ -1,12 +1,13 @@
 'use strict'
 const Science=(()=>{
- const E=typeof module==='undefined'?Evidence:require('./evidence.js')
+ const R=typeof module==='undefined'?Reliability40:require('./reliability40')
+const E=typeof module==='undefined'?Evidence:require('./evidence.js')
  const D=typeof module==='undefined'?Decision30:require('./decision30.js')
  const need=(ok,msg)=>{if(!ok)throw Error(msg)}
  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length
  const group=(a,f)=>{const m=new Map();for(const x of a){const k=f(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m}
  function matrix(rows){
-  const g=E.graph(rows),issues=D.conflict(rows),concepts=new Map()
+  const g=R.graph(rows),issues=D.conflict(rows),concepts=new Map()
   for(const [i,r] of rows.entries()){
    const text=r.text||r.title||''
    const concept=E.meaning(text)

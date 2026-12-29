@@ -3,7 +3,7 @@
 'use strict'
 const assert = require('node:assert/strict')
 const {fixture, now, cal} = require('./study30/fixtures.cjs')
-const {assess} = require('./dist/science')
+const {assess} = require('./frozen30/science')
 const output = []
 for (const prevalence of [0, 10, 50, 100]) {
   for (const hidden of [0, 50, 100]) {

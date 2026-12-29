@@ -1,10 +1,17 @@
 cff-version: 1.2.0
-message: "Cite the Zenodo study for the report and tables (CC BY 4.0). Code retains Apache 2.0."
-title: "TraceField 3.0 — Evidence dependence and decision sensitivity in 2,000 paired synthetic runs"
-version: "3.0"
+message: "Cite this version for v4 code. The related DOI applies to the earlier v3 study only."
+title: "TraceField 4.0 — Evidence reliability workbench"
+version: "4.0"
 date-released: 2026-12-29
+license: Apache-2.0
 authors:
   - family-names: Coston
     given-names: Stephen
 url: "https://github.com/Scoston/AI-DFIR/tree/feature/tracefield/tools/tracefield"
-doi: "10.5281/zenodo.25738164"
+references:
+  - type: report
+    title: "TraceField 3.0 — Evidence dependence and decision sensitivity in 2,000 paired synthetic runs"
+    authors:
+      - family-names: Coston
+        given-names: Stephen
+    doi: "10.5281/zenodo.25738164"

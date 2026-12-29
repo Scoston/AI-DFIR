@@ -1,6 +1,6 @@
 'use strict'
 const fs=require('node:fs'),assert=require('node:assert/strict'),{fixture,cal,now}=require('./fixtures.cjs')
-const engines=[require('./baseline/science'),require('../dist/science')]
+const engines=[require('./baseline/science'),require('../frozen30/science')]
 const events=[],summary={}
 function trial(key,i,rows,f,eligible=false){
  const votes=engines.map(q=>q.assess(rows,f,cal,'synthetic','fixture',now).result.decision)

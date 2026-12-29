@@ -1,20 +1,20 @@
 'use strict'
 ;(()=>{
 const Q=Science
-const guide='https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V3.md'
+const guide='https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V4.md'
 const date=()=>new Date().toISOString()
 const el=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e}
 const fmt=v=>JSON.stringify(v,(_,n)=>typeof n==='number'?+n.toFixed(6):n,2)
-const fields={decision:'Decision',question:'Priority question',owner:'Analyst',deadline:'Review by (UTC)',requires:'Required evidence categories, comma separated',assumptions:'Key assumptions',alternative:'Alternative explanation',trigger:'Reassessment trigger',model:'Model or tool and version',prob:'Analyst probability of yes (0–1)',reviewer:'Challenger',challenge:'Contrary evidence or dissent',response:'Analyst response',target:'Target claim key',expected:'Value if yes',window:'Target time or interval (UTC)',domain:'Calibration domain',comparable:'Why this cohort applies',confidence:'Evidence confidence (low, moderate, high)',confidenceBasis:'Confidence rationale'}
+const fields={decision:'Decision',question:'Priority question',owner:'Analyst',deadline:'Review by (UTC)',requires:'Required evidence categories, comma separated',assumptions:'Key assumptions',alternative:'Alternative explanation',trigger:'Reassessment trigger',model:'Model or tool and version',prob:'Analyst probability of yes (0–1)',reviewer:'Challenger',challenge:'Contrary evidence or dissent',response:'Analyst response',target:'Target claim key',expected:'Value if yes',window:'Target time or interval (UTC)',domain:'Calibration domain',comparable:'Why this cohort applies',confidence:'Evidence confidence (low, moderate, high)',confidenceBasis:'Confidence rationale',asOf:'Historical cutoff (optional UTC ISO with Z)',handling:'Handling (case or restricted)',aliasesText:'Verified entity aliases (one per comma)'}
 const form=Object.entries(fields).map(([k,v])=>'<label style="display:grid;gap:5px;margin:8px 0">'+v+'<input id="m_'+k+'" maxlength="500" '+(k==='deadline'?'type=datetime-local':'')+'></label>')
 $('assess20').innerHTML=`<div class=row><h2>Intelligence assessment</h2><a class="push mint" href="${guide}" target=_blank rel=noreferrer>Methods & replication ↗</a><a class=mint href="https://doi.org/10.5281/zenodo.25736314" target=_blank rel=noreferrer>Replay study ↗</a><a class=mint href="https://doi.org/10.5281/zenodo.25738164" target=_blank rel=noreferrer>v3.0 study DOI ↗</a></div>
 <p>Build a decision brief from a snapshot. Shared evidence can connect many reports. A family does not establish independence. Export before leaving this local session.</p>
 <div class=row><button class=primary id=try20>Try harbor case</button><button id=case20>Use current case</button><button id=inbox20>Use source timeline</button><button id=clear20>Clear assessment</button></div>
 <p role=status id=source20></p>
 <div class=skygrid><article><h2>01 · Requirements</h2>${form.slice(0,8).concat(form.slice(13,16)).join('')}</article>
-<article><h2>02 · Evidence review</h2><p>Use the same claim key and period for comparable reports. Enter competing values or choose a status suggestion. Use UTC noon, 12:00, 10:00–13:00, or full ISO timestamps with offsets separated by a slash. Clock times assume one common day. Verify entity, tense and origin manually. Only tagged evidence supports a draft.</p>
+<article><h2>02 · Evidence review</h2><p>Use the same claim key and period for comparable reports. Enter competing values or choose a status suggestion. Use UTC noon, 12:00, 10:00–13:00, or full ISO timestamps with offsets separated by a slash. Clock times assume one common day. Verify entity, tense and origin manually. For open or closed claims, use the exact target or a confirmed alias in the text. Document original evidence for each verification. Use eventId in every calibration record.</p>
 <label>Record <select style="max-width:100%" id=pick20></select></label><p id=content20 style="overflow-wrap:anywhere"></p>
-<div class=row><label>Category <input maxlength=80 id=cat20></label><label>Claim key <input maxlength=100 id=sub20></label><label>Period <input maxlength=100 id=period20></label><label>Value <input maxlength=100 id=val20></label><label>Original source ID <input maxlength=150 id=orig20></label><label>How verified <input maxlength=300 id=basis20></label><label>Shared original ID (translations)<input id=parent20 maxlength=160></label><label>Evidence of independent reporting<input id=ind20 maxlength=300></label><label>Integrity <select id=integrity20><option value="">Unmarked</option><option>disputed</option><option>reviewed</option></select></label></div>
+<div class=row><label>Category <input maxlength=80 id=cat20></label><label>Claim key <input maxlength=100 id=sub20></label><label>Period <input maxlength=100 id=period20></label><label>Value <input maxlength=100 id=val20></label><label>Original source ID <input maxlength=150 id=orig20></label><label>How verified <input maxlength=300 id=basis20></label><label>Shared original ID (translations)<input id=parent20 maxlength=160></label><label>Independence<select id=state20><option value="">Unknown</option><option value=verified>Independently verified</option><option value=probable>Probable</option><option value=shared>Shared source</option><option value=derived>Derived or translated</option><option value=disputed>Disputed</option></select></label><label>Entity in report<input id=entity20></label><label>Collected UTC (ISO Z)<input id=collected20></label><label>Ingested UTC (ISO Z)<input id=ingested20></label><label>Evidence of independent reporting<input id=ind20 maxlength=300></label><label>Integrity <select id=integrity20><option value="">Unmarked</option><option>disputed</option><option>reviewed</option></select></label></div>
 <div class=row><label>Entity as written<input maxlength=100 id=entity30></label><button id=suggest20>Suggest status</button><button id=save20>Apply evidence tags</button></div>
 <p class=mint id=family20></p><div class=scrollBox id=cluster20></div>
 </article></div>
@@ -27,7 +27,7 @@ const field=k=>$('m_'+k)
 function show(){
  const r=items[$('pick20').selectedIndex]||{}; $('entity30').value=''
  $('content20').textContent=[r.text||r.title,r.source||r.link,r.collected||r.time,r.collision?'Conflicting time':''].filter(Boolean).join(' · ')
- for(const [k,f] of Object.entries({cat:'category',sub:'subject',period:'period',val:'value',orig:'origin',basis:'basis',parent:'originalId',ind:'independence',integrity:'integrity'}))$(k+'20').value=r[f]||''
+ for(const [k,f] of Object.entries({cat:'category',sub:'subject',period:'period',val:'value',orig:'origin',basis:'basis',parent:'originalId',state:'independenceStatus',entity:'entity',collected:'collected',ingested:'ingested',ind:'independence',integrity:'integrity'}))$(k+'20').value=r[f]||''
 }
 function overview(){
  const g=Q.matrix(items)
@@ -69,7 +69,7 @@ $('pick20').onchange=show
 $('suggest20').onclick=()=>{const r=items[$('pick20').selectedIndex];if(r)$('val20').value=$('entity30').value.trim()?Evidence.meaning(r.text||r.title,$('entity30').value):'uncertain'}
 $('save20').onclick=()=>{
  const r=items[$('pick20').selectedIndex];if(!r)return
- for(const [k,f] of Object.entries({cat:'category',sub:'subject',period:'period',val:'value',orig:'origin',basis:'basis',parent:'originalId',ind:'independence',integrity:'integrity'}))r[f]=$(k+'20').value.trim()
+ for(const [k,f] of Object.entries({cat:'category',sub:'subject',period:'period',val:'value',orig:'origin',basis:'basis',parent:'originalId',state:'independenceStatus',entity:'entity',collected:'collected',ingested:'ingested',ind:'independence',integrity:'integrity'}))r[f]=$(k+'20').value.trim()
  inputVersion++;overview();$('msg20').textContent='Tags updated. Record a new revision to include changes.'
 }
 const digest=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),x=>x.toString(16).padStart(2,'0')).join('')
@@ -83,8 +83,9 @@ $('lock20').onclick=async()=>{
  $('lock20').disabled=true
  try{
   const f=Object.fromEntries(Object.keys(fields).map(k=>[k,field(k).value.trim()]))
+  f.aliases=f.aliasesText.split(',').map(x=>x.trim()).filter(Boolean)
   const {graph,scope,result,brief}=Q.assess(items,f,cal,calOrigin,source)
-  const record={at:date(),source,inputs:f,items:structuredClone(items),graph,scope,result,calibration:cal,calOrigin,brief,previous:history.at(-1)?.digest||null,version:'3.0'}
+  const record={at:date(),source,inputs:f,items:structuredClone(items),graph,scope,result,calibration:cal,calOrigin,brief,previous:history.at(-1)?.digest||null,version:'4.0'}
   if(JSON.stringify(history).length+JSON.stringify(record).length>25000000)throw Error('Journal size limit. Export and reduce scope.')
   record.digest=await digest(record)
   if(inputVersion!==rev)return
@@ -95,7 +96,7 @@ $('lock20').onclick=async()=>{
 $('export20').onclick=()=>{if(history.length)saveJSON('assessment-journal.json',{history});else $('msg20').textContent='Record an assessment first.'}
 const demoScores=()=>Array.from({length:60},(_,i)=>({study:'synthetic',domain:'demo',model:'example',id:i.toString(16).padStart(32,'0'),resolved:new Date(Date.UTC(2025,0,i+1)).toISOString(),p:.7,y:+(i%10<(i<30?8:4))}))
 const tools={
- scores:['Calibration & drift','Time-ordered resolved forecasts with p from 0 to 1, or null for abstentions, and y of 0 or 1. At least 40. A higher Brier score means worse forecasts. Review alert at +0.05 Brier or −0.10 coverage between halves. Include study, model, domain, UTC resolved date and a study-wide opaque 32-hex id. IDs are linkable. Use comparable cases only.',demoScores,Q.monitor],
+ scores:['Calibration & drift','Include a stable eventId for each event in v4 assessments. Time-ordered resolved forecasts with p from 0 to 1, or null for abstentions, and y of 0 or 1. At least 40. A higher Brier score means worse forecasts. Review alert at +0.05 Brier or −0.10 coverage between halves. Include study, model, domain, UTC resolved date and a study-wide opaque 32-hex id. IDs are linkable. Use comparable cases only.',demoScores,Q.monitor],
  market:['Market event study','Enter a trading date and synchronized ascending benchmark and issuer closing prices. Fits a pre-event model and sums abnormal returns over −1, 0 and +1 sessions. Decimal returns. No causal attribution.',()=>({event:'2026-06-23',prices:Array.from({length:24},(_,i)=>({date:new Date(Date.UTC(2026,5,i+1)).toISOString().slice(0,10),stock:100+i+(i===22?-5:0),market:200+i+i%3}))}),v=>Q.market(v.prices,v.event)],
  cascade:['Service dependencies','Directed provider-to-consumer links with a source for each. The first reachable path represents potential exposure. It cannot establish an outage.',()=>({start:'Clearinghouse',edges:[{provider:'Clearinghouse',consumer:'Billing',evidence:'Exercise contract A'},{provider:'Billing',consumer:'Collections',evidence:'Exercise process B'}]}),v=>Q.cascade(v.edges,v.start)],
  change:['Geospatial change','Compare counts in 0.1° cells for equal collection windows. Period 0 is earlier and 1 later. A cell is labeled by its southwest corner. Check coverage and coordinate accuracy.',()=>[{lat:28.71,lon:-81.2,period:0},{lat:28.74,lon:-81.22,period:1},{lat:28.77,lon:-81.23,period:1}],Q.change],

@@ -2,11 +2,15 @@
 const {verify}=require('./verify20.cjs'),Q=require('./dist/science')
 exports.schema=`CREATE TABLE IF NOT EXISTS reviews30(
  cid int, anchor text, author text NOT NULL, journal text NOT NULL, submitted timestamptz default now(),
- reviewer text, verdict text, reason text, decided timestamptz, PRIMARY KEY(cid,anchor))`
+ reviewer text, verdict text, reason text, decided timestamptz, PRIMARY KEY(cid,anchor));
+ALTER TABLE reviews30 ADD COLUMN IF NOT EXISTS handling text NOT NULL DEFAULT 'restricted';
+CREATE TABLE IF NOT EXISTS first40(
+ cid int, anchor text, actor text, judgment text NOT NULL, rationale text NOT NULL, entered timestamptz default now(),
+ PRIMARY KEY(cid,anchor,actor), FOREIGN KEY(cid,anchor) REFERENCES reviews30(cid,anchor) ON DELETE CASCADE)`
 function check(journal,anchor){
  verify(journal,anchor)
  const r=journal.history.at(-1)
- if(r.version!=='3.0')throw Error('Version')
+ if(r.version!=='4.0')throw Error('Version')
  const live=Q.assess(r.items,r.inputs,r.calibration,r.calOrigin,r.source)
  if(['brief','result','graph','scope'].some(k=>JSON.stringify(live[k])!==JSON.stringify(r[k])))throw Error('Stale assessment')
  return live.result.decision
@@ -16,10 +20,17 @@ exports.route=async({req,db,u,cid,log,send,url})=>{
   const anchor=url.searchParams.get('anchor')
   if(anchor&&u.role!=='editor')return send(403)
   if(!anchor&&u.role==='auditor')return send(403)
-  const query=anchor?'SELECT * FROM reviews30 WHERE cid=$1 AND anchor=$2':"SELECT anchor,submitted,verdict,decided FROM reviews30 WHERE cid=$1 "+(u.role==='reader'?"AND verdict='approve' ":'')+'ORDER BY submitted DESC LIMIT 100'
+  const query=anchor?'SELECT * FROM reviews30 WHERE cid=$1 AND anchor=$2':"SELECT anchor,submitted,verdict,decided FROM reviews30 WHERE cid=$1 "+(u.role==='reader'?"AND verdict='approve' AND handling='case' ":'')+'ORDER BY submitted DESC LIMIT 100'
   const rows=await db.transaction(async tx=>{
    await log(tx,anchor?'read decision':'list reviews',0)
-   return (await tx.query(query,anchor?[cid,anchor]:[cid])).rows
+   const records=(await tx.query(query,anchor?[cid,anchor]:[cid])).rows
+   if(!anchor||!records.length)return records
+   const row=records[0]
+   const first=(await tx.query('SELECT judgment,rationale,entered FROM first40 WHERE cid=$1 AND anchor=$2 AND actor=$3',[cid,anchor,u.name])).rows[0]
+   if(row.author===u.name||first)return [{...row,first}]
+   const {items,inputs}=JSON.parse(row.journal).history.at(-1)
+   return [{anchor,blind:true,target:inputs.target,window:inputs.window,
+    evidence:items.map(({text,title,period,collected,origin,link})=>({text,title,period,collected,origin,link}))}]
   })
   return send(200,rows)
  }
@@ -27,18 +38,30 @@ exports.route=async({req,db,u,cid,log,send,url})=>{
  let size=0,parts=[]
  for await(const b of req){if((size+=b.length)>4000000)return send(413);parts.push(b)}
  try{
-  const {anchor,journal,verdict,reason}=JSON.parse(Buffer.concat(parts))
+  const {anchor,journal,verdict,reason,initial}=JSON.parse(Buffer.concat(parts))
   if(!/^[0-9a-f]{64}$/.test(anchor))return send(400)
   const ok=await db.transaction(async tx=>{
    if(journal){
     check(journal,anchor)
-    const r=await tx.query('INSERT INTO reviews30(cid,anchor,author,journal) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING RETURNING anchor',[cid,anchor,u.name,JSON.stringify(journal)])
+    const handling=journal.history.at(-1).inputs.handling||'restricted'
+    if(!['case','restricted'].includes(handling))return false
+    const r=await tx.query('INSERT INTO reviews30(cid,anchor,author,journal,handling) VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING RETURNING anchor',[cid,anchor,u.name,JSON.stringify(journal),handling])
     if(!r.rows.length)return false
     await log(tx,'submitted '+anchor,0)
    }else{
-    if(!['approve','dissent'].includes(verdict)||typeof reason!=='string'||!reason.trim()||reason.length>2000)return false
+    if(typeof reason!=='string'||!reason.trim()||reason.length>2000)return false
     const r=(await tx.query('SELECT * FROM reviews30 WHERE cid=$1 AND anchor=$2 AND reviewer IS NULL FOR UPDATE',[cid,anchor])).rows[0]
     if(!r||u.name===r.author)return false
+    if(initial!==undefined){
+     if(!['open','closed','conflict','insufficient'].includes(initial)||verdict!==undefined)return false
+     const ins=await tx.query('INSERT INTO first40(cid,anchor,actor,judgment,rationale) VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING RETURNING actor',[cid,anchor,u.name,initial,reason])
+     if(!ins.rows.length)return false
+     await log(tx,'first judgment '+anchor,0)
+     return true
+    }
+    if(!['approve','dissent'].includes(verdict))return false
+    const first=(await tx.query('SELECT judgment FROM first40 WHERE cid=$1 AND anchor=$2 AND actor=$3',[cid,anchor,u.name])).rows[0]
+    if(!first)return false
     if(verdict==='approve'&&check(JSON.parse(r.journal),anchor)==='Abstain')return false
     await tx.query('UPDATE reviews30 SET reviewer=$3,verdict=$4,reason=$5,decided=now() WHERE cid=$1 AND anchor=$2',[cid,anchor,u.name,verdict,reason])
     await log(tx,verdict+' '+anchor,0)

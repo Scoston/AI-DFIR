@@ -1,4 +1,8 @@
-# TraceField | OSINT review workbench v3.0
+# TraceField 4.0 | Evidence reliability
+
+[30-item implementation audit](V4.md) · [Six synthetic studies and two human protocols](study40/REPORT.md) · [Try Reliability](https://tracefield.stephencoston27.chatgpt.site)
+
+Start with the Reliability tab. Review the controlled-language restrictions before entering evidence. Probability scenarios are exploratory. Human outcomes, independent replication, live provider comparisons and production integration remain unverified. Earlier release notes follow.
 
 [Published v3.0 study · DOI 10.5281/zenodo.25738164](https://doi.org/10.5281/zenodo.25738164) · [Verification and follow-up](VERIFY30.md)
 

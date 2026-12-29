@@ -1,6 +1,7 @@
 'use strict'
 // Scope comes from reviewed tags, never from an inferred identity or a text similarity score.
 const Decision30=(()=>{
+const R=typeof module==='undefined'?Reliability40:require('./reliability40')
 const E=typeof module==='undefined'?Evidence:require('./evidence.js')
 const norm=x=>String(x??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')
 const ok=(b,m)=>{if(!b)throw Error(m)}
@@ -80,8 +81,8 @@ function scoped(items,f){
   if(cue==='uncertain')warnings.push('Manual interpretation E'+(i+1))
   if(r.integrity==='disputed')gaps.push('Disputed authenticity E'+(i+1))
  })
- const all=E.graph(items),groups={families:new Map()},families=[]
- index.forEach((n,i)=>{const k=all.ids[n];if(!groups.families.has(k))groups.families.set(k,[]);groups.families.get(k).push(i)})
+ const all=R.graph(rows),groups={families:new Map()},families=[]
+ index.forEach((n,i)=>{const k=all.ids[i];if(!groups.families.has(k))groups.families.set(k,[]);groups.families.get(k).push(i)})
  for(const members of groups.families.values()){
   const supporting=members.filter(i=>norm(rows[i].value)===want&&present(rows[i].origin)&&present(rows[i].basis)&&present(rows[i].independence))
   if(supporting.length)families.push(supporting.map(i=>index[i]))
@@ -110,13 +111,22 @@ function assess(matrix,scores,items,f,cal,calOrigin,source,now=Date.now()){
    if(cal.some(x=>!(Date.parse(x.resolved)<=now&&/Z$/i.test(x.resolved))))gaps.push('Missing or future resolution date')
   }catch(e){gaps.push(e.message)}
  }
- const result=forecast(scores,cal,+f.prob,gaps),band=result.band
+ const asOf=f.asOf?Math.min(now,Date.parse(f.asOf)):now
+ const win=period(f.window)
+ if(win?.type==='instant'&&win.end-1>asOf)gaps.push('Claim period extends beyond cutoff')
+ const review=R.audit(items,f,cal,scope,now)
+ scope.coverage=review.coverage
+ scope.events=review.unique.length
+ gaps.push(...review.gaps)
+ const result=forecast(scores,review.unique,+f.prob,gaps),band=result.band
  const brief=[source,f.question,result.decision+' · analyst estimate '+f.prob,
  'Claim · '+[f.target,f.expected,f.window].join(' / '),'Decision · '+f.decision,
  'Evidence · '+scope.index.length+' in scope / '+items.length+' total · '+scope.families.length+' supporting families',
  'Supporting records · '+scope.families.map(a=>a.map(i=>'E'+(i+1)).join(',')).join(' / '),
  'Confidence · '+(f.confidence||'unset')+' · '+(f.confidenceBasis||'unexplained'),
  'Calibration · '+(calOrigin||'none')+' · n='+band.n+(band.n?' · observed '+band.observed.toFixed(2)+' · Wilson 95% '+band.low.toFixed(2)+'–'+band.high.toFixed(2):''),
+ 'Screening · '+review.coverage.pairs+' in-scope cross-family pairs under exact rules · '+review.coverage.signals.length+' unresolved groups',
+ 'Calibration · '+review.unique.length+' events from '+cal.length+' observations',
  ...result.reasons,...scope.warnings,'Assumptions · '+f.assumptions,'Alternative · '+f.alternative,'Challenge · '+f.challenge,'Response · '+f.response,
  'Reassess · '+f.trigger,'Due · '+f.deadline+' UTC','Analyst · '+f.owner+' / challenger · '+f.reviewer,'Method · '+f.model,
  'Unsigned local draft. Origin and review assertions require independent verification.'].join('\n')
