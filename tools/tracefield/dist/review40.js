@@ -52,10 +52,14 @@ const Review40=(()=>{
  }))
  function classify(text){
   if(dictionary.has(norm(text)))return {...dictionary.get(norm(text)),method:'phrase'}
+  // Restrict this shortcut to a complete present-tense port statement.
+  const body=norm(text)
+  const rest=body.replace(/^(?:порт |港口|el puerto está |der hafen ist |le port est |the port is |الميناء )/u,'')
+  if(rest!==body&&dictionary.has(rest))return {...dictionary.get(rest),method:'port statement'}
   const tokens=[...grams(text)]
   const scores=model.map(m=>({lang:m.lang,label:m.label,score:tokens.reduce((s,k)=>s+(m.counts.get(k)||0),0)/(m.size*Math.sqrt(tokens.length||1))})).sort((a,b)=>b.score-a.score)
   const states=scores.filter(s=>s.label!=='uncertain'),best=states[0],gap=best.score-states.find(s=>s.label!==best.label).score
-  const qualified=/\b(not|may|might|could|never|will|if|was|no longer|no está|nicht|pas|не|будет|peut|podría)\b|не |будет |没有|未|计划|将|可能|غير |سوف |قد |[?？]/iu.test(text)
+  const qualified=/\b(not|may|might|could|never|will|if|was|no longer|no está|nicht|pas|не|будет|peut|podría)\b|не |будет |没有|未|计划|将|可能|曾经|غير |سوف |قد |[?？؟]|(?:^| )(?:war|waren|был|была|было|были|était|étaient|estaba|estaban|كان|كانت|هل|pourrait|könnte|может)(?: |$)/iu.test(body)
   return {...best,method:'trigram and adjacent lengths',label:qualified||scores[0].label==='uncertain'&&scores[0].score>best.score+.12||gap<.08||best.score<.22?'uncertain':best.label,gap}
  }
  function align(rows,entities){

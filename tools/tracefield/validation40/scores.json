@@ -1,0 +1,82 @@
+{
+  "Llama-3.2-1B-Instruct-Q4_K_M": {
+    "raw": {
+      "n": 24,
+      "valid": 19,
+      "correct": 4,
+      "length": 1
+    },
+    "prepared": {
+      "n": 24,
+      "valid": 24,
+      "correct": 6,
+      "length": 0
+    },
+    "labels": [
+      "open"
+    ],
+    "gains": 2,
+    "losses": 0,
+    "logSHA256": "da82676ab6c62b12ba4153c47228f5cc3142f828226b4c9d2428319debe9eb4d"
+  },
+  "SmolLM2-135M-Instruct-Q4_K_M": {
+    "raw": {
+      "n": 24,
+      "valid": 1,
+      "correct": 0,
+      "length": 23
+    },
+    "prepared": {
+      "n": 24,
+      "valid": 2,
+      "correct": 0,
+      "length": 20
+    },
+    "labels": [
+      "open"
+    ],
+    "gains": 0,
+    "losses": 0,
+    "logSHA256": "75a04058ecac381a7d9e5ed66a83ec4dac3eee68dcbece0b090b4af33b6e2043"
+  },
+  "SmolLM2-360M-Instruct-Q4_K_M": {
+    "raw": {
+      "n": 24,
+      "valid": 7,
+      "correct": 1,
+      "length": 17
+    },
+    "prepared": {
+      "n": 24,
+      "valid": 21,
+      "correct": 6,
+      "length": 1
+    },
+    "labels": [
+      "open"
+    ],
+    "gains": 5,
+    "losses": 0,
+    "logSHA256": "a6ebdff0ffde1edd5aa7041e4d376fd3f6ca613ba3cb7a6aa0b1e6c5a3363369"
+  },
+  "qwen2.5-0.5b-instruct-q4_k_m": {
+    "raw": {
+      "n": 24,
+      "valid": 24,
+      "correct": 6,
+      "length": 0
+    },
+    "prepared": {
+      "n": 24,
+      "valid": 24,
+      "correct": 6,
+      "length": 0
+    },
+    "labels": [
+      "open"
+    ],
+    "gains": 0,
+    "losses": 0,
+    "logSHA256": "5a56da9bab50948b770db764649df92b30598da6286d78921d36137141a8fc6e"
+  }
+}

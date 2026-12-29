@@ -1,5 +1,7 @@
 # TraceField 4.0 supplement | Reliability and independent review
 
+[Follow-up validation — live models, seven languages, three hosts and C2PA](../validation40/README.md)
+
 29 December 2026 · Stephen Coston
 
 The [Zenodo publication](https://doi.org/10.5281/zenodo.25760468) preserves [the v4 study snapshot](https://github.com/Scoston/AI-DFIR/tree/63da9e4ad12af6ad6b45e2c5b43669b5c21f5cd3/tools/tracefield). All extensions on this page are subsequent software work. They are outside that DOI. Code Apache 2.0. Report and synthetic results CC BY 4.0.

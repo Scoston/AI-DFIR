@@ -3,7 +3,7 @@
 ;(()=>{
  const $=id=>document.getElementById(id),el=(tag,s)=>{const x=document.createElement(tag);x.textContent=s;return x}
  $('reliability40').innerHTML=`
- <div class=row><h2>Assessment reliability</h2><a class=mint href="https://doi.org/10.5281/zenodo.25760468" target=_blank rel=noreferrer>v4.0 study DOI</a><a class="mint push" href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V4.md">Methods and limitations</a></div>
+ <div class=row><h2>Assessment reliability</h2><a class=mint href="https://doi.org/10.5281/zenodo.25760468" target=_blank rel=noreferrer>v4.0 study DOI</a><a class=mint href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/validation40/README.md" target=_blank rel=noreferrer>Follow-up validation</a><a class="mint push" href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V4.md">Methods and limitations</a></div>
  <p>Check which reports carry a judgment. The decision follows evidence rules. Probability scenarios use assumed source accuracy and cannot approve a claim.</p>
  <div class=row><button id=example40>Load port exercise</button><button id=copy40>Copy assessment</button><button class=primary id=run40>Evaluate evidence</button><button id=clear40>Clear</button></div>
  <p role=status id=status40></p>
