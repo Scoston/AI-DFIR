@@ -1,6 +1,12 @@
-# TraceField | OSINT review workbench v1.1
+# TraceField | OSINT review workbench v2.0
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v2.0 | Evidence conflicts, independent review and research lab
+
+[Guide to all 20 workflows](V2.md) · [Published replay benchmark](https://doi.org/10.5281/zenodo.25736314) · [Report](REPLAY20.md) · [Results](RESULTS20.json)
+
+Open Assessment → Try harbor case → Record assessment. Research lab includes calibration, event studies, service dependencies, geospatial comparison and aggregate pooling. Source review now preserves simultaneous conflicting reports across the entire accepted timeline. The synthetic test matched a separate reference for all 240 cases in both input orders. This is local technical validation. Independent field validation remains open.
 
 ## v1.1 | Breach disclosures, bot activity and evidence recovery
 
@@ -12,7 +18,7 @@ Open Breach register to compare exposure and prices by sector, Bot activity for 
 
 [Published study · DOI 10.5281/zenodo.25734549](https://doi.org/10.5281/zenodo.25734549)
 
-[Setup and usage](V1.md) · [Five-question study](STUDY.md) · [Citation](CITATION.cff)
+[Setup and usage](V1.md) · [Five-question study](STUDY.md) · [Original citation](https://doi.org/10.5281/zenodo.25734549)
 
 Run `npm ci` and `npm run models` before serving dist. Public sessions support AIS voyage replay and local one-to-one photo comparison. The optional live AIS collector runs separately. Historical review now retains 20 versions per inbox link. The study measures technical behavior. Independent human validation remains open.
 
