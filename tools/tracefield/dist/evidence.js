@@ -1,6 +1,6 @@
 'use strict'
 const Evidence=(()=>{
- const norm=s=>String(s??'').normalize('NFKC').toLowerCase().trim()
+ const norm=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')
  const words=s=>norm(s).replace(/https?:\/\/\S+/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
  const cmp=(a,b)=>a<b?-1:a>b?1:0
  function canonical(s){
@@ -22,6 +22,7 @@ const Evidence=(()=>{
    if(v.at(-1)!==i)v.push(i)
   }
   rows.forEach((r,i)=>{
+   if(r.originalId?.trim())join('original:'+norm(r.originalId),i)
    if(r.origin?.trim())join('origin:'+norm(r.origin),i)
    if(r.source?.trim())join('source:'+(canonical(r.source)||norm(r.source)),i)
    if(r.link)join('source:'+(canonical(r.link)||r.link),i)
@@ -44,8 +45,14 @@ const Evidence=(()=>{
   ['closed',/(?<!\p{L})(closed|cerrad[oa]|ferm[ée]e?|geschlossen|chius[oa]|fechad[oa])(?!\p{L})|закрыт[аоы]?|关闭|封闭|مغلق|閉鎖/u],
   ['open',/(?<!\p{L})(open|abiert[oa]|ouvert[e]?|geöffnet|apert[oa]|abert[oa])(?!\p{L})|открыт[аоы]?|开放|開放|مفتوح/u]
  ]
- function meaning(text){
+ function meaning(text,entity){
+  if(entity){
+   const name=words(entity),body=words(text)
+   if(!name||!(/[一-鿿]/u.test(name)?body.includes(name):(' '+body+' ').includes(' '+name+' ')))return 'uncertain'
+  }
   const t=words(text)
+  if(/\b(will|tomorrow|yesterday|previously|might|could|may|scheduled|expected|if|unless|but|except|was|were|future|mañana|demain|morgen|domani|amanhã|not|never|isn t|won t|no longer)\b|并非|不是|不|明天|将|昨天|计划|预计|但|如果|曾经|尚未|завтра|будет|вчера|был|если|однако|сейчас не|откро|закро|غدا|غدًا|سوف|明日|予定|ません|昨日|閉鎖せず|[?？]/iu.test(t+' '+String(text||'')))return 'uncertain'
+  if(/\b(and|while|whereas|however)\b|同时|但是|а также| но |[;；]/iu.test(t+' '+String(text||'')))return 'uncertain'
   if(/\b(not|no|non|ne|pas|nicht|não)\b|не |未|没有|ليس|غير|ない/u.test(t))return 'uncertain'
   const states=lexicon.filter(([,re])=>re.test(t))
   return states.length===1?states[0][0]:'uncertain'
