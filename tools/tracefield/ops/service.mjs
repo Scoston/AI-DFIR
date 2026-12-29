@@ -20,7 +20,7 @@ export async function mirror(db,now=Date.now(),fetcher=fetch){
  let state=old?JSON.parse(old.sample):null,delayed=false
  if(!old||now-old.attempt>2*minute){
   try{
-   const r=await fetcher(origin,{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(12000)})
+   const r=await fetcher(origin+'?window='+Math.floor(now/(2*minute)),{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(12000)})
    if(!r.ok)throw Error('Origin unavailable')
    const d=verify((await r.json()).state,now)
    if(state&&d.last<state.last)throw Error('Older snapshot')
@@ -34,7 +34,13 @@ export async function mirror(db,now=Date.now(),fetcher=fetch){
  if(!state)throw Error('Not synchronized')
  state.now=now;state.mirror=delayed?'delayed':'available'
  state.heartbeat=now-state.last>60*minute?'overdue':'current'
- for(const f of state.feeds)if(f.state==='ok'&&now>f.due+45*minute)f.state='stale'
+ for(const f of state.feeds){
+  if(f.state==='ok'&&now>f.due+45*minute)f.state='stale'
+  if(Array.isArray(f.active)){
+   f.active=f.active.filter(e=>e.until>now)
+   f.signal=f.active.map(e=>e.label).join(' | ')
+  }
+ }
  return state
 }
 export async function serveMonitor(request,env){

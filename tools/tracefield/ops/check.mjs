@@ -20,7 +20,7 @@ assert.equal((await serveMonitor(new Request(url),env)).status,405)
 assert.equal((await overview(env)).heartbeat,'waiting')
 let good=false
 const fake=async link=>{
- if(link.includes('earthquake')&&good)return Response.json({metadata:{generated:now},features:[{properties:{mag:6.1,place:'Fixture'}}]})
+ if(link.includes('earthquake')&&good)return Response.json({metadata:{generated:now},features:[{id:'f',properties:{time:now,mag:6.1,place:'Fixture'}}]})
  if(link.includes('weather.gov'))return Response.json({features:[]})
  if(link.includes('eonet'))return new Response('bad')
  if(link.includes('adsb'))return new Response(null,{status:429,headers:{'Retry-After':'7200'}})
@@ -71,8 +71,8 @@ for(const f of sources(start)){
 previous.archive=gzipSync(JSON.stringify({tf_history:history,tf_status:[],tf_pulse:[]})).toString('base64')
 let time=start
 async function scenarios(url){
- if(url.includes('weather.gov'))return Response.json({features:time<start+2*tick?[{properties:{severity:'Severe',headline:'Test warning'}}]:[]})
- if(url.includes('usgs.gov'))return Response.json({metadata:{generated:time},features:[{properties:{mag:time<start+2*tick?6.1:4,place:'Test region'}}]})
+ if(url.includes('weather.gov'))return Response.json({features:time<start+2*tick?[{properties:{id:'alert1',status:'Actual',sent:new Date(start).toISOString(),expires:new Date(start+day).toISOString(),severity:'Severe',headline:'Test warning'}}]:[]})
+ if(url.includes('usgs.gov'))return Response.json({metadata:{generated:time},features:[{id:'q',properties:{time:start,mag:time<start+2*tick?6.1:4,place:'Test region'}}]})
  if(url.includes('data.sec.gov')){
   const cik=Number(url.match(/CIK(\d+)/)[1])
   return Response.json({cik,filings:{recent:{form:['8-K'],filingDate:['2026-11-30'],accessionNumber:[time===start?'A':'B']}}})
@@ -91,7 +91,7 @@ batch=await cycle(batch,time,{},scenarios)
 assert.equal(batch.state.alerts[0].id,firstId)
 time+=tick
 batch=await cycle(batch,time,{},scenarios)
-assert.equal(batch.state.alerts.filter(x=>x.message==='Event threshold cleared').length,2)
+assert.equal(batch.state.alerts.filter(x=>x.message.startsWith('Event threshold cleared')).length,2)
 time=start+12*tick
 batch=await cycle(batch,time,{},scenarios)
 assert.equal(batch.state.alerts.filter(x=>x.message.startsWith('Filing changed')).length,6)

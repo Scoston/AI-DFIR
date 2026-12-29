@@ -1,5 +1,7 @@
 # TraceField 4.0 | Evidence reliability
 
+[5.0 research preview](study50/README.md) · [Evidence review and offline copy](https://tracefield.stephencoston27.chatgpt.site/assurance.html) · [Live monitoring](https://tracefield.stephencoston27.chatgpt.site/health.html)
+
 [Scheduled collection and key setup](MONITOR.md) · [Live health and alerts](https://tracefield.stephencoston27.chatgpt.site/health.html)
 
 [API and file directory](https://tracefield.stephencoston27.chatgpt.site/feeds.html) · [Flights](https://tracefield.stephencoston27.chatgpt.site/#flights) · [Satellite downloads](https://tracefield.stephencoston27.chatgpt.site/feeds.html#space)

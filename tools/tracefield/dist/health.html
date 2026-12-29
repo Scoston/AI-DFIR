@@ -8,12 +8,12 @@
 <div class=metrics><div><small>COLLECTOR</small><b id=beat>Checking</b></div><div><small>HEALTHY</small><b class=ok id=healthy>—</b></div><div><small>NEEDS REVIEW</small><b class=failed id=degraded>—</b></div><div><small>LAST RUN · UTC</small><b id=last>—</b></div></div>
 <div class=row><button id=refresh>Refresh status</button><span class=meta id=checked></span></div>
 <div role=alert id=error></div>
-<h2>Incident log</h2><section id=alerts aria-live=polite>Reading incident history…</section>
+<p id=historyStats class=meta></p><h2>Incident log</h2><section id=alerts aria-live=polite>Reading incident history…</section>
 <div class=row><h2>Feed checks</h2><label>Show <select id=mode><option value=all>All feeds</option><option value=issues>Needs review</option><option value=ok>Healthy</option></select></label></div>
 <section id=list>Loading stored observations…</section>
 <h2>How to read this page</h2>
 <p>Expand any feed for the last successful sample and the next eligible poll. A failed feed retains its previous counts. An empty result can be valid. A successful check confirms retrieval and format. Verify claims against the original source. Counts use each source’s own units. The collector checks due feeds every 15 minutes. Schedules may drift. A gap over an hour raises a heartbeat alert.</p>
-<p>Alerts flag failed checks, recoveries, changes to the latest monitored SEC filing, severe or extreme Daytona Beach weather alerts and changes to the largest earthquake at magnitude 6 or higher in the past day. The log shows up to 50 recent transitions. Verify urgent notices directly with the issuing agency.</p>
+<p>Alerts flag failed checks, recoveries, changes to monitored SEC filings, severe or extreme Daytona Beach weather alerts and individual earthquakes at magnitude 6 or higher in the past day. The log shows up to 50 recent transitions. Verify urgent notices directly with the issuing agency.</p>
 <p>Coverage includes a 25 nautical mile area near Daytona Beach, local weather alerts, a dated NOAA-20 tile, the CelesTrak stations group, public Bluesky and Mastodon examples, global natural events, crawler prefix lists and selected SEC filings. The dashboard stores sample summaries and 30 days of checks. Public summaries are versioned on GitHub and may remain accessible after 30 days. It does not collect your workbench cases, browser location or private messages.</p>
 <p>Aircraft data © <a href="https://www.adsb.lol/docs/privacy-license">adsb.lol contributors · ODbL 1.0</a>. Check source terms before reuse. <a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/MONITOR.md">Operations manual ↗</a></p></main>
 <script>
@@ -22,6 +22,8 @@ function node(tag,txt,cls=''){const el=document.createElement(tag);el.textConten
 let data
 function draw(){
  if(!data)return
+ const m=data.monitoring
+ $('historyStats').textContent=m?'Recorded since '+utc(m.first)+' UTC · '+m.checks+' runs · longest completed gap '+(m.maxGapMinutes==null?'pending':m.maxGapMinutes+' min')+' · '+m.missedHours+' gaps over one hour in the rolling window':'Historical heartbeat coverage pending'
  const names=new Map(data.feeds.map(f=>[f.id,f.name])),bad=data.feeds.filter(f=>f.state!=='ok')
  $('healthy').textContent=(data.feeds.length-bad.length)+' / '+data.feeds.length
  $('degraded').textContent=bad.length
@@ -41,7 +43,7 @@ function draw(){
   const summary=node('summary','')
   summary.append(node('b',f.name),node('span',f.state+' '+f.reason,f.state),node('span',(f.total??'—')+' last count'),node('small','OK '+utc(f.ok)),node('small',f.successes+'/'+f.polls+' passed · 24h'))
   box.append(summary,node('p','Target '+f.minutes+' min · last attempt '+utc(f.attempt)+' · eligible '+(f.due?utc(f.due):'pending')+' · consecutive failures '+f.failures))
-  if(f.signal)box.append(node('p',f.signal,'failed'))
+  if(f.active?.length){for(const event of f.active)box.append(node('p',event.label+' · '+event.id+' · window ends '+utc(event.until),'failed'))}else if(f.signal)box.append(node('p',f.signal,'failed'))
   const ul=node('ul','');for(const item of f.sample)ul.append(node('li',item));box.append(ul)
   const link=node('a','Source ↗');link.href=f.url;link.target='_blank';link.rel='noreferrer';box.append(link);list.append(box)
  }

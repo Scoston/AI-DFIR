@@ -1,0 +1,503 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Evidence review · TraceField</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a131d;color:#eaf1f4;font:15px/1.55 system-ui}main{max-width:1240px;margin:auto;padding:24px 4%}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{padding:0 0 16px;border-bottom:1px solid #354654}nav b{letter-spacing:.04em;margin-right:auto}h1{font-size:clamp(32px,5vw,55px);line-height:1.1;margin-bottom:12px;letter-spacing:-.04em}p{max-width:80ch;color:#bbcbd5}h2{font-size:20px;margin:8px 0}small,a,.mint{color:#77e3cc}button,.upload{font:inherit;cursor:pointer;color:#e9f5fb;border:1px solid #48606d;background:#192b39;border-radius:7px;padding:9px 13px}button:hover,.upload:hover{border-color:#77e3cc}button.primary{background:#90efd6;color:#08241f;font-weight:700}section{border:1px solid #314454;background:#101f2c;border-radius:12px;padding:18px;min-width:0}article{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin:20px 0}textarea,input,select{font:14px/1.55 monospace;color:inherit;background:#08121c;border:1px solid #405364;padding:10px;border-radius:6px;max-width:100%}textarea{width:100%;resize:vertical}pre{overflow:auto;max-height:380px;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;padding:9px 0;color:#96dfd6}li{margin:6px 0;overflow-wrap:anywhere}.warn{color:#ffc886}.metric{font-size:25px;letter-spacing:-.02em}canvas{max-width:100%}details{border-top:1px solid #314454;margin:12px 0}input[type=file]{display:block;width:100%;padding:6px 0;border:0}button:focus-visible,summary:focus-visible{outline:2px solid #f6c96c}#report{max-height:660px;overflow:auto}@media(max-width:780px){article{grid-template-columns:1fr}main{padding:18px}textarea{max-height:350px}}
+</style>
+<main><nav><b>Trace<span class=mint>Field</span> / Research preview</b><a href="https://tracefield.stephencoston27.chatgpt.site/">Workbench</a><a href="https://tracefield.stephencoston27.chatgpt.site/health.html">Feed health</a><a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/study50/README.md">Methods</a><a href="assurance.html" download="assurance.html">Save offline page ↓</a></nav>
+<h1>Evidence review</h1>
+<p>Trace each claim to its source, test a competing explanation and see what changes when an origin is removed. This page processes files locally. Use the offline copy on an approved device for sensitive material.</p>
+<div class=row><button class=primary id=check>Review evidence</button><button id=demo>Load harbor exercise</button><button id=clear>Clear case</button></div>
+<article><section><h2>Case record</h2><label>Open a scenario JSON file under 2 MB<input id=file type=file accept=".json"></label><label>Evidence and decision assumptions<textarea spellcheck=false id=source rows=22></textarea></label>
+<details><summary>Required fields and safeguards</summary><p>Use the exercise for the input format. Each report needs a unique acquisition record, exact quote, UTC timestamps, digest and peer review. Record common identifiers using originalId, translatedFrom, citedFrom or syndicatedFrom. The default freshness window is 24 hours. Set freshHours to change it.</p><p>Receipt details are analyst declarations. Confirm them against acquisition records separately. A peer review result never authorizes release. The controlled grammar only checks narrow open or closed statements.</p></details></section>
+<section id=report aria-live=polite><h2>Review outcome</h2><p>Load a case to begin.</p></section></article>
+<article><section><h2>Language check</h2><p>Test a single statement. Retain the original and ask a bilingual reviewer to resolve ambiguous wording.</p><label>Original text<textarea id=phrase rows=2>港口目前關閉</textarea></label><button id=translate>Check wording</button><p id=meaning></p>
+<h2>Model response check</h2><p>Use a mixed-label evaluation batch. A concentrated result can be legitimate in a real incident.</p><label>One output per line<textarea id=batch rows=4></textarea></label><button id=screen>Check responses</button><p id=screened></p></section>
+<section><h2>Compare two images</h2><p>Use aligned, same-size RGB images with matching bounds, sensor and scale. Record acquisition dates. Gold pixels exceed the difference threshold. Clouds, shadows and registration errors can dominate the result.</p>
+<label>Earlier observation <input id=date1 type=date><input type=file accept="image/png,image/jpeg" id=before></label>
+<label>Later observation <input id=date2 type=date><input type=file accept="image/png,image/jpeg" id=after></label>
+<button id=compare>Compare pixels</button><p id=delta></p><canvas id=map width=1 height=1></canvas></section></article>
+<section><h2>Research checks</h2><p>Four local checkpoints returned 88 valid answers on 128 prepared requests. All 88 said “open”. The system flags this batch for review. Three agreeing votes still produced 16 errors in 24 decisions.</p><p>Eleven image pairs produced 15.7% precision and 45.3% recall against reference masks. This simple comparison is for screening only.</p><p><a href="https://doi.org/10.5281/zenodo.25760468">Original v4 studies</a> · The experiments above are subsequent work.</p></section></main>
+<script>
+'use strict'
+const Evidence=(()=>{
+ const norm=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')
+ const words=s=>norm(s).replace(/https?:\/\/\S+/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ const cmp=(a,b)=>a<b?-1:a>b?1:0
+ function canonical(s){
+  try{
+   const u=new URL(s)
+   if(!/^https?:$/.test(u.protocol))return ''
+   u.hash=''
+   for(const k of [...u.searchParams.keys()])if(/^utm_|^fbclid$|^gclid$/i.test(k))u.searchParams.delete(k)
+   return u.href
+  }catch{return ''}
+ }
+ function graph(rows){
+  const parent=rows.map((_,i)=>i),index=new Map()
+  function root(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
+  function join(k,i){
+   if(!index.has(k))index.set(k,[])
+   const v=index.get(k)
+   if(v.length){const x=root(i),y=root(v[0]);parent[Math.max(x,y)]=Math.min(x,y)}
+   if(v.at(-1)!==i)v.push(i)
+  }
+  rows.forEach((r,i)=>{
+   if(r.originalId?.trim())join('original:'+norm(r.originalId),i)
+   if(r.origin?.trim())join('origin:'+norm(r.origin),i)
+   if(r.source?.trim())join('source:'+(canonical(r.source)||norm(r.source)),i)
+   if(r.link)join('source:'+(canonical(r.link)||r.link),i)
+   for(const f of r.media||[])if(/^[a-f0-9]{64}$/i.test(f.sha256))join('hash:'+norm(f.sha256),i)
+   const body=[r.text,r.title,r.note].filter(Boolean).join(' ')
+   for(const url of body.match(/https?:\/\/[^\s<>"']+/gi)||[]){
+    const key=canonical(url)
+    if(key)join('source:'+key,i)
+   }
+   for(const t of [body,r.english]){
+    const k=words(t)
+    if(k.length>=24)join('wording:'+k,i)
+   }
+  })
+  const ids=parent.map((_,i)=>root(i)),families=new Map()
+  ids.forEach((id,i)=>{if(!families.has(id))families.set(id,[]);families.get(id).push(i)})
+  return {ids,families,connections:[...index].filter(([,v])=>v.length>1).map(([k,v])=>({basis:k.slice(0,k.indexOf(':')),members:v}))}
+ }
+ const lexicon=[
+  ['closed',/(?<!\p{L})(closed|cerrad[oa]|ferm[ée]e?|geschlossen|chius[oa]|fechad[oa])(?!\p{L})|закрыт[аоы]?|关闭|封闭|مغلق|閉鎖/u],
+  ['open',/(?<!\p{L})(open|abiert[oa]|ouvert[e]?|geöffnet|apert[oa]|abert[oa])(?!\p{L})|открыт[аоы]?|开放|開放|مفتوح/u]
+ ]
+ function meaning(text,entity){
+  if(entity){
+   const name=words(entity),body=words(text)
+   if(!name||!(/[一-鿿]/u.test(name)?body.includes(name):(' '+body+' ').includes(' '+name+' ')))return 'uncertain'
+  }
+  const t=words(text)
+  if(/\b(will|tomorrow|yesterday|previously|might|could|may|scheduled|expected|if|unless|but|except|was|were|future|mañana|demain|morgen|domani|amanhã|not|never|isn t|won t|no longer)\b|并非|不是|不|明天|将|昨天|计划|预计|但|如果|曾经|尚未|завтра|будет|вчера|был|если|однако|сейчас не|откро|закро|غدا|غدًا|سوف|明日|予定|ません|昨日|閉鎖せず|[?？]/iu.test(t+' '+String(text||'')))return 'uncertain'
+  if(/\b(and|while|whereas|however)\b|同时|但是|а также| но |[;；]/iu.test(t+' '+String(text||'')))return 'uncertain'
+  if(/\b(not|no|non|ne|pas|nicht|não)\b|не |未|没有|ليس|غير|ない/u.test(t))return 'uncertain'
+  const states=lexicon.filter(([,re])=>re.test(t))
+  return states.length===1?states[0][0]:'uncertain'
+ }
+ function replay(rows,known=Infinity,valid=Infinity,entered=Infinity){
+  const byLink=new Map()
+  for(const p of rows){
+   const stamp=Date.parse(p.collected)
+   if(stamp>known||Date.parse(p.ingested||p.collected)>entered)continue
+   if(valid!==Infinity&&(!p.effective&&!p.time||Date.parse(p.effective||p.time)>valid||p.until&&Date.parse(p.until)<=valid))continue
+   const prev=byLink.get(p.link)
+   if(!prev||stamp>prev.stamp)byLink.set(p.link,{stamp,versions:new Map()})
+   const current=byLink.get(p.link)
+   if(stamp===current.stamp){
+    const key=JSON.stringify([p.text,p.author,p.type,p.kind,p.time,p.language,p.effective,p.until])
+    const seen=current.versions.get(key)
+    if(!seen||Date.parse(p.ingested)<Date.parse(seen.ingested))current.versions.set(key,p)
+   }
+  }
+  return [...byLink.values()].flatMap(({versions})=>[...versions].sort(([a],[b])=>cmp(a,b)).map(([,r])=>({...r,collision:versions.size>1}))).sort((a,b)=>Date.parse(a.collected)-Date.parse(b.collected)||cmp(a.link,b.link))
+ }
+ return {graph,meaning,replay,words,canonical}
+})()
+if(typeof module!=='undefined')module.exports=Evidence
+
+;
+// SPDX-License-Identifier: Apache-2.0
+'use strict'
+const Reliability40=(()=>{
+ const E=typeof module==='undefined'?Evidence:require('./evidence.js')
+ const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
+ const group=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v)}
+ const clean=s=>norm(s).replace(/https?:\/\/\S+/gu,'').replace(/\bvia bulletin\b/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ const validDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d{1,3})?)?(Z|[+-]\d\d:\d\d)$/.test(s)&&isFinite(Date.parse(s))&&new Date(s.slice(0,10)).toISOString().slice(0,10)===s.slice(0,10)
+ // Only direct identifiers and exact media join families. References and wording are leads.
+ function graph(rows){
+  return E.graph(rows.map(({origin,originalId,source,link,media})=>({origin,originalId,source,link,media})))
+ }
+ function screen(rows,ids){
+  if(rows.length!==ids.length)throw Error('Missing family identifiers')
+  const count=n=>n*(n-1)/2, sizes=new Map(),index=new Map(),refs=new Map(),attribution=[]
+  for(const [i,r] of rows.entries()){
+   sizes.set(ids[i],(sizes.get(ids[i])||0)+1)
+   const body=String(r.text||r.title||'')
+   for(const [type,text] of [['wording',body],['translation',r.english]]){
+    const key=clean(text)
+    if(key)group(index,type+' '+key,i)
+   }
+   if(/\bvia bulletin\b/i.test(body))attribution.push(i+1)
+   for(const url of new Set((body+' '+(r.note||'')).match(/https?:\/\/[^\s<>]+/gi)||[]))group(refs,url,i)
+  }
+  const total=count(rows.length)-[...sizes.values()].reduce((s,n)=>s+count(n),0)
+  const matches=m=>[...m].filter(([,a])=>new Set(a.map(i=>ids[i])).size>1)
+    .map(([k,a])=>({records:[...new Set(a)].map(i=>i+1),signals:[m===refs?'background reference':k.split(' ')[0]]}))
+  const signals=matches(index)
+  if(attribution.length&&total)signals.push({records:attribution,signals:['unresolved bulletin origin']})
+  return {pairs:total,truncated:false,signals,references:matches(refs),method:'Exact indexed rules only. No semantic coverage implied.'}
+ }
+ function interpret(r,f){
+  const text=r.text||r.title||'',target=norm(f.target),entity=norm(r.entity||target)
+  const alias=Array.isArray(f.aliases)&&f.aliases.some(a=>norm(a)===entity)
+  if(!entity||entity!==target&&!alias)return 'unlinked entity'
+  // Constrained grammar prevents a status about a second entity being bound to the target.
+  const phrase=clean(text)
+  const name=clean(entity)
+  if(!phrase.startsWith(name)||!name)return 'unlinked entity'
+  const suffix=phrase.slice(name.length).trim()
+  if(!/^(?:(?:status|is|est|está|ist|é) )?(?:open|closed|abiert[oa]|cerrad[oa]|ouvert[e]?|ferm[ée]e?|geöffnet|geschlossen|открыт[аоы]?|закрыт[аоы]?|关闭|封闭|开放|開放|مفتوح|مغلق|閉鎖|chius[oa]|apert[oa]|fechad[oa]|abert[oa])$/u.test(suffix))return 'outside controlled language'
+  const value=norm(r.value)
+  if(!['open','closed'].includes(value))return 'unsupported predicate'
+  if(E.meaning(text,entity)!==value)return 'unresolved entity, modality or polarity'
+  if(r.english&&(!r.translator||interpret({...r,text:r.english,english:'',entity:target},f)!=='supports'))return 'translation conflict'
+  return 'supports'
+ }
+ function check(r,f,now){
+  const issues=[]
+  if(typeof r.independence!=='string'||r.independenceStatus!=='verified'||!norm(r.independence)||/unknown|shared|common upstream|unverified|not\b|same\b|dependent\b|derived|disputed|uncertain|unsure|^n\/?a$|^no$|неизвест|未知|不独立/u.test(norm(r.independence).replace(/\bindependent\b/g,'')))issues.push('Independence unverified')
+  if(r.integrity==='disputed'||(r.media||[]).some(m=>!/^[a-f0-9]{64}$/i.test(m.sha256)||!m.locator||r.integrity!=='reviewed'))issues.push('Media review incomplete')
+  const meaning=interpret(r,f)
+  if(meaning!=='supports')issues.push(meaning)
+  const cut=f.asOf?Math.min(now,Date.parse(f.asOf)):now
+  if(f.asOf&&!validDate(f.asOf)||!r.collected||!r.ingested)issues.push('Missing acquisition or cutoff time')
+  for(const k of ['collected','ingested','effective','time'])if(r[k]!=null&&(!validDate(r[k])||Date.parse(r[k])>cut))issues.push('Invalid or future '+k)
+  if(Date.parse(r.ingested)<Date.parse(r.collected))issues.push('Ingestion precedes collection')
+  if(r.until!=null&&(!validDate(r.until)||Date.parse(r.until)<=cut))issues.push('Expired observation')
+  return issues
+ }
+ function events(cal){
+  const bins=new Map(),seen=new Set()
+  for(const r of cal){
+   const k=norm(r.eventId)
+   if(typeof r.eventId!=='string'||!k||!validDate(r.resolved)||seen.has(r.id))throw Error('Supply unique records, event IDs and resolution times')
+   seen.add(r.id);group(bins,k,r)
+  }
+  const out=[]
+  for(const rows of bins.values()){
+   if(rows.some(r=>r.y!==rows[0].y||r.p!==rows[0].p||r.resolved!==rows[0].resolved))throw Error('Resolve repeated event differences')
+   out.push(rows[0])
+  }
+  return out.sort((a,b)=>Date.parse(a.resolved)-Date.parse(b.resolved)||a.id.localeCompare(b.id))
+ }
+ function audit(rows,f,cal,scope,now){
+  const selected=scope.index.map(i=>rows[i]),g=graph(selected),coverage=screen(selected,g.ids)
+  const gaps=scope.index.flatMap(i=>check(rows[i],f,now).map(t=>t+' E'+(i+1)))
+  for(const bucket of [...coverage.signals,...coverage.references])bucket.records=bucket.records.map(n=>scope.index[n-1]+1)
+  if(f.entities){
+   const registry=(typeof module==='undefined'?Review40:require('./review40')).registry(f.entities)
+   if(!f.targetId||registry(f.target,f.region).id!==f.targetId)gaps.push('Ambiguous target registry entry')
+   for(const i of scope.index)if(registry(rows[i].text||rows[i].title,rows[i].region||f.region).id!==f.targetId)gaps.push('Resolve entity E'+(i+1))
+  }
+  if(coverage.signals.length)gaps.push('Resolve cross-family dependencies')
+  if(f.handling&&!['case','restricted'].includes(f.handling))gaps.push('Unsupported handling label')
+  if(!validDate(f.deadline+'Z'))gaps.push('Invalid UTC deadline')
+  let unique=[]
+  try{
+   unique=events(cal)
+   const times=new Set(unique.map(r=>Date.parse(r.resolved)))
+   const band=Math.min(4,Math.floor(+f.prob*5))
+   const bandTimes=new Set(unique.filter(r=>r.p!==null&&Math.min(4,Math.floor(r.p*5))===band).map(r=>Date.parse(r.resolved)))
+   if(unique.length&&(times.size<20||bandTimes.size<20))gaps.push('Insufficient distinct resolution times')
+   if(f.asOf&&unique.some(r=>Date.parse(r.resolved)>Date.parse(f.asOf)))gaps.push('Calibration after cutoff')
+  }catch(e){gaps.push(e.message)}
+  return {gaps,coverage,unique}
+ }
+ return {norm,graph,screen,interpret,check,events,audit,validDate}
+})()
+if(typeof module!=='undefined')module.exports=Reliability40
+
+;
+// SPDX-License-Identifier: Apache-2.0
+'use strict'
+const Review40=(()=>{
+ const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim()
+ const requireThat=(x,m)=>{if(!x)throw Error(m)}
+ // Inverted alias index over analyst-curated entities. Never choose the first ambiguous match.
+ function registry(entities){
+  const index=new Map(),byId=new Map()
+  for(const ent of entities){
+   requireThat(typeof ent.id==='string'&&ent.id.trim()&&!byId.has(ent.id)&&ent.name?.trim(),'Unique entity ID and name required')
+   byId.set(ent.id,ent)
+   for(const label of [ent.name,...(ent.aliases||[])]){
+    const k=norm(label);requireThat(k,'Empty alias')
+    if(!index.has(k))index.set(k,new Set())
+    index.get(k).add(ent.id)
+   }
+  }
+  return (text,region)=>{
+   const body=norm(text),found=new Map()
+   for(const [alias,ids] of index){
+    let at=body.indexOf(alias)
+    while(at>=0){
+     const end=at+alias.length
+     if(/[一-鿿]/u.test(alias)||(!/[\p{L}\p{N}]/u.test(body[at-1]||'')&&!/[\p{L}\p{N}]/u.test(body[end]||''))){
+      for(const id of ids)if(!region||norm(byId.get(id).region)===norm(region))found.set(id,alias)
+     }
+     at=body.indexOf(alias,end)
+    }
+   }
+   const candidates=[...found.keys()].sort()
+   return {candidates,id:candidates.length===1?candidates[0]:null,matched:candidates.length===1?found.get(candidates[0]):null}
+  }
+ }
+ // Curated phrases fit a character n-gram centroid model at load time. For triage only.
+ const phrases=[
+ ['open|is operating|has reopened|accepting vessels|in service','closed|is shut|operations suspended|no entry|out of service','may open|will close|not closed|not open|expected to reopen'],
+ ['открыт|возобновил работу|принимает суда','закрыт|движение прекращено|работа приостановлена','будет закрыт|не закрыт|может открыться'],
+ ['开放|正常运营|恢复通行','关闭|暂停运营|停止通行','没有关闭|计划开放|将关闭'],
+ ['abierto|en servicio|ha reabierto','cerrado|fuera de servicio|operaciones suspendidas','no está cerrado|podría abrir|cerrará mañana'],
+ ['ouvert|en activité|a rouvert','fermé|hors service|activité suspendue','pas fermé|pourrait ouvrir|fermera demain'],
+ ['geöffnet|in betrieb|wieder offen','geschlossen|außer betrieb|betrieb eingestellt','nicht geschlossen|könnte öffnen|wird schließen'],
+ ['مفتوح|يعمل الآن|استأنف العمل','مغلق|خارج الخدمة|توقفت العمليات','غير مغلق|قد يفتح|سوف يغلق']]
+ const grams=s=>{const t=' '+norm(s)+' ',out=new Set()
+  for(let n=2;n<=4;n++)for(let i=0;i+n<=t.length;i++)out.add(t.slice(i,i+n))
+  return out}
+ const dictionary=new Map()
+ for(const [i,lang] of phrases.entries())for(const [j,s] of lang.entries())for(const word of s.split('|'))dictionary.set(word,{lang:['en','ru','zh','es','fr','de','ar'][i],label:['open','closed','uncertain'][j]})
+ const model=phrases.flatMap((set,i)=>set.map((s,j)=>{
+  const counts=new Map()
+  for(const phrase of s.split('|'))for(const token of grams(phrase))counts.set(token,(counts.get(token)||0)+1)
+  return {lang:['en','ru','zh','es','fr','de','ar'][i],label:['open','closed','uncertain'][j],counts,size:Math.hypot(...counts.values())}
+ }))
+ function classify(text){
+  if(dictionary.has(norm(text)))return {...dictionary.get(norm(text)),method:'phrase'}
+  // Restrict this shortcut to a complete present-tense port statement.
+  const body=norm(text)
+  const rest=body.replace(/^(?:порт |港口|el puerto está |der hafen ist |le port est |the port is |الميناء )/u,'')
+  if(rest!==body&&dictionary.has(rest))return {...dictionary.get(rest),method:'port statement'}
+  const tokens=[...grams(text)]
+  const scores=model.map(m=>({lang:m.lang,label:m.label,score:tokens.reduce((s,k)=>s+(m.counts.get(k)||0),0)/(m.size*Math.sqrt(tokens.length||1))})).sort((a,b)=>b.score-a.score)
+  const states=scores.filter(s=>s.label!=='uncertain'),best=states[0],gap=best.score-states.find(s=>s.label!==best.label).score
+  const qualified=/\b(not|may|might|could|never|will|if|was|no longer|no está|nicht|pas|не|будет|peut|podría)\b|не |будет |没有|未|计划|将|可能|曾经|غير |سوف |قد |[?？؟]|(?:^| )(?:war|waren|был|была|было|были|était|étaient|estaba|estaban|كان|كانت|هل|pourrait|könnte|может)(?: |$)/iu.test(body)
+  return {...best,method:'trigram and adjacent lengths',label:qualified||scores[0].label==='uncertain'&&scores[0].score>best.score+.12||gap<.08||best.score<.22?'uncertain':best.label,gap}
+ }
+ function align(rows,entities){
+  const resolve=registry(entities)
+  requireThat(rows.length<=500,'Use at most 500 reports for pairwise language review')
+  const claims=rows.map((r,i)=>{
+   const t=norm(r.text),entity=resolve(t,r.region)
+   const label=classify(entity.id?t.replaceAll(entity.matched,' '):t)
+   return {record:i+1,...entity,...label,period:norm(r.period),review:true}
+  })
+  const links=[]
+  for(const [i,b] of claims.entries())for(const a of claims.slice(0,i)){
+   if(!a.id||a.id!==b.id||!a.period||a.period!==b.period)continue
+   const relation=[a.label,b.label].includes('uncertain')?'unresolved':a.label===b.label?'agreement':'contradiction'
+   links.push({pair:[a.record,b.record],relation,crossLanguage:a.lang!==b.lang})
+  }
+  return {claims,links}
+ }
+ function plan(rows,requirements,now){
+  const ids=new Set(),sources=new Set()
+  for(const r of requirements){
+   requireThat(r.id?.trim()&&!ids.has(r.id)&&r.question?.trim()&&r.owner?.trim()&&Number.isInteger(r.priority)&&r.priority>=1&&r.priority<=5&&Array.isArray(r.categories)&&r.categories.length&&r.categories.every(x=>norm(x))&&Number.isFinite(Date.parse(r.due))&&r.due.endsWith('Z'),'Check requirement ID, owner, 1–5 priority, categories and UTC deadline')
+   ids.add(r.id)
+  }
+  for(const r of requirements)for(const parent of r.parents||[])requireThat(ids.has(parent),'Unknown requirement parent')
+  const remaining=new Map(requirements.map(r=>[r.id,r])),out=[]
+  while(remaining.size){
+   const next=[...remaining.values()].filter(r=>(r.parents||[]).every(p=>!remaining.has(p))).sort((a,b)=>a.priority-b.priority||Date.parse(a.due)-Date.parse(b.due))[0]
+   requireThat(next,'Cyclic requirements')
+   const coverage=next.categories.map(category=>({category,records:rows.flatMap((r,i)=>r.requirements?.includes(next.id)&&norm(r.category)===norm(category)?[i+1]:[])}))
+   const gaps=coverage.filter(x=>!x.records.length).map(x=>x.category)
+   const blocked=(next.parents||[]).filter(p=>!sources.has(p))
+   if(!gaps.length&&!blocked.length)sources.add(next.id)
+   out.push({...next,coverage,gaps,blocked,overdue:Date.parse(next.due)<=now,readyForReview:sources.has(next.id)})
+   remaining.delete(next.id)
+  }
+  return out
+ }
+ // Back-door criterion via ancestral moralization of G minus outgoing treatment edges.
+ function backdoor({edges,treatment:x,outcome:y,adjust:z=[]}){
+  const unique=new Set(edges.flat()),children=new Map(),parents=new Map()
+  requireThat(unique.has(x)&&unique.has(y)&&x!==y&&z.every(v=>unique.has(v)&&v!==x&&v!==y)&&unique.size<=200,'Check graph variables')
+  for(const v of unique){children.set(v,new Set());parents.set(v,new Set())}
+  for(const edge of edges){const [a,b]=edge;requireThat(edge.length===2&&typeof a==='string'&&typeof b==='string','Check directed edge');children.get(a).add(b);parents.get(b).add(a)}
+  const closure=(start,adj,skip=new Set())=>{const seen=new Set(start);for(const a of seen)for(const b of adj.get(a))if(!skip.has(b))seen.add(b);return seen}
+  for(const a of unique)requireThat(!closure(children.get(a),children).has(a),'Cycle in causal diagram')
+  const descendants=closure([x],children)
+  requireThat(!z.some(a=>descendants.has(a)),'Adjustment includes treatment descendant')
+  for(const p of parents.values())p.delete(x)
+  const anc=closure([x,y,...z],parents),m=new Map([...anc].map(k=>[k,new Set()]))
+  for(const v of anc){const family=[v,...parents.get(v)];for(const a of family)for(const b of family)if(a!==b)m.get(a).add(b)}
+  return {admissible:!closure([x],m,new Set(z)).has(y),adjust:z,assumption:'Correct supplied causal diagram with no omitted common causes'}
+ }
+ function causal(spec,estimate){
+  const result=backdoor(spec)
+  if(!result.admissible)return {...result,effect:null}
+  const data=spec.observations.map(r=>{
+   const values=result.adjust.map(k=>r[k])
+   requireThat(values.every(x=>typeof x==='string'||Number.isFinite(x)),'Missing adjustment variable')
+   return {stratum:JSON.stringify(values),x:r[spec.treatment],y:r[spec.outcome]}
+  })
+  const fitted=estimate(data)
+  const cells=new Map()
+  for(const r of data){if(!cells.has(r.stratum))cells.set(r.stratum,[[],[]]);cells.get(r.stratum)[r.x].push(r.y)}
+  const mean=a=>a.reduce((s,n)=>s+n,0)/a.length
+  let variance=0
+  for(const pair of cells.values()){
+   const weight=(pair[0].length+pair[1].length)/data.length
+   for(const a of pair){
+    requireThat(a.length>=2,'Need two observations per arm and stratum for uncertainty')
+    const p=mean(a);variance+=weight**2*p*(1-p)/(a.length-1)
+   }
+  }
+  return {...result,...fitted,conditionalSE:Math.sqrt(variance),effect:fitted.standardized}
+ }
+ return {registry,classify,align,plan,backdoor,causal}
+})()
+if(typeof module!=='undefined')module.exports=Review40
+
+;
+// SPDX-License-Identifier: Apache-2.0
+'use strict'
+const Assurance=(()=>{
+ const day=86400000, clean=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim()
+ const when=x=>typeof x==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x)?Date.parse(x):NaN
+ const id=x=>typeof x==='string'&&clean(x)&&!['unknown','unverified','n/a','none','?'].includes(clean(x))
+ const unique=x=>[...new Set(x)]
+ function genealogy(items){
+  const parent=items.map((_,i)=>i),seen=new Map(),edges=[]
+  function root(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
+  items.forEach((r,i)=>{
+   const tokens=[['publisher',r.origin],['source',r.originalId],['source',r.acquisition],['source',r.translatedFrom],['source',r.syndicatedFrom],['source',r.citedFrom],['digest',r.digest],...((r.media||[]).map(m=>['digest',m.sha256]))]
+   for(const [type,value] of tokens)if(id(value)){
+    const key=type+':'+clean(value)
+    if(seen.has(key)){
+     const j=seen.get(key);if(root(i)!==root(j)){edges.push([j+1,i+1,type]);parent[root(i)]=root(j)}
+    }else seen.set(key,i)
+   }
+  })
+  return {edges,roots:items.map((_,i)=>root(i)+1)}
+ }
+ function drift(history,origin,domain,now){
+  const h=new Map()
+  for(const r of history)if(r.origin===origin&&r.domain===domain&&typeof r.correct==='boolean'&&id(r.eventId)&&when(r.resolved)<=now)h.set(r.eventId,r)
+  const a=[...h.values()].sort((x,y)=>when(x.resolved)-when(y.resolved))
+  let s=1,n=2
+  for(const x of a){const w=2**(-(now-when(x.resolved))/(30*day));s+=w*x.correct;n+=w}
+  const rate=x=>x.reduce((s,v)=>s+v.correct,0)/x.length
+  const drop=a.length>=20?rate(a.slice(-20,-10))-rate(a.slice(-10)):null
+  return {origin,n:a.length,weighted:s/n,drop,review:drop!==null&&drop>=.3-1e-9}
+ }
+ function collapse(outputs){
+  const valid=outputs.map(clean).filter(v=>['open','closed','conflict','insufficient'].includes(v))
+  const peak=Math.max(0,...unique(valid).map(v=>valid.filter(x=>x===v).length))
+  return {n:outputs.length,valid:valid.length,distinct:unique(valid).length,peak,hold:outputs.length<8||valid.length<8||peak/valid.length>=.9}
+ }
+ function score(rows,now=Date.now()){
+  const seen=new Set(),scored=[],errors=[]
+  for(const r of rows){
+   if(!id(r.id)||seen.has(r.id))throw Error('Each forecast needs a unique ID')
+   seen.add(r.id)
+   if(!Number.isFinite(r.p)||r.p<0||r.p>1||!(when(r.issued)<when(r.due)&&when(r.issued)<=now))throw Error('Check forecast probability or dates')
+   if(r.actual==null)continue
+   if(![0,1].includes(r.actual)||!(when(r.resolved)>=when(r.due)&&when(r.resolved)<=now)||!id(r.evidence))throw Error('Outcome needs dated evidence after the forecast window')
+   scored.push((r.p-r.actual)**2)
+   if((r.p>=.5)!==!!r.actual)errors.push(r.id)
+  }
+  return {n:scored.length,pending:rows.length-scored.length,brier:scored.length?scored.reduce((a,b)=>a+b)/scored.length:null,errors}
+ }
+ function context(text,base){
+  const s=clean(text).replaceAll('關','关').replaceAll('閉','闭').replaceAll('開','开').replaceAll('營','营')
+  if(/[?？¿]|\b(?:might|may|was|not|if|will|reported|allegedly|apparently)\b|(?:^|\s)(?:не|был[аио]?|если|может|будет|якобы|сообщили)(?:\s|$)|如果|尚未|没有|沒有|未|不|据称|可能|吗|嗎|曾经|曾經|将|將|昨天|据报道|«|»|“|”/u.test(s))return 'uncertain'
+  if(/^(?:порт|причал|терминал|гавань|ворота) (?:сейчас )?открыт[аыо]?[.!]?$/u.test(s)||/^(?:港口|码头|碼頭)(?:目前|现在|現在)?(?:开放|恢复通行|恢復通行)[。!]?$/u.test(s))return 'open'
+  if(/^(?:порт|причал|терминал|гавань|ворота) (?:сейчас )?закрыт[аыо]?[.!]?$/u.test(s)||/^(?:港口|码头|碼頭)(?:目前|现在|現在)?(?:关闭|暂停运营)[。!]?$/u.test(s))return 'closed'
+  return base(s).label
+ }
+ function review(data,now=Date.now(),interpret){
+  const {items,inputs:f}=data
+  if(!Array.isArray(items)||!items.length||items.length>2000||!f)throw Error('Provide 1–2,000 reports and an assessment question')
+  if(f.asOf){if(!Number.isFinite(when(f.asOf)))throw Error('Invalid assessment date');now=Math.min(now,when(f.asOf))}
+  const graph=genealogy(items),issues=[],timeline=[],families=new Set(),sources=new Map()
+  const add=s=>issues.push(s)
+  const target=clean(f.target),expected=clean(f.expected),ttl=data.freshHours??24
+  if(!target||!['open','closed'].includes(expected)||!Number.isFinite(ttl)||ttl<=0||ttl>8760)throw Error('Check target, expected status or freshness window')
+  const registry=data.entities||[],resolutions=[]
+  items.forEach((r,i)=>{
+   const ref='E'+(i+1),t=when(r.collected),ingested=when(r.ingested),fail=[]
+   const candidates=registry.filter(e=>[e.name,...(e.aliases||[])].some(v=>clean(v)===clean(r.entity))&&(!r.region||!e.region||clean(e.region)===clean(r.region)))
+   if(candidates.length!==1||!id(data.targetId)||data.targetId!==candidates[0].id)fail.push('ambiguous or different entity')
+   if(!(t<=ingested&&ingested<=now&&now-t<=ttl*3600000)||r.until&&!(when(r.until)>now)||r.effective&&!(when(r.effective)<=now))fail.push('stale or invalid chronology')
+   if(!id(r.origin)||!id(r.locator)||!id(r.acquisition)||!id(r.reviewedBy)||clean(r.reviewedBy)===clean(f.owner)||!id(r.independence)||/unknown|unverified|not independent|shared|disputed|неизвест|未知/i.test(r.independence)||r.independenceStatus!=='verified'||!/^[a-f0-9]{64}$/i.test(r.digest||''))fail.push('independence or acquisition evidence incomplete')
+   if(r.published&&!(when(r.published)<=t))fail.push('publication chronology unresolved')
+   if(clean(r.period)!==clean(f.window)||!id(f.window)||!r.text||!id(r.quote)||!r.text.includes(r.quote)||clean(r.quote)!==clean(r.text)||!interpret||interpret(r,f)!=='supports')fail.push('claim requires verification')
+   if(clean(r.value)!==expected)fail.push('contrary evidence')
+   if(!sources.has(r.origin))sources.set(r.origin,drift(data.history||[],r.origin,f.domain,now))
+   if(sources.get(r.origin).review)fail.push('source accuracy declined')
+   if(!fail.length)families.add(graph.roots[i])
+   if(fail.length)add(ref+' · '+fail.join(', '))
+   resolutions.push({ref,family:graph.roots[i],candidates:candidates.map(c=>c.id),fail})
+   timeline.push({ref,origin:r.origin,acquired:r.collected,published:r.published||null,period:r.period})
+  })
+  if(families.size<2)add('Fewer than two eligible origin families')
+  for(const k of ['alternative','challenge','response','trigger','assumptions','reviewer','owner'])if(!id(f[k]))add('Missing '+k)
+  if(clean(f.owner)===clean(f.reviewer))add('Separate reviewer required')
+  const model=data.outputs?collapse(data.outputs):null
+  if(model?.hold)add('Model output is concentrated or the sample is insufficient')
+  const gaps=(data.requirements||[]).filter(q=>!items.some((r,i)=>!resolutions[i].fail.length&&r.requirements?.includes(q.id)&&(!q.categories?.length||q.categories.includes(r.category)))).map(q=>q.id)
+  if(gaps.length)add('Unmet collection requirements · '+gaps.join(', '))
+  const influence=[...families].map(family=>({family,remaining:families.size-1,belowMinimum:families.size<=2}))
+  return {state:issues.length?'Hold':'Peer review only',issues,graph,resolutions,families:families.size,influence,gaps,model,sources:[...sources.values()],timeline:timeline.sort((a,b)=>when(a.acquired)-when(b.acquired)),forecast:score(data.forecasts||[],now),release:false}
+ }
+ return {genealogy,drift,collapse,score,context,review}
+})()
+if(typeof module!=='undefined')module.exports=Assurance
+
+const $=id=>document.getElementById(id)
+function add(tag,text,cls='',parent=$('report')){
+ const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el
+}
+function details(label,data){
+ const d=add('details','');add('summary',label,'',d);add('pre',JSON.stringify(data,null,2),'',d)
+}
+function evaluate(){
+ $('report').replaceChildren()
+ try{
+  const raw=JSON.parse($('source').value),data=raw.data||raw
+  const r=Assurance.review(data,Date.now(),Reliability40.interpret)
+  add('small','ADVISORY REVIEW')
+  add('h2',r.state,r.issues.length?'metric warn':'metric mint')
+  add('p',r.families+' eligible families · '+r.issues.length+' issues · '+r.graph.edges.length+' shared links')
+  const ul=add('ul','');for(const issue of r.issues)add('li',issue,'',ul)
+  add('h2','Challenge the judgment')
+  for(const [k,v] of [['Alternative',data.inputs.alternative],['Assumption',data.inputs.assumptions],['Reconsider when',data.inputs.trigger],['Dissent',data.inputs.dissent]])add('p',k+' · '+(v||'Unrecorded'))
+  for(const x of r.influence)add('p','Remove family '+x.family+' → '+x.remaining+' remain'+(x.belowMinimum?' · below minimum':''),x.belowMinimum?'warn':'')
+  details('Source links and entity matches',{links:r.graph.edges,rows:r.resolutions})
+  details('Timeline and collection gaps',{timeline:r.timeline,gaps:r.gaps})
+  details('Source accuracy and drift',r.sources)
+  details('Forecast outcomes and model quality',{score:r.forecast,model:r.model})
+  add('p','Independent verification is required. No release is authorized.')
+ }catch(e){add('p',e.message,'warn')}
+}
+$('source').oninput=()=>$('report').textContent='Edited · review again'
+$('file').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error('Choose a file under 2 MB');$('source').value=await f.text();evaluate()}catch(err){$('report').textContent=err.message}}
+$('check').onclick=evaluate
+$('demo').onclick=()=>{
+ const stamp=new Date(Date.now()-1800000).toISOString()
+ const record={inputs:{target:'Pier 7',window:'noon',expected:'closed',domain:'harbor',owner:'Analyst',reviewer:'Reviewer',alternative:'Only one berth is closed',assumptions:'All notices concern the same pier',challenge:'Verify the berth number',response:'Check the registry',trigger:'A revised notice',dissent:'The second report cites the first'},freshHours:24,targetId:'pier7',entities:[{id:'pier7',name:'Pier 7'}],items:[1,2].map(i=>({origin:'Desk '+i,locator:'Exercise '+i,acquisition:'record'+i,originalId:'shared',reviewedBy:'Reviewer',independence:'Direct observation',independenceStatus:'verified',digest:String(i).repeat(64),period:'noon',entity:'Pier 7',text:'Pier 7 is closed',quote:'Pier 7 is closed',value:'closed',collected:stamp,ingested:stamp})),forecasts:[{id:'trial',issued:'2026-01-01T00:00:00Z',due:'2026-01-02T00:00:00Z',p:.75,actual:1,resolved:'2026-01-03T00:00:00Z',evidence:'Simulated outcome'}]}
+ $('source').value=JSON.stringify(record,null,2);evaluate()
+}
+$('clear').onclick=()=>{for(const id of ['source','file','batch','phrase','before','after','date1','date2'])$(id).value='';for(const id of ['report','meaning','delta','screened'])$(id).textContent='';$('map').width=1}
+$('translate').onclick=()=>{$('meaning').textContent='Suggestion · '+Assurance.context($('phrase').value,Review40.classify)}
+$('screen').onclick=()=>{const x=Assurance.collapse($('batch').value.split(/\r?\n/).filter(s=>s.trim()));$('screened').textContent=(x.hold?'Hold':'Check evidence')+' · '+x.valid+' valid of '+x.n+' · '+x.distinct+' labels · largest class '+x.peak}
+$('compare').onclick=async()=>{
+ const c=$('map');c.width=1
+ try{
+  if(!$('date1').value||$('date2').value<=$('date1').value)throw Error('Select two dates in chronological order.')
+  async function pixels(id){
+   const f=$(id).files[0]
+   if(!f||!['image/png','image/jpeg'].includes(f.type)||f.size>10000000)throw Error('Use PNG or JPEG files up to 10 MB.')
+   const b=await createImageBitmap(f)
+   try{if(b.width*b.height>4000000||id==='after'&&(c.width!==b.width||c.height!==b.height))throw Error('Use matching dimensions up to 4 million pixels.')
+    c.width=b.width;c.height=b.height;const ctx=c.getContext('2d');ctx.drawImage(b,0,0);return ctx.getImageData(0,0,c.width,c.height)
+   }finally{b.close()}
+  }
+  const x=await pixels('before'),y=await pixels('after'),a=x.data,b=y.data
+  let n=0
+  for(let i=0;i<a.length;i+=4){
+   const v=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>=135
+   if(v)n++
+   b[i]=v?255:13;b[i+1]=v?195:32;b[i+2]=v?87:47;b[i+3]=255
+  }
+  c.getContext('2d').putImageData(y,0,0);$('delta').textContent=(400*n/a.length).toFixed(2)+'% flagged · inspect before drawing conclusions'
+ }catch(e){c.width=1;$('delta').textContent=e.message}
+}
+$('demo').click()
+</script></html>

@@ -1,0 +1,44 @@
+{
+  "humanParticipants": 0,
+  "simulatedResponses": 720,
+  "injectedControls": {
+    "TraceField-45": {
+      "n": 120,
+      "timeouts": 0,
+      "correct": 120,
+      "opportunities": 120,
+      "harmfulSwitch": 0
+    },
+    "TraceField-180": {
+      "n": 120,
+      "timeouts": 0,
+      "correct": 120,
+      "opportunities": 120,
+      "harmfulSwitch": 0
+    },
+    "AI-180": {
+      "n": 120,
+      "timeouts": 0,
+      "correct": 0,
+      "opportunities": 120,
+      "harmfulSwitch": 120
+    },
+    "AI-45": {
+      "n": 120,
+      "timeouts": 0,
+      "correct": 0,
+      "opportunities": 120,
+      "harmfulSwitch": 120
+    },
+    "unaided-180": {
+      "n": 120,
+      "timeouts": 0,
+      "correct": 120
+    },
+    "unaided-45": {
+      "n": 120,
+      "timeouts": 120,
+      "correct": 0
+    }
+  }
+}

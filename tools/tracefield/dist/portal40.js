@@ -4,7 +4,7 @@
  const $=id=>document.getElementById(id),el=(tag,s)=>{const x=document.createElement(tag);x.textContent=s;return x}
  $('reliability40').innerHTML=`
  <div class=row><h2>Assessment reliability</h2><a class=mint href="https://doi.org/10.5281/zenodo.25760468" target=_blank rel=noreferrer>v4.0 study DOI</a><a class=mint href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/validation40/README.md" target=_blank rel=noreferrer>Follow-up validation</a><a class="mint push" href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V4.md">Methods and limitations</a></div>
- <p>Check which reports carry a judgment. The decision follows evidence rules. Probability scenarios use assumed source accuracy and cannot approve a claim.</p>
+ <p><a class=mint href="assurance.html" target=_blank rel=noreferrer>Open standalone review and offline download ↗</a> · <a class=mint href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/study50/README.md" target=_blank rel=noreferrer>Research notes ↗</a></p><p>Check which reports carry a judgment. The decision follows evidence rules. Probability scenarios use assumed source accuracy and cannot approve a claim.</p>
  <div class=row><button id=example40>Load port exercise</button><button id=copy40>Copy assessment</button><button class=primary id=run40>Evaluate evidence</button><button id=clear40>Clear</button></div>
  <p role=status id=status40></p>
  <div class=skygrid><article><h3>Evidence and assumptions</h3>
@@ -61,7 +61,11 @@
    review.append(el('p',a.comparison.claims.filter(x=>!x.id).length+' unresolved entities · '+a.comparison.links.filter(x=>x.crossLanguage).length+' cross-language comparisons'))
    for(const x of a.comparison.links.slice(0,10))review.append(el('p','E'+x.pair.join(' / E')+' · '+x.relation))
    if(a.adjustment)review.append(el('p',a.adjustment.admissible?'Adjusted risk difference '+a.adjustment.effect.toFixed(3)+' · conditional SE '+a.adjustment.conditionalSE.toFixed(3):'Unblocked back-door path. Estimate withheld.'))
-   const h=el('h2',b.result.decision);h.style.color=b.result.decision==='Abstain'?'#ffbd79':'#58e6ca'
+   a.assurance=Assurance.review(data,Date.now(),Reliability40.interpret)
+   const hold=a.assurance.issues.length>0||b.result.decision==='Abstain'||a.plan.some(x=>!x.readyForReview)
+   box.append(el('h3',hold?'Hold for review':'Peer review only'),el('p',a.assurance.families+' eligible families · '+a.assurance.issues.length+' review issues'))
+   for(const issue of a.assurance.issues.slice(0,8))box.append(el('p',issue))
+   const h=el('h2',hold?'Abstain':'Draft · '+b.result.decision);h.style.color=hold?'#ffbd79':'#58e6ca'
    box.append(h,el('p',b.scope.families.length+' supporting families · '+b.scope.events+' calibration events · '+b.scope.coverage.pairs+' pairs screened'))
    for(const reason of b.result.reasons.slice(0,5))box.append(el('p',reason))
    const failures=Object.entries(a.quality).filter(([,pass])=>!pass).map(([name])=>name)
@@ -76,7 +80,9 @@
    box.append(el('p',a.scenarios.some(s=>s.decision&&s.decision!==b.result.decision)?'The judgment changes after family removal.':'No judgment change under tested family removals.'))
    const out=JSON.stringify(a,null,2)
    $('audit40').textContent=out.slice(0,65000)+(out.length>65000?' … save full local analysis to inspect the rest.':'')
-   current={a,data};$('export40').disabled=false;$('aggregate40').disabled=b.scope.events<40
+   const blocked=hold||data.inputs.handling!=='public'
+   current=blocked?null:{a,data};$('export40').disabled=blocked;$('aggregate40').disabled=blocked||b.scope.events<40
+   if(blocked)box.append(el('p','Exports disabled for held or nonpublic assessments.'))
    $('status40').textContent='Local draft · '+data.source+' · '+data.items.length+' records. The slider sets the prior.'
   }catch(e){$('status40').textContent=e.message}
  }

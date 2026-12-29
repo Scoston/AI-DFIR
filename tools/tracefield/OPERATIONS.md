@@ -114,3 +114,7 @@ The first command creates randomized filenames and copies media without modifyin
 ## Test evidence
 
 Run npm ci and npm test, then `python -B -m unittest test_media test_live test_benchmark test_review11` with the media dependencies installed. Run the separate provenance and orbit tests described in SETUP.md. Synthetic fixtures covered edited posts, report search, link dependence, proxy request handling, expiry, held cases, OCR masks, audio removal, controlled vector similarity and altered study files. Browser exercises covered the training timeline, filtering and email masking. No production identity system, credentialed social feed, licensed report corpus, pretrained model accuracy study or independent human panel was tested.
+
+## Research preview
+
+See [private storage and assurance testing](study50/README.md). Keep the database, case materials, verification receipts and keys outside dist and Git. The public Site cannot provide private case custody. The standalone assessment runs locally. Exercise the separate encrypted storage module with python -B -m unittest study50.test_vault before evaluation. The team server retains its own access rules.

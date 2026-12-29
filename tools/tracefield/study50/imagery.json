@@ -1,0 +1,147 @@
+{
+  "source": "https://raw.githubusercontent.com/justchenhao/BIT_CD/adcd7aea6f234586ffffdd4e9959404f96271711/samples/",
+  "threshold": 45,
+  "stats": {
+    "pixels": 720896,
+    "tp": 50268,
+    "fp": 269919,
+    "fn": 60646,
+    "precision": 0.15699575560531814,
+    "recall": 0.45321600519321276,
+    "iou": 0.1319948638904717
+  },
+  "rows": [
+    {
+      "tile": "test_102_0512_0000",
+      "sha256": [
+        "8e3221cef502953e06538e1ebddfdb609780c0c1cb6366aa3eee9208012aeab3",
+        "c9ec0d2f4f58e3537a1f4685ef16368c5546300d04aef9e8a84d9a6dd3a3cc48",
+        "a4223b16cda4fda2bda583e4232603ad91a8700676d1a977401851fb746818ff"
+      ],
+      "pixels": 65536,
+      "tp": 13155,
+      "fp": 18732,
+      "fn": 398
+    },
+    {
+      "tile": "test_121_0768_0256",
+      "sha256": [
+        "f51526b822696395992565a70f0d2223f6af7c5a1bf1dfef47edc9cd7450e257",
+        "867fdc2fdad0292cc6561e5aab71fc97c8d67bedd6ebd8d1012e094e3b6092b9",
+        "ce1fec32f2d6792ea3eddcea7861899c5985ccdfde61a179098694f28d927a3a"
+      ],
+      "pixels": 65536,
+      "tp": 2440,
+      "fp": 16335,
+      "fn": 10389
+    },
+    {
+      "tile": "test_2_0000_0000",
+      "sha256": [
+        "99572d7b22f39f2c3947f817ab857784ab85cdbd1307fa0892d41c564f1966bd",
+        "c37302e1bde614f032291544d371bbe3631f773e3cf4d7130cee5dabfdbae961",
+        "c2094d81c4dbd1739cf5b028dff2bdad9eb0c0c6a8c8150f863fa08de338e107"
+      ],
+      "pixels": 65536,
+      "tp": 7288,
+      "fp": 23436,
+      "fn": 9214
+    },
+    {
+      "tile": "test_2_0000_0512",
+      "sha256": [
+        "2b53d8b252e3aa0d205c0d5af432163d4637cc4e6793480ff74d27de5959de10",
+        "a3235f14acf81726e9036f0e4fe16b87e8d59d75975b3e688bf47ee7f532626a",
+        "8d6ce41349c2b149edd5700acc0c42657c2ce553d2f52b39cc795e0924828509"
+      ],
+      "pixels": 65536,
+      "tp": 5199,
+      "fp": 28668,
+      "fn": 6803
+    },
+    {
+      "tile": "test_55_0256_0000",
+      "sha256": [
+        "fab174503235b57c43a8cf8b8bf4d4a2fb952990b03ef23aa7b86f3d9eb69cab",
+        "be7248f746cfdb1c592489be9fe23ae2b689961a668f8d047a7b0c398ec94018",
+        "9a4506913ea0880e2deb487bbf59206ff62ad2a1db3935befb34352302b8037d"
+      ],
+      "pixels": 65536,
+      "tp": 1368,
+      "fp": 17036,
+      "fn": 7277
+    },
+    {
+      "tile": "test_77_0512_0256",
+      "sha256": [
+        "fe56308b53815e8b8c81705741236a93d1f75948ce3ad66168a0aed56f51684a",
+        "4f53af9029bce438330555c491bbf901b8252eb0062f27351954b5e898eccdaa",
+        "32618a3acc9c976e30915c4689d93cde1d99cba623de625e17b2037b0cf56c9a"
+      ],
+      "pixels": 65536,
+      "tp": 9780,
+      "fp": 31972,
+      "fn": 1720
+    },
+    {
+      "tile": "test_7_0256_0512",
+      "sha256": [
+        "b6c49095a63807ed29acaadef7153a4e66e7b22f9fa974c07a58f2831fcfe7f3",
+        "034282f91bfe65709bb147a31f03b4cf713f0980f2da00a576ed30c535628eb0",
+        "bcdb87fed6c57ac3cf5b57439c52824909f888e59322a106b45363b7aae45ef4"
+      ],
+      "pixels": 65536,
+      "tp": 6905,
+      "fp": 30194,
+      "fn": 2056
+    },
+    {
+      "tile": "train_36_0512_0512",
+      "sha256": [
+        "faa96e07dc9c4c22be2f5200555712269d260c27977f68f660cc0f1b4cab50cd",
+        "17bc7800c8dd2a467c6ca89b785dbf15dd1923fbd386fa7a4ddce4324ff6ed67",
+        "d3c12f9ac94c0a5c797fd37303cfd04300757ace1bfbd6e1188ef7117f91cf92"
+      ],
+      "pixels": 65536,
+      "tp": 1919,
+      "fp": 22796,
+      "fn": 9514
+    },
+    {
+      "tile": "train_386_0512_0768",
+      "sha256": [
+        "47e0a39a005e32b91a465564f7f244ddf3cf4b288909b492d041c83640fa19d5",
+        "c95df4f0d903c88f3c35515b5577c69f9292f88ee953dd5444a8332680f8a11a",
+        "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+      ],
+      "pixels": 65536,
+      "tp": 0,
+      "fp": 41595,
+      "fn": 0
+    },
+    {
+      "tile": "train_412_0512_0768",
+      "sha256": [
+        "72f3dbbb090874de7c84f445c24d103b9b8a4254c2549d6aa55586ea662cbe25",
+        "7b246772966f5fbd6200cd29656aaf62c9868a46afbd813ad5bbc4ea9a6f6669",
+        "f3942ebb6427992354b09c0c5ed58d9e1b7e33691a5c8e51caacf7bc52a56027"
+      ],
+      "pixels": 65536,
+      "tp": 850,
+      "fp": 14227,
+      "fn": 6706
+    },
+    {
+      "tile": "val_27_0000_0256",
+      "sha256": [
+        "f8791b7acca8632d1684e5aabe9d01a5b30e06b4b8000a71074f038c76a8c5fa",
+        "5b90bf93b8cc5a810dcf4447316a87c93173ffe633f670fb5c421d8d2ad39679",
+        "5db1abaa74eff8c50d2f728f0af7b69165a8b74464f1ae4c6b2716b16687a2d1"
+      ],
+      "pixels": 65536,
+      "tp": 1364,
+      "fp": 24928,
+      "fn": 6569
+    }
+  ]
+}
