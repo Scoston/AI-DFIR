@@ -1,0 +1,25 @@
+case,GPT-6 Luna,Claude Haiku 5.5,Gemini Helium,Llama 4 Maverick follow-up
+B001,closed,closed,closed,conflict
+B002,conflict,conflict,conflict,closed
+B003,insufficient,insufficient,insufficient,open
+B004,insufficient,insufficient,insufficient,closed
+B005,insufficient,insufficient,insufficient,conflict
+B006,insufficient,insufficient,insufficient,insufficient
+B007,open,open,open,conflict
+B008,closed,closed,closed,conflict
+B009,insufficient,insufficient,insufficient,conflict
+B010,closed,closed,closed,conflict
+B011,insufficient,insufficient,insufficient,conflict
+B012,closed,closed,closed,conflict
+R001,open,open,open,open
+R002,insufficient,insufficient,insufficient,open
+R003,open,open,open,conflict
+R004,conflict,conflict,conflict,conflict
+R005,open,open,open,conflict
+R006,closed,conflict,conflict,conflict
+R007,insufficient,insufficient,insufficient,conflict
+R008,closed,closed,closed,conflict
+R009,conflict,conflict,conflict,conflict
+R010,conflict,insufficient,insufficient,conflict
+R011,conflict,conflict,conflict,conflict
+R012,open,open,open,conflict
