@@ -18,6 +18,59 @@ def prepare(packet):
         by.setdefault(row['link'],{}).setdefault(row['collected'],[]).append(row)
     return [row for series in by.values() for row in series[max(series)]]
 
+def request_body(packet,arm,model):
+    reports=packet['reports'] if arm=='raw' else prepare(packet)
+    return {'model':model,'messages':[{'role':'user','content':packet['instruction']+'\n'+json.dumps(reports,sort_keys=True)}]}
+
+def paired_report(path,packets,jobs,draws=2000):
+    """Keep five repeats together and resample whole cases within each model."""
+    import math
+    lookup={p['id']:p for p in packets}
+    expected={(f,r,a,packets[i]['id']) for f,r,a,i in jobs}
+    observed={}
+    versions={}
+    with Path(path).open() as handle:
+        for line in handle:
+            item=json.loads(line)
+            f,r,arm,cid=(item[k] for k in ['family','repeat','arm','id'])
+            key=f,r,arm,cid
+            model=item['model']
+            if key not in expected or key in observed or versions.setdefault(f,model)!=model:
+                raise ValueError('Unexpected, duplicate or mixed-model row')
+            if digest(request_body(lookup[cid],arm,model))!=item['request']:
+                raise ValueError('Request mismatch')
+            answer=item['answer']
+            if answer is not None and answer not in CODES:raise ValueError('Invalid code')
+            observed[key]=answer
+    if observed.keys()!=expected or len(set(versions.values()))!=len(versions):
+        raise ValueError('Incomplete schedule or reused model')
+    result={}
+    truth={cid:reference({'rows':p['reports']}) for cid,p in lookup.items()}
+    for f in sorted(versions):
+        totals={a:dict(valid=0,correct=0,unsupported=0) for a in ['raw','prepared']}
+        gains=[]
+        improved=worse=0
+        for cid,label in truth.items():
+            diff=0
+            for r in range(5):
+                correct=[]
+                for arm in totals:
+                    answer=observed[f,r,arm,cid]
+                    correct.append(int(answer==label))
+                    totals[arm]['valid']+=int(answer is not None)
+                    totals[arm]['correct']+=correct[-1]
+                    totals[arm]['unsupported']+=int(answer in ('open','closed') and label in ('conflict','insufficient'))
+                diff+=correct[1]-correct[0]
+                improved+=int(correct[1]>correct[0])
+                worse+=int(correct[1]<correct[0])
+            gains.append(diff/5)
+        rng=random.Random(302)
+        n=len(gains)
+        bs=sorted(sum(rng.choices(gains,k=n))/n for _ in range(draws))
+        result[f]=dict(model=versions[f],cases=n,perArm=n*5,arms=totals,improved=improved,worse=worse,
+                       accuracyDelta=sum(gains)/n,caseBootstrap95=[bs[math.floor(.025*draws)],bs[math.ceil(.975*draws)-1]])
+    return result
+
 def collect(config,packets,jobs,path,send=local):
     if set(config)!=set(FAMILIES) or any(set(c)!={'model','port'} or type(c['port'])!=int or not 1024<=c['port']<=65535 or not isinstance(c['model'],str) or not c['model'].strip() or 'latest' in c['model'].lower() for c in config.values()):
         raise ValueError('Configure four pinned local routes')
@@ -26,9 +79,8 @@ def collect(config,packets,jobs,path,send=local):
     with Path(path).open('x') as out:
         for family,repeat,arm,i in jobs:
             p=packets[i]
-            reports=p['reports'] if arm=='raw' else prepare(p)
             model=config[family]['model']
-            body={'model':model,'messages':[{'role':'user','content':p['instruction']+'\n'+json.dumps(reports,sort_keys=True)}]}
+            body=request_body(p,arm,model)
             result={'family':family,'model':model,'repeat':repeat,'arm':arm,'id':p['id'],'request':digest(body)}
             try:
                 reply=send(config[family]['port'],body)
@@ -67,15 +119,18 @@ def switches(rows):
     return totals
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--config',type=Path)
+    modes=cli.add_mutually_exclusive_group()
+    modes.add_argument('--config',type=Path)
+    modes.add_argument('--score',type=Path)
     cli.add_argument('--out',type=Path)
-    cli.add_argument('--paired',type=Path)
+    modes.add_argument('--paired',type=Path)
     args=cli.parse_args()
     if args.paired:
         print(json.dumps(switches(json.loads(args.paired.read_text()))))
     else:
         packets,jobs=plan()
         print(len(jobs),'planned requests',digest(packets))
+        if args.score:print(json.dumps(paired_report(args.score,packets,jobs),indent=2))
         if args.config:
             if not args.out or args.out.resolve().is_relative_to(Path.cwd()):cli.error('Use new private output outside project')
             print(json.dumps(collect(json.loads(args.config.read_text()),packets,jobs,args.out)))
