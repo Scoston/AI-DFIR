@@ -2,6 +2,12 @@
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
 
+## Three-arm analyst study · Rehearsal
+
+[Try the practice case](https://tracefield.stephencoston27.chatgpt.site/trial.html) · [Protocol and offline coordinator instructions](TRIAL.md) · [Software rehearsal](REHEARSAL.json)
+
+No human participants have been enrolled. The local runner compares unaided review, a fixed classifier and TraceField evidence review. Run `node trial-test.cjs` to check masking and scoring. Keep field files outside this repository.
+
 ## v2.0 | Evidence conflicts, independent review and research lab
 
 [Guide to all 20 workflows](V2.md) · [Published replay benchmark](https://doi.org/10.5281/zenodo.25736314) · [Report](REPLAY20.md) · [Results](RESULTS20.json)
