@@ -3,6 +3,10 @@
 28 December 2026 · Feasibility pilot · No enrollment, registration, ethics determination or human findings.
 [Practice](https://tracefield.stephencoston27.chatgpt.site/trial.html) · [Rehearsal output](REHEARSAL.json) · [Prior software replay](https://doi.org/10.5281/zenodo.25736314)
 
+## Review materials
+
+[Institutional review, consent, recruitment, data plan and independent adjudication](study22/) · [Separate classifier comparison](MODELS22.md). The proposed intervention stays fixed. Use [material 06](study22/06-registration.md) for the case review tool. Enrollment remains closed.
+
 ## Question and design
 
 In analysts applying the same cutoff and corroboration policy, how does final classification accuracy differ across three review conditions? The estimand is the difference in mean participant accuracy over this fixed set of synthetic cases. Higher is better. The comparison concerns these specific aids and this task. It cannot establish the truth of a real-world report, general AI superiority or performance against a commercial platform.
