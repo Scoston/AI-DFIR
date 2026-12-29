@@ -52,6 +52,7 @@ export async function collect(env,now=Date.now(),fetcher=fetch){
  // SEC traffic is serialized and spaced independently of the other feeds.
  const sec=pending.filter(f=>f.id.startsWith('sec')),work=pending.filter(f=>!f.id.startsWith('sec'))
  await Promise.all([...(Array.from({length:3},async()=>{while(work.length)await step(work.shift())})),(async()=>{for(const f of sec){await step(f);if(fetcher===fetch)await new Promise(r=>setTimeout(r,300))}})()])
+ history('@heartbeat',updates.length,'OK',0)
  writes.push(q('DELETE FROM tf_history WHERE stamp<?',now-30*86400000))
  writes.push(q("UPDATE tf_pulse SET finished=? WHERE id='main' AND started=?",now,now))
  await db.batch(writes)
@@ -63,11 +64,15 @@ export async function overview(env,now=Date.now()){
   env.DB.prepare('SELECT id,source,stamp,total,message FROM tf_history WHERE alert=1 ORDER BY id DESC LIMIT 50'),
   env.DB.prepare('SELECT source,count(*) polls,sum(message=\'OK\') successes FROM tf_history WHERE alert=0 AND stamp>=? GROUP BY source').bind(now-86400000)])
  const last=pulse.results[0]?.finished||0
+ const stamps=(await env.DB.prepare("SELECT stamp FROM tf_history WHERE source='@heartbeat' ORDER BY stamp").all()).results.map(x=>x.stamp)
+ const gaps=stamps.slice(1).map((t,i)=>t-stamps[i])
+ const monitoring={first:stamps[0]||null,checks:stamps.length,maxGapMinutes:gaps.length?Math.ceil(Math.max(...gaps)/minute):null,missedHours:gaps.filter(t=>t>60*minute).length,observedDays:stamps.length?(last-stamps[0])/86400000:0}
+
  const feeds=sources(now,env).map(({id,name,url,minutes})=>{
   const v=raw.results.find(x=>x.id===id),stats=counts.results.find(x=>x.source===id)
   const state=!v?'waiting':v.fails?'failed':now>v.due+45*minute?'stale':'ok'
   const meta=decode(v?.signal),active=(meta?.events||[]).filter(e=>e.until>now)
   return {active,id,name,minutes,url,state,attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:meta?active.map(e=>e.label).join(' | '):v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
  })
- return {now,last,heartbeat:last===0?'waiting':now-last>60*minute?'overdue':'current',feeds,alerts:alarms.results}
+ return {now,last,monitoring,heartbeat:last===0?'waiting':now-last>60*minute?'overdue':'current',feeds,alerts:alarms.results}
 }
