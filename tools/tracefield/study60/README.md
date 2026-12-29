@@ -1,7 +1,7 @@
 # TraceField 6.0 research preview · error dependence and timeliness
 Stephen Coston · 2026-12-29 · [Decision review](https://tracefield.stephencoston27.chatgpt.site/review60.html) · [Data](results.json) · [Status by requirement](STATUS.md)
 
-This exploratory supplement is separate from [v4.0](https://doi.org/10.5281/zenodo.25760468). Original text and research tables CC BY 4.0, code Apache-2.0. External datasets retain their own terms. No new identifier, preregistration, external replication, human study or operational certification is claimed.
+This exploratory supplement is separate from [v4.0](https://doi.org/10.5281/zenodo.25760468). Original text and research tables CC BY 4.0, code Apache-2.0. External datasets retain their own terms. [When three models agree · DOI 10.5281/zenodo.25772710](https://doi.org/10.5281/zenodo.25772710) covers the 32-case replay and controlled evidence checks only. The remaining analyses are exploratory. Independent replication, human evaluation and operational certification remain outstanding.
 
 ## Findings
 * RQ01/04. Rescored the four archived local outputs against the same 32 cases, counting invalid responses as errors. Three nonconstant error vectors had Pearson correlation 1.0 pairwise. Correlation with the all-error model is undefined. One or two votes yielded 75% error at full coverage, identical to always predicting open. Three votes yielded 16 errors in 24 answers, losing eight cases. Four votes answered none. This is retrospective selection on related small models.
