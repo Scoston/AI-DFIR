@@ -6,7 +6,12 @@ const Observations=(()=>{
    !p.author.trim()||![p.time,p.collected].every(s=>/T.*(Z|[+-]\d\d:\d\d)$/.test(s)&&Number.isFinite(Date.parse(s))))throw Error('Invalid post fields or timestamp. See setup guide.')
   const link=new URL(p.link)
   if(link.protocol!=='https:'||link.username||link.password)throw Error('Expected HTTPS source link.')
-  return {type:p.type,kind:p.kind,link:link.href,author:p.author,time:new Date(p.time).toISOString(),collected:new Date(p.collected).toISOString(),text:p.text,language:/^[a-z]{2,3}$/.test(p.language)?p.language:'und'}
+  const dates={}
+  for(const k of ['effective','until','ingested'])if(p[k]){
+   if(typeof p[k]!=='string'||!/(Z|[+-]\d\d:\d\d)$/.test(p[k])||!Number.isFinite(Date.parse(p[k])))throw Error('Invalid observation interval')
+   dates[k]=new Date(p[k]).toISOString()
+  }
+  return {...dates,type:p.type,kind:p.kind,link:link.href,author:p.author,time:new Date(p.time).toISOString(),collected:new Date(p.collected).toISOString(),text:p.text,language:/^[a-z]{2,3}$/.test(p.language)?p.language:'und'}
  }
  const version=p=>JSON.stringify([p.type,p.author,p.time,p.kind,p.text,p.language])
  const match=(p,q)=>q.trim().length>0&&p.text.toLowerCase().includes(q.trim().toLowerCase())
