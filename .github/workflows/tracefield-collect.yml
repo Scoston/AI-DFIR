@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify event lifecycle offline
-        run: node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs
+        run: node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs && node .github/tracefield/contact-test.mjs
       - name: Restore previous public measurements
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,6 +39,7 @@ jobs:
           gh api repos/Scoston/AI-DFIR/contents/tracefield-public.json?ref=tracefield-data -H 'Accept: application/vnd.github.raw+json' > previous.json
       - name: Poll fixed sources only
         env:
+          TRACE_SEC_CONTACT: ${{ secrets.TRACE_SEC_CONTACT }}
           TRACE_ADSB_KEY: ${{ secrets.TRACE_ADSB_KEY }}
           TRACE_YOUTUBE_KEY: ${{ secrets.TRACE_YOUTUBE_KEY }}
         run: node .github/tracefield/job.mjs && node .github/tracefield/restore-test.mjs
