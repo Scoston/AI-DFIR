@@ -1,26 +1,21 @@
 'use strict'
 const Science=(()=>{
  const E=typeof module==='undefined'?Evidence:require('./evidence.js')
+ const D=typeof module==='undefined'?Decision30:require('./decision30.js')
  const need=(ok,msg)=>{if(!ok)throw Error(msg)}
  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length
  const group=(a,f)=>{const m=new Map();for(const x of a){const k=f(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m}
  function matrix(rows){
-  const g=E.graph(rows),issues=[],claims=new Map(),concepts=new Map()
+  const g=E.graph(rows),issues=D.conflict(rows),concepts=new Map()
   for(const [i,r] of rows.entries()){
-   const text=r.text||r.title||'',subject=E.words(r.subject||'')
-   const concept=E.meaning(text),claim=String(r.value||concept).trim().toLowerCase()
+   const text=r.text||r.title||''
+   const concept=E.meaning(text)
    if(concept!=='uncertain'){
     if(!concepts.has(concept))concepts.set(concept,[])
     concepts.get(concept).push(i)
    }
    if(r.collision)issues.push({reason:'Time collision',records:[i]})
-   if(subject&&claim!=='uncertain'){
-    const key=subject+'|'+(r.period||'unspecified period')
-    if(!claims.has(key))claims.set(key,new Map())
-    claims.get(key).set(claim,i)
-   }
   }
-  for(const [key,v] of claims)if(v.size>1)issues.push({reason:'Opposing values · '+key,records:[...v.values()]})
   const narratives=[]
   for(const [id,indices] of g.families){
    const ordered=indices.slice().sort((a,b)=>Date.parse(rows[a].collected||rows[a].time)-Date.parse(rows[b].collected||rows[b].time))
@@ -43,14 +38,7 @@ const Science=(()=>{
     return {n,forecast:mean(b.map(r=>r.p)),observed:f,low:Math.max(0,c-w),high:Math.min(1,c+w)}
    })}
  }
- function forecast(a,p,gaps){
-  need(Number.isFinite(p)&&p>=0&&p<=1,'Enter a probability from zero to one.')
-  const band=a.length?scores(a).bands[Math.min(4,Math.floor(5*p))]:{n:0}
-  const reasons=[...gaps]
-  if(band.n<20)reasons.push('Fewer than 20 resolved examples in band')
-  else if(band.low<=.5&&band.high>=.5)reasons.push('Interval spans 50%')
-  return {p,band,decision:reasons.length?'Abstain':band.low>.5?'Leans yes':'Leans no',reasons}
- }
+ const forecast=(...args)=>D.forecast(scores,...args)
  function monitor(a){
   need(a.length>=40,'Use at least 40 ordered forecasts.')
   const n=Math.floor(a.length/2),base=scores(a.slice(0,n)),recent=scores(a.slice(n))
@@ -92,32 +80,8 @@ const Science=(()=>{
   need(totals.every(Boolean),'Both periods need observations.')
   return {totals,cells:[...cells].map(([cell,[before,after]])=>({cell,before,after,delta:after-before})).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))}
  }
- function aggregate(a){
-  const {n,rated,brier}=scores(a)
-  need(n>=20&&rated>=20,'Aggregate release requires 20 rated observations.')
-  return {schema:'TraceField pooled scores 1',count:rated,brier:+brier.toFixed(3)}
- }
- function pool(packets){
-  need(Array.isArray(packets)&&packets.length>=2&&packets.every(p=>p.schema==='TraceField pooled scores 1'&&Number.isSafeInteger(p.count)&&p.count>=20&&Number.isFinite(p.brier)&&p.brier>=0&&p.brier<=1),'Use two or more valid aggregate packets.')
-  const n=packets.reduce((s,p)=>s+p.count,0)
-  return {rated:n,approxBrier:packets.reduce((s,p)=>s+p.count*p.brier,0)/n}
- }
- function assess(items,f,cal,calOrigin,source,now=Date.now()){
-  if(!items.length||!f.owner||!f.question||!f.decision||!f.deadline||!f.requires||!f.prob)throw Error('Provide evidence, a decision, question, analyst, deadline, categories and probability.')
-  if(f.reviewer&&f.owner.toLowerCase()===f.reviewer.toLowerCase())throw Error('Use a different reviewer.')
-  const required=[...new Set(f.requires.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean))]
-  if(!required.length)throw Error('Supply a required category.')
-  const have=new Set(items.map(r=>r.category?.toLowerCase())),missing=required.filter(k=>!have.has(k)),gaps=missing.map(k=>'Missing '+k),graph=matrix(items)
-  if(graph.issues.length)gaps.push('Unresolved conflicts')
-  if(graph.families<2)gaps.push('Only one source family')
-  if(!items.some(r=>r.subject&&r.value&&r.value!=='uncertain'))gaps.push('No explicit claims reviewed')
-  if(!f.reviewer||!f.challenge||!f.response)gaps.push('Challenge incomplete')
-  if(!f.trigger||!f.assumptions||!f.alternative||!f.model)gaps.push('Analysis incomplete')
-  if(!(Date.parse(f.deadline+'Z')>now))gaps.push('Expired')
-  const result=forecast(cal,+f.prob,gaps),band=result.band
-  const brief=[source,f.question,result.decision+' · analyst estimate '+f.prob,'Decision · '+f.decision,'Evidence · '+items.length+' reports / '+graph.families+' possible families','Completeness · '+(required.length-missing.length)+' of '+required.length+' categories','Calibration · '+(calOrigin||'none')+' · n='+band.n+(band.n?' · observed '+band.observed.toFixed(2)+' · Wilson 95% '+band.low.toFixed(2)+'–'+band.high.toFixed(2):''),...result.reasons,'Assumptions · '+f.assumptions,'Alternative · '+f.alternative,'Challenge · '+f.challenge,'Response · '+f.response,'Reassess · '+f.trigger,'Due · '+f.deadline+' UTC','Analyst · '+f.owner+' / reviewer · '+f.reviewer,'Method · '+f.model,'Draft for human review'].join('\n')
-  return {graph,result,brief}
- }
+ const aggregate=a=>D.aggregate(scores,a),pool=D.pool
+ const assess=(...args)=>D.assess(matrix,scores,...args)
  return {assess,matrix,scores,forecast,monitor,market,cascade,change,aggregate,pool}
 })()
 if(typeof module!=='undefined')module.exports=Science
