@@ -7,6 +7,7 @@ repo='https://github.com/Scoston/AI-DFIR/'
 gh=repo+'blob/feature/tracefield/tools/tracefield'
 work='https://tracefield.stephencoston27.chatgpt.site'
 groups=[
+('TraceField 3.0','Claim eligibility, counterfactuals, approval, monitoring and replication.','V3.md dist/decision30.js dist/lab30.js decisions.cjs preserve30.cjs monitor30.cjs study30/run.cjs benchmark30.py archive30.py v3-test.cjs test_v3.py'),
 ('Evidence, provenance and replay','Record eligibility, source families, competing claims and local revision checks.','dist/evidence.js dist/ledger.js dist/observations.js dist/science.js dist/mission.js verify20.cjs'),
 ('Experiments and statistics','Synthetic tests, blinded packets, assessment scoring, source-pair classification and model comparisons.','study.py validate11.py lab20.py trial.cjs adjudicate.cjs model-bank.cjs compare22.py'),
 ('Intelligence workflow','Case review, link analysis, forecasting, service dependencies, briefs, review exchange and degradation monitoring.','dist/desk.js dist/network.js dist/analysis.js ops20.cjs V2.md'),
@@ -58,4 +59,9 @@ with open('study23/responses.csv') as f:
         assert key==score['reference'][cid]
         pilot.append(dict(id=cid,rows=rows,key=key,first={name:answer.get(name) for name in score['firstTurn']},recovery=answer['Llama 4 Maverick follow-up']))
 page=page.replace('PILOTJSON',json.dumps(pilot,separators=(',',':')).replace('<',r'\u003c'))
+result=json.loads(Path('study30/results.json').read_text())
+assert result['runs']==2000 and len(result['summary'])==20
+body=''.join(f"<tr><td>{html.escape(k)}</td><td>{'Yes' if r['eligible'] else 'No'}</td><td>{r['before']}</td><td>{r['after']}</td></tr>" for k,r in result['summary'].items())
+options=''.join(f"<option>{r['falseAction']:,} USD</option>" for r in result['costs'])
+page=page.replace('COSTJSON',json.dumps(result['costs'])).replace('ROWS30',body).replace('LOSSOPTIONS',options)
 (out/'index.html').write_text(page)
