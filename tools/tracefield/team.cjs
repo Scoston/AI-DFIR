@@ -23,6 +23,7 @@ async function start(users,dir,port,authenticate,options={}){
  ALTER TABLE points DROP CONSTRAINT IF EXISTS points_pkey;
  ALTER TABLE points ADD PRIMARY KEY (case_id,idx);
  `)
+ await db.exec(require('./decisions.cjs').schema)
  const sweep=()=>require('./retention.cjs').sweep(db,days)
  if(days)await sweep()
  const app=http.createServer(async(req,res)=>{
@@ -38,8 +39,8 @@ async function start(users,dir,port,authenticate,options={}){
    }else if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return send(403)
    const url=new URL(req.url,'http://localhost'),p=url.pathname
    if(origin&&p==='/team-workspace'&&req.method==='GET'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(fs.readFileSync(__dirname+'/dist/index.html'))}
-   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/exifr.js','/training.js','/verify-media.js','/investigate.js','/globe.js','/atlas.js','/spatial.js','/forensics.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js','/observations.js','/monitor.js','/social.js','/setup.js','/sources.js','/research.js','/maritime.js','/release.js','/ledger.js','/register.js','/watch.js','/intel.js','/evidence.js','/science.js','/mission.js'].includes(p)){
-    res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':'text/html; charset=utf-8')
+   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/exifr.js','/training.js','/verify-media.js','/investigate.js','/globe.js','/atlas.js','/spatial.js','/forensics.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js','/observations.js','/monitor.js','/social.js','/setup.js','/sources.js','/research.js','/maritime.js','/release.js','/ledger.js','/register.js','/watch.js','/intel.js','/evidence.js','/decision30.js','/science.js','/lab30.js','/trial.html','/research/index.html','/research/packet.html','/research/scores.json','/mission.js'].includes(p)){
+    res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':p.endsWith('.json')?'application/json':'text/html; charset=utf-8')
     return res.end(fs.readFileSync(__dirname+'/dist'+(p==='/'?'/index.html':p)))
    }
    if(req.method==='GET'&&/^\/face\/(face-api\.js|LICENSE\.txt|[a-z0-9_]+(\.bin|-weights_manifest\.json))$/.test(p)){
@@ -55,6 +56,7 @@ async function start(users,dir,port,authenticate,options={}){
    const cid=u.caseId??1
    await db.query(`INSERT INTO workspace VALUES ($1,0,'{"events":[],"mode":"Team case"}') ON CONFLICT DO NOTHING`,[cid])
    const log=(tx,act,rev)=>tx.query('INSERT INTO audit(actor,action,revision,case_id) VALUES($1,$2,$3,$4)',[u.name,act,rev,cid])
+   if(p==='/team/decisions')return await require('./decisions.cjs').route({req,db,u,cid,log,send,url})
    if(p==='/team/log'&&req.method==='GET'){
     if(u.role!=='auditor')return send(403)
     await log(db,'log',null)
