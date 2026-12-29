@@ -1,33 +1,33 @@
 'use strict'
 ;(()=>{
 const Q=Science
-const guide='https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V2.md'
+const guide='https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V3.md'
 const date=()=>new Date().toISOString()
 const el=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e}
 const fmt=v=>JSON.stringify(v,(_,n)=>typeof n==='number'?+n.toFixed(6):n,2)
-const fields={decision:'Decision',question:'Priority question',owner:'Analyst',deadline:'Review by (UTC)',requires:'Required evidence categories, comma separated',assumptions:'Key assumptions',alternative:'Alternative explanation',trigger:'Reassessment trigger',model:'Model or tool and version',prob:'Analyst probability of yes (0–1)',reviewer:'Challenger',challenge:'Contrary evidence or dissent',response:'Analyst response'}
+const fields={decision:'Decision',question:'Priority question',owner:'Analyst',deadline:'Review by (UTC)',requires:'Required evidence categories, comma separated',assumptions:'Key assumptions',alternative:'Alternative explanation',trigger:'Reassessment trigger',model:'Model or tool and version',prob:'Analyst probability of yes (0–1)',reviewer:'Challenger',challenge:'Contrary evidence or dissent',response:'Analyst response',target:'Target claim key',expected:'Value if yes',window:'Target time or interval (UTC)',domain:'Calibration domain',comparable:'Why this cohort applies',confidence:'Evidence confidence (low, moderate, high)',confidenceBasis:'Confidence rationale'}
 const form=Object.entries(fields).map(([k,v])=>'<label style="display:grid;gap:5px;margin:8px 0">'+v+'<input id="m_'+k+'" maxlength="500" '+(k==='deadline'?'type=datetime-local':'')+'></label>')
 $('assess20').innerHTML=`<div class=row><h2>Intelligence assessment</h2><a class="push mint" href="${guide}" target=_blank rel=noreferrer>Methods & replication ↗</a><a class=mint href="https://doi.org/10.5281/zenodo.25736314" target=_blank rel=noreferrer>Replay study ↗</a></div>
 <p>Build a decision brief from a snapshot. Shared evidence can connect many reports. A family does not establish independence. Export before leaving this local session.</p>
 <div class=row><button class=primary id=try20>Try harbor case</button><button id=case20>Use current case</button><button id=inbox20>Use source timeline</button><button id=clear20>Clear assessment</button></div>
 <p role=status id=source20></p>
-<div class=skygrid><article><h2>01 · Requirements</h2>${form.slice(0,8).join('')}</article>
-<article><h2>02 · Evidence review</h2><p>Use the same claim key and period for comparable reports. Enter competing values or choose a status suggestion. A correction needs its own effective period.</p>
+<div class=skygrid><article><h2>01 · Requirements</h2>${form.slice(0,8).concat(form.slice(13,16)).join('')}</article>
+<article><h2>02 · Evidence review</h2><p>Use the same claim key and period for comparable reports. Enter competing values or choose a status suggestion. Use UTC noon, 12:00, 10:00–13:00, or full ISO timestamps with offsets separated by a slash. Clock times assume one common day. Verify entity, tense and origin manually. Only tagged evidence supports a draft.</p>
 <label>Record <select style="max-width:100%" id=pick20></select></label><p id=content20 style="overflow-wrap:anywhere"></p>
-<div class=row><label>Category <input maxlength=80 id=cat20></label><label>Claim key <input maxlength=100 id=sub20></label><label>Period <input maxlength=60 id=period20></label><label>Value <input maxlength=100 id=val20></label></div>
-<div class=row><button id=suggest20>Suggest status</button><button id=save20>Apply evidence tags</button></div>
+<div class=row><label>Category <input maxlength=80 id=cat20></label><label>Claim key <input maxlength=100 id=sub20></label><label>Period <input maxlength=100 id=period20></label><label>Value <input maxlength=100 id=val20></label><label>Original source ID <input maxlength=150 id=orig20></label><label>How verified <input maxlength=300 id=basis20></label><label>Shared original ID (translations)<input id=parent20 maxlength=160></label><label>Evidence of independent reporting<input id=ind20 maxlength=300></label><label>Integrity <select id=integrity20><option value="">Unmarked</option><option>disputed</option><option>reviewed</option></select></label></div>
+<div class=row><label>Entity as written<input maxlength=100 id=entity30></label><button id=suggest20>Suggest status</button><button id=save20>Apply evidence tags</button></div>
 <p class=mint id=family20></p><div class=scrollBox id=cluster20></div>
 </article></div>
-<div class=skygrid><article><h2>03 · Forecast and challenge</h2>${form.slice(8).join('')}
+<div class=skygrid><article><h2>03 · Forecast and challenge</h2>${form.slice(8,13).concat(form.slice(16)).join('')}
 <p>Reviewer names are self-declared. For independent scoring, use the sealed exercise described in the guide. Calibration uses resolved forecasts imported in Research lab. No default confidence.</p>
 <button id=lock20 class=primary>Record assessment</button> <button id=export20>Export full journal</button></article>
 <article><h2>04 · Decision brief</h2><p id=msg20 role=status></p><select id=revision20 aria-label="Assessment revision"></select><pre style="white-space:pre-wrap;overflow-wrap:anywhere" id=brief20></pre></article></div>`
 let items=[],history=[],source='',cal=[],calOrigin='',inputVersion=0
 const field=k=>$('m_'+k)
 function show(){
- const r=items[$('pick20').selectedIndex]||{}
+ const r=items[$('pick20').selectedIndex]||{}; $('entity30').value=''
  $('content20').textContent=[r.text||r.title,r.source||r.link,r.collected||r.time,r.collision?'Conflicting time':''].filter(Boolean).join(' · ')
- for(const [k,f] of Object.entries({cat:'category',sub:'subject',period:'period',val:'value'}))$(k+'20').value=r[f]||''
+ for(const [k,f] of Object.entries({cat:'category',sub:'subject',period:'period',val:'value',orig:'origin',basis:'basis',parent:'originalId',ind:'independence',integrity:'integrity'}))$(k+'20').value=r[f]||''
 }
 function overview(){
  const g=Q.matrix(items)
@@ -60,17 +60,17 @@ $('inbox20').onclick=()=>{
 }
 $('clear20').onclick=()=>loadRows([],'No snapshot')
 $('try20').onclick=()=>{
- const a=['Port closed','Порт закрыт','港口关闭','Port open'].map((text,i)=>({text,link:'https://example.invalid/'+i,source:'https://example.invalid/'+(i===3?'dispatch':'bulletin'),time:'2026-12-01T10:0'+i+':00Z',category:i===3?'dispatch':'notice',subject:'port status',period:'10:00–11:00 UTC',value:Evidence.meaning(text)}))
+ const a=['Port closed','Порт закрыт','港口关闭','Port open'].map((text,i)=>({text,origin:i===3?'dispatch':'bulletin',basis:'Exercise source',link:'https://example.invalid/'+i,source:'https://example.invalid/'+(i===3?'dispatch':'bulletin'),time:'2026-12-01T10:0'+i+':00Z',category:i===3?'dispatch':'notice',subject:'port status',period:'10:00–11:00 UTC',value:Evidence.meaning(text)}))
  if(!loadRows(a,'Synthetic harbor exercise'))return
- const info={decision:'Delay ferry departure?',question:'Is the port closed?',owner:'Training desk',requires:'notice, dispatch, visual',assumptions:'All reports concern the same port',alternative:'Partial closure',trigger:'Check next authority notice',model:'TraceField status dictionary 2.0',prob:'.7',reviewer:'Exercise reviewer',challenge:'Dispatch reports open',response:'Check scope before release',deadline:new Date(Date.now()+3600000).toISOString().slice(0,16)}
+ const info={target:'port status',expected:'closed',window:'10:30',confidence:'low',confidenceBasis:'Reports disagree',domain:'port',decision:'Delay ferry departure?',question:'Is the port closed?',owner:'Training desk',requires:'notice, dispatch, visual',assumptions:'All reports concern the same port',alternative:'Partial closure',trigger:'Check next authority notice',model:'TraceField status dictionary 3.0',prob:'.7',reviewer:'Exercise reviewer',challenge:'Dispatch reports open',response:'Check scope before release',deadline:new Date(Date.now()+3600000).toISOString().slice(0,16)}
  for(const k in info)field(k).value=info[k]
 }
 $('pick20').onchange=show
-$('suggest20').onclick=()=>{const r=items[$('pick20').selectedIndex];if(r)$('val20').value=Evidence.meaning(r.text||r.title)}
+$('suggest20').onclick=()=>{const r=items[$('pick20').selectedIndex];if(r)$('val20').value=$('entity30').value.trim()?Evidence.meaning(r.text||r.title,$('entity30').value):'uncertain'}
 $('save20').onclick=()=>{
  const r=items[$('pick20').selectedIndex];if(!r)return
- for(const [k,f] of Object.entries({cat:'category',sub:'subject',period:'period',val:'value'}))r[f]=$(k+'20').value.trim()
- overview();$('msg20').textContent='Tags updated. Record a new revision to include changes.'
+ for(const [k,f] of Object.entries({cat:'category',sub:'subject',period:'period',val:'value',orig:'origin',basis:'basis',parent:'originalId',ind:'independence',integrity:'integrity'}))r[f]=$(k+'20').value.trim()
+ inputVersion++;overview();$('msg20').textContent='Tags updated. Record a new revision to include changes.'
 }
 const digest=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),x=>x.toString(16).padStart(2,'0')).join('')
 function display(){
@@ -83,19 +83,8 @@ $('lock20').onclick=async()=>{
  $('lock20').disabled=true
  try{
   const f=Object.fromEntries(Object.keys(fields).map(k=>[k,field(k).value.trim()]))
-  if(!items.length||!f.owner||!f.question||!f.decision||!f.deadline||!f.requires||!f.prob)throw Error('Provide evidence, a decision, question, analyst, deadline, categories and probability.')
-  if(f.reviewer&&f.owner.toLowerCase()===f.reviewer.toLowerCase())throw Error('Use a different reviewer.')
-  const required=[...new Set(f.requires.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean))]
-  if(!required.length)throw Error('Supply a required category.')
-  const have=new Set(items.map(r=>r.category?.toLowerCase())),missing=required.filter(k=>!have.has(k)),gaps=missing.map(k=>'Missing '+k),graph=overview()
-  if(graph.issues.length)gaps.push('Unresolved conflicts')
-  if(graph.families<2)gaps.push('Only one source family')
-  if(!f.reviewer||!f.challenge||!f.response)gaps.push('Challenge incomplete')
-  if(!f.trigger||!f.assumptions||!f.alternative||!f.model)gaps.push('Analysis incomplete')
-  if(Date.parse(f.deadline+'Z')<=Date.now())gaps.push('Expired')
-  const result=Q.forecast(cal,+f.prob,gaps),band=result.band
-  const brief=[source,f.question,result.decision+' · analyst estimate '+f.prob,'Decision · '+f.decision,'Evidence · '+items.length+' reports / '+graph.families+' possible families','Completeness · '+(required.length-missing.length)+' of '+required.length+' categories','Calibration · '+(calOrigin||'none')+' · n='+band.n+(band.n?' · observed '+band.observed.toFixed(2)+' · Wilson 95% '+band.low.toFixed(2)+'–'+band.high.toFixed(2):''),...result.reasons,'Assumptions · '+f.assumptions,'Alternative · '+f.alternative,'Challenge · '+f.challenge,'Response · '+f.response,'Reassess · '+f.trigger,'Due · '+f.deadline+' UTC','Analyst · '+f.owner+' / reviewer · '+f.reviewer,'Method · '+f.model,'Draft for human review'].join('\n')
-  const record={at:date(),source,inputs:f,items:structuredClone(items),graph,result,calibration:cal,brief,previous:history.at(-1)?.digest||null,version:'2.0'}
+  const {graph,scope,result,brief}=Q.assess(items,f,cal,calOrigin,source)
+  const record={at:date(),source,inputs:f,items:structuredClone(items),graph,scope,result,calibration:cal,calOrigin,brief,previous:history.at(-1)?.digest||null,version:'3.0'}
   if(JSON.stringify(history).length+JSON.stringify(record).length>25000000)throw Error('Journal size limit. Export and reduce scope.')
   record.digest=await digest(record)
   if(inputVersion!==rev)return
@@ -104,9 +93,9 @@ $('lock20').onclick=async()=>{
  }catch(e){$('msg20').textContent=e.message}finally{$('lock20').disabled=false}
 }
 $('export20').onclick=()=>{if(history.length)saveJSON('assessment-journal.json',{history});else $('msg20').textContent='Record an assessment first.'}
-const demoScores=()=>Array.from({length:60},(_,i)=>({p:.7,y:+(i%10<(i<30?8:4))}))
+const demoScores=()=>Array.from({length:60},(_,i)=>({study:'synthetic',domain:'demo',model:'example',id:i.toString(16).padStart(32,'0'),resolved:new Date(Date.UTC(2025,0,i+1)).toISOString(),p:.7,y:+(i%10<(i<30?8:4))}))
 const tools={
- scores:['Calibration & drift','Time-ordered resolved forecasts with p from 0 to 1, or null for abstentions, and y of 0 or 1. At least 40. A higher Brier score means worse forecasts. Review alert at +0.05 Brier or −0.10 coverage between halves. Use comparable cases only.',demoScores,Q.monitor],
+ scores:['Calibration & drift','Time-ordered resolved forecasts with p from 0 to 1, or null for abstentions, and y of 0 or 1. At least 40. A higher Brier score means worse forecasts. Review alert at +0.05 Brier or −0.10 coverage between halves. Include study, model, domain, UTC resolved date and a study-wide opaque 32-hex id. IDs are linkable. Use comparable cases only.',demoScores,Q.monitor],
  market:['Market event study','Enter a trading date and synchronized ascending benchmark and issuer closing prices. Fits a pre-event model and sums abnormal returns over −1, 0 and +1 sessions. Decimal returns. No causal attribution.',()=>({event:'2026-06-23',prices:Array.from({length:24},(_,i)=>({date:new Date(Date.UTC(2026,5,i+1)).toISOString().slice(0,10),stock:100+i+(i===22?-5:0),market:200+i+i%3}))}),v=>Q.market(v.prices,v.event)],
  cascade:['Service dependencies','Directed provider-to-consumer links with a source for each. The first reachable path represents potential exposure. It cannot establish an outage.',()=>({start:'Clearinghouse',edges:[{provider:'Clearinghouse',consumer:'Billing',evidence:'Exercise contract A'},{provider:'Billing',consumer:'Collections',evidence:'Exercise process B'}]}),v=>Q.cascade(v.edges,v.start)],
  change:['Geospatial change','Compare counts in 0.1° cells for equal collection windows. Period 0 is earlier and 1 later. A cell is labeled by its southwest corner. Check coverage and coordinate accuracy.',()=>[{lat:28.71,lon:-81.2,period:0},{lat:28.74,lon:-81.22,period:1},{lat:28.77,lon:-81.23,period:1}],Q.change],
@@ -119,7 +108,7 @@ $('lab20').innerHTML=`<div class=row><h2>Research lab</h2><a class=mint href="./
 <textarea id=data20 aria-label="Research data" style="width:100%;min-height:220px;font-family:monospace"></textarea>
 <div class=row><button class=primary id=run20>Run analysis</button><button id=use20>Use for calibration</button><button id=agg20>Export aggregate</button><button id=discard20>Clear lab</button></div>
 <p role=status id=status20></p></article><article><h2>Results</h2><p id=summary20></p><pre id=stats20 style="overflow-wrap:anywhere;white-space:pre-wrap;max-height:420px;overflow:auto"></pre><button id=out20>Export results</button></article></div>
-<p>Calibration is descriptive. A Wilson interval measures sampling uncertainty in a band, not the probability that a particular judgment is true. Aggregate exports contain only rounded Brier score, rated count and schema. Avoid linked or repeated releases.</p>`
+<p>Calibration is descriptive. A Wilson interval measures sampling uncertainty in a band, not the probability that a particular judgment is true. Calibration needs study, domain, model, resolved (UTC Z) and unique id per forecast. Use shared random study IDs (32 lowercase hex characters). Aggregate packets include linkable IDs to detect overlaps. Share privately only. Never use personal identifiers.</p>`
 for(const [k,v] of Object.entries(tools))$('method20').add(new Option(v[0],k))
 let output,labRev=0,kind=''
 function invalidate(){
@@ -147,7 +136,7 @@ function run(action){
   const k=$('method20').value,a=JSON.parse($('data20').value),result=tools[k][3](a)
   if(action==='use'){
    if(kind==='Synthetic example')throw Error('Example scores are for demonstration only. Import your own comparable resolved forecasts.')
-   cal=a;calOrigin=kind+' · '+date();$('status20').textContent='Calibration selected · '+calOrigin
+   Decision30.cohort(a);inputVersion++;cal=a;calOrigin=kind+' · '+a[0].study+' · '+date();$('status20').textContent='Calibration selected · '+calOrigin
   }
   if(action==='agg'){saveJSON('aggregate.json',Q.aggregate(a));return}
   output={method:k,source:kind,at:date(),result};$('out20').disabled=false
@@ -158,7 +147,8 @@ function run(action){
 }
 $('out20').onclick=()=>{if(output)saveJSON('research-output.json',output)}
 $('run20').onclick=()=>run('run');$('use20').onclick=()=>run('use');$('agg20').onclick=()=>run('agg')
-$('discard20').onclick=()=>{cal=[];calOrigin='';resetLab()}
+$('discard20').onclick=()=>{inputVersion++;cal=[];calOrigin='';resetLab()}
+window.snapshot30=()=>structuredClone({items,history,inputs:Object.fromEntries(Object.keys(fields).map(k=>[k,field(k).value.trim()])),cal,calOrigin,source})
 window.reset20=()=>{history=[];loadRows([],'No snapshot');$('discard20').onclick()}
 window.reset20()
 })()
