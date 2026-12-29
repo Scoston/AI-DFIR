@@ -1,5 +1,6 @@
 'use strict'
 ;(()=>{
+ const archive=window.archive11=Ledger.create()
  const S=Sources11
  const guide='https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/OPERATIONS.md'
  const learn='<a style="color:#58e6ca" href="'+guide+'" rel=noreferrer target=_blank>Collector and privacy guide ↗</a>'
@@ -20,6 +21,10 @@
  <article><h2>Reconstruct the social inbox</h2>
  <p>Choose a UTC cutoff to review retained observations by collection time, including earlier edits. Shared links and identical English drafts require review. They do not establish independence or intent.</p>
  <div class=row><label>As of UTC <input id=at11 type=datetime-local step=1></label><button id=rebuild11>Reconstruct</button><button id=all11>Show latest</button><button id=summary11>Export de-identified counts</button></div><p id=counts11 role=status></p>
+ <p>Session archive · 10,000 observations or 9.5 MB. New batches stop at capacity. Export before clearing or leaving. Equal timestamps use last arrival. Keep original files separately.</p>
+ <button id=archiveExport>Export observations with identifiers</button>
+ <h2>Compare report origins</h2><button id=exampleOrigin>Try related reports</button><div class=row><label>First report <select id=firstOrigin style="max-width:240px"></select></label><label>Second report <select id=secondOrigin style="max-width:240px"></select></label><button id=compareOrigin>Compare origins</button></div>
+ <p id=originResult role=status></p><p>The experimental model uses links, wording and bulletin attribution. Trace each report to the original witness or document before counting it as independent. Shared wording can be boilerplate.</p>
  <div class=scrollBox id=timeline11></div></article>
  <article><h2>Redaction preview</h2><p>Paste a working copy. Review every result for names, addresses and missed identifiers. For image and video redaction use the local companion in the guide.</p>
  <textarea style="width:100%" id=raw11 aria-label="Text to redact" maxlength=50000></textarea><label>Additional terms separated by commas <input id=terms11></label>
@@ -71,7 +76,20 @@
  }
  function timeline(){
   const at=$('at11').value
-  const list=S.asOf(window.inbox11(),at?Date.parse(at+'Z'):Infinity)
+  const list=archive.asOf(at?Date.parse(at+'Z'):Infinity)
+  const active=new Map(window.inbox11().map(p=>[p.link,p]))
+  if(!at)list.forEach((p,i)=>{const q=active.get(p.link);if(q?.collected===p.collected&&q.text===p.text&&q.english)list[i]={...p,english:q.english}})
+  $('originResult').textContent=''
+  for(const id of ['firstOrigin','secondOrigin']){
+   const select=$(id);select.replaceChildren()
+   list.forEach((p,i)=>select.add(new Option((i+1)+' · '+p.author+' · '+p.text.slice(0,48),i)))
+  }
+  if(list.length>1)$('secondOrigin').selectedIndex=1
+  $('compareOrigin').onclick=()=>{
+   try{const r=Ledger.compare(list[$('firstOrigin').value],list[$('secondOrigin').value])
+    $('originResult').textContent=[r.verdict,...r.signals,r.modelFlag?'Model flagged':'Model did not flag','Independence unverified'].join(' · ')
+   }catch(e){$('originResult').textContent=e.message}
+  }
   const {shared,parallel}=S.review(list)
   const linked=new Set(shared.flat()),translated=new Set(parallel.flat())
   const box=$('timeline11');box.replaceChildren()
@@ -79,9 +97,19 @@
    const el=document.createElement('p')
    el.textContent=[p.collected,p.type,p.author,linked.has(p)?'Shared reference':'',translated.has(p)?'Matching English':'',p.text].filter(Boolean).join(' · ');box.append(el)
   }
-  $('counts11').textContent=list.length+(list.length===1?' observation · ':' observations · ')+shared.length+' shared links · '+parallel.length+' cross-language matches · retained observations only'+(window.inbox11().some(p=>p.truncated)?' · earlier revisions discarded':'')
+  $('counts11').textContent=list.length+(list.length===1?' observation · ':' observations · ')+shared.length+' shared links · '+parallel.length+' cross-language matches · '+archive.count()+' archived observations'+(list.length>200?' · automatic grouping covers first 200 only':'')
   return {cutoff:at?at+'Z':'latest',observations:list.length,sharedLinks:shared.length,crossLanguageGroups:parallel.length,training:list.some(p=>p.type==='Training'),scope:'Retained observations only. Unverified.'}
  }
+ $('exampleOrigin').onclick=()=>{
+  const posts=['Harbor service delayed','New schedule via bulletin'].map((text,i)=>({type:'Training',kind:'Post',author:'Exercise '+(i+1),time:'2026-02-01T12:00:00Z',collected:'2026-02-01T12:0'+i+':00Z',text:text+' https://example.invalid/bulletin',link:'https://example.invalid/report/'+i,language:'en'}))
+  try{
+   window.receive11(posts);$('at11').value='';timeline()
+   const list=archive.asOf(Infinity)
+   for(const [i,id] of ['firstOrigin','secondOrigin'].entries())$(id).selectedIndex=list.findIndex(p=>p.link===posts[i].link)
+   $('compareOrigin').click()
+  }catch(e){$('originResult').textContent=e.message}
+ }
+ $('archiveExport').onclick=()=>saveJSON('observations.json',archive.export())
  window.timeline11=timeline
  $('rebuild11').onclick=timeline;$('all11').onclick=()=>{$('at11').value='';timeline()}
  $('summary11').onclick=()=>saveJSON('timeline-counts.json',timeline())
@@ -91,6 +119,6 @@
   for(const t of $('terms11').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,50))s=s.replaceAll(t,'[withheld]')
   $('out11').textContent=s
  }
- window.clear11=()=>{$('clear11').onclick();for(const id of ['handle11','tg11','raw11','terms11','at11'])$(id).value=''
+ window.clear11=()=>{timeline();$('clear11').onclick();for(const id of ['handle11','tg11','raw11','terms11','at11'])$(id).value=''
   for(const id of ['tgMsg11','out11','counts11','timeline11'])$(id).textContent=''}
 })()
