@@ -25,3 +25,10 @@ features.reverse();q.reverse();assert.equal((await poll()).length,4)
 features=null;q=['b'];assert.equal((await poll()).filter(x=>x.message.includes('cleared')).length,1)
 features=[];assert.equal((await poll()).filter(x=>x.message.includes('cleared')).length,3)
 console.log('Lifecycle tests passed')
+
+assert.equal(r.state.monitoring.checks,4)
+assert.equal(r.state.monitoring.maxGapMinutes,15)
+t+=2*3600000
+await poll()
+assert.equal(r.state.monitoring.missedHours,1)
+console.log('Heartbeat gap checks passed')
