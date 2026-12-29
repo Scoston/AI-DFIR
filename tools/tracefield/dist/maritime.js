@@ -26,6 +26,11 @@ const Marine=(()=>{
   return {id,name:String(r.VesselName||m.ShipName||id).trim().slice(0,100),lat:+lat,lon:+lon,time:new Date(time).toISOString(),sog:n(r.SOG??p.Sog,102.3),cog:n(r.COG??p.Cog,360)}
  }
  function parse(rows){
+  if(Array.isArray(rows)&&rows.length===2&&Array.isArray(rows[1])&&rows[0]?.FORMAT!=null){
+   if(![false,0,'0','false'].includes(rows[0].ERROR)||String(rows[0].FORMAT)!=='1')throw Error('Request AISHub JSON with format=1 and check access.')
+   if(rows[1].length>50000)throw Error('Maximum 50,000 positions.')
+   rows=rows[1].map(r=>({MMSI:r?.MMSI,VesselName:r?.NAME,LAT:r?.LATITUDE,LON:r?.LONGITUDE,BaseDateTime:String(r?.TIME||'').replace(/ GMT$/,'Z'),SOG:r?.SOG,COG:r?.COG}))
+  }
   if(!Array.isArray(rows)||rows.length>50000)throw Error('Use an array of up to 50,000 AIS positions.')
   const vessels=new Map(),seen=new Set()
   let skipped=0

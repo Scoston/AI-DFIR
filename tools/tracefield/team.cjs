@@ -38,8 +38,13 @@ async function start(users,dir,port,authenticate,options={}){
     if(req.headers.origin&&req.headers.origin!==origin||req.method!=='GET'&&req.headers.origin!==origin)return send(403)
    }else if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return send(403)
    const url=new URL(req.url,'http://localhost'),p=url.pathname
+   if(p==='/api/flights'&&req.method==='GET'){
+    const service=await import('./flight-service.mjs')
+    const result=await service.flights(new Request(url,{headers:{'sec-fetch-site':req.headers['sec-fetch-site']||''}}))
+    return send(result.status,await result.json())
+   }
    if(origin&&p==='/team-workspace'&&req.method==='GET'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(fs.readFileSync(__dirname+'/dist/index.html'))}
-   if(req.method==='GET'&&['/','/index.html','/core.js','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/exifr.js','/training.js','/verify-media.js','/investigate.js','/globe.js','/atlas.js','/spatial.js','/forensics.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js','/observations.js','/monitor.js','/social.js','/setup.js','/sources.js','/research.js','/maritime.js','/release.js','/ledger.js','/register.js','/watch.js','/intel.js','/evidence.js','/reliability40.js','/insights40.js','/review40.js','/portal40.js','/studies40.json','/decision30.js','/science.js','/lab30.js','/trial.html','/research/index.html','/research/packet.html','/research/scores.json','/mission.js'].includes(p)){
+   if(req.method==='GET'&&['/','/index.html','/core.js','/flights.js','/feeds.html','/orbit.js','/workbench.js','/hypotheses.js','/network.js','/exifr.js','/training.js','/verify-media.js','/investigate.js','/globe.js','/atlas.js','/spatial.js','/forensics.js','/desk.js','/studio.js','/links.js','/analysis.js','/review.js','/radio.js','/sample.js','/observations.js','/monitor.js','/social.js','/setup.js','/sources.js','/research.js','/maritime.js','/release.js','/ledger.js','/register.js','/watch.js','/intel.js','/evidence.js','/reliability40.js','/insights40.js','/review40.js','/portal40.js','/studies40.json','/decision30.js','/science.js','/lab30.js','/trial.html','/research/index.html','/research/packet.html','/research/scores.json','/mission.js'].includes(p)){
     res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':p.endsWith('.json')?'application/json':'text/html; charset=utf-8')
     return res.end(fs.readFileSync(__dirname+'/dist'+(p==='/'?'/index.html':p)))
    }

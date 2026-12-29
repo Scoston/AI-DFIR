@@ -4,7 +4,7 @@ const guide='https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tr
 const link=(url,label)=>'<a style="color:#58e6ca" target="_blank" rel="noreferrer" href="'+url+'">'+label+'</a>'
 const R=window.SpeechRecognition||window.webkitSpeechRecognition
 $('setup10').innerHTML=`<div class=row><h2>Setup & access</h2><span class=push>${link(guide,'Full installation guide ↗')}</span></div>
-<p>The public workbench needs no installation. Choose an optional connection below. Credentials belong to the operator and should stay out of case exports and GitHub.</p>
+<p><a href="feeds.html" target=_blank rel=noreferrer>Browse APIs, keys and file downloads ↗</a> · The public workbench needs no installation. Choose an optional connection below. Credentials belong to the operator and should stay out of case exports and GitHub.</p>
 <div class=skygrid><article><h2>YouTube live search</h2><ol>
 <li>Sign in to ${link('https://console.cloud.google.com/','Google Cloud')} and select or create a project.</li>
 <li>Enable ${link('https://console.cloud.google.com/apis/library/youtube.googleapis.com','YouTube Data API v3')} for that project.</li>

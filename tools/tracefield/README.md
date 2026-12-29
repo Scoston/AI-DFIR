@@ -1,5 +1,11 @@
 # TraceField 4.0 | Evidence reliability
 
+[API and file directory](https://tracefield.stephencoston27.chatgpt.site/feeds.html) · [Flights](https://tracefield.stephencoston27.chatgpt.site/#flights) · [Satellite downloads](https://tracefield.stephencoston27.chatgpt.site/feeds.html#space)
+
+December 29, 2026 · The public app opens with training data. Choose New case before adding real events. Regional flight snapshots use adsb.lol (ODbL 1.0). Only a rounded area and radius are required. The server may cache responses for 45 seconds. Start watch refreshes every three minutes until hidden, stopped or interrupted. Explorer receives a static copy only upon request. For a file-only host use Open current JSON and Load saved snapshot. Static hosting alone cannot run /api/flights. For an isolated local deployment use the team server with the setup in OPERATIONS.md or run node build-air.mjs in the hosted project with its worker manifest. Never serve private project files as the public root.
+
+Ship tracking accepts NOAA CSV, AISHub format=1 JSON and legacy AISStream files. [AISStream](https://aisstream.io/) no longer issues keys and ends service on December 31, 2026. [AISHub](https://www.aishub.net/api) requires separate access. Authorization and credentials stay with the operator. The archived v4 study is unchanged.
+
 [Follow-up validation — live models, seven languages, three hosts and C2PA](validation40/README.md)
 
 [TraceField 4.0 study · 10.5281/zenodo.25760468](https://doi.org/10.5281/zenodo.25760468) · [Post-publication work and tests](extension40/README.md)
@@ -145,7 +151,7 @@ Choose New case, then + Event, or import a case JSON or GeoJSON FeatureCollectio
 {"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[18.43,-33.91]},"properties":{"title":"Synthetic closure","source":"Transit desk","origin":"Port bulletin","time":"2026-06-14T14:00:00Z","layer":"Maritime"}}]}
 ```
 
-The optional [USGS feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) replaces the case with a past-day M2.5+ snapshot. Loading it contacts USGS. Source links open external sites. No background collection or application database. The browser normalizes times to UTC, plots points on a simplified Natural Earth world map, and compares great-circle distance (6,371 km sphere) and absolute time difference against the selected point. Overlapping pins can be selected from the timeline. Do not infer causation from matches.
+The optional [USGS feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) replaces the case with a past-day M2.5+ snapshot. Loading it contacts USGS. Source links open external sites. The public application has no persistent case database. Optional flight watch stops on exit. The browser normalizes times to UTC, plots points on a simplified Natural Earth world map, and compares great-circle distance (6,371 km sphere) and absolute time difference against the selected point. Overlapping pins can be selected from the timeline. Do not infer causation from matches.
 
 Select a record to annotate it. Local media review computes SHA-256 over the complete file up to 100 MB and previews browser-supported formats. Within the original record inspector, audio below 15 MB gets a first-channel peak waveform when decodable. Export before closing. JSON includes all events, notes, filenames, review timestamps and digests, never media bytes. Store exports securely. Preserve originals separately. Imported metadata is untrusted. This is an editable research aid, not an authenticated custody log, precision map or forensic validation system.
 
@@ -181,7 +187,7 @@ The authenticated GET /team/near?lat=0&lon=0&km=100 returns zero-based event ind
 
 Run npm test for the JavaScript suites. Run python -B -m unittest test_media test_benchmark test_live for six more tests and python validation.py samples.json for transcript scoring. The speech fixtures use one synthetic English and one synthetic Spanish sentence. Normalized word edits were 0/13 and 1/15. The Spanish-to-English output rendered a request to review the original report as a request to tell the informer. Do not generalize those results to other languages or recordings. No forensic accuracy claim.
 
-Still outside this release are automated radio ingestion, camera, continuous multi-platform social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, automated multi-provider imagery acquisition, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
+Still outside this release are automated radio ingestion, camera, unattended multi-platform social and transport feeds, web archiving, sanctions and ownership enrichment, direct OpenCTI playbooks, automated multi-provider imagery acquisition, a hosted multi-user database, a general AI copilot and validated visual speech, audiovisual fusion, deepfake or firearm identification. The project does not perform offensive reconnaissance. World boundaries are simplified Natural Earth data via GeoPandas 0.14.4. See dist/satellite-LICENSE.txt for satellite.js.
 
 ## Radio scanner v0.3
 

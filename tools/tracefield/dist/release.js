@@ -2,7 +2,7 @@
 ;(()=>{
 const report='https://doi.org/10.5281/zenodo.25734549'
 $('ships1').innerHTML=`<div class=row><h2>Ship tracking</h2><a href="https://doi.org/10.5281/zenodo.25734549" target=_blank rel=noreferrer>Study DOI</a><small class="mint push" id=origin1></small></div>
-<p>Replay reported AIS positions. Select a NOAA CSV, an AIS JSON array, or a snapshot from the <a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V1.md" target=_blank rel=noreferrer>local AISStream collector</a>. Positions are historical. Vessel identifiers and location reports can be incorrect.</p>
+<p>Replay reported AIS positions. Select a NOAA CSV, AISHub format=1 JSON, an AIS JSON array, or a snapshot from the <a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V1.md" target=_blank rel=noreferrer>legacy AISStream collector</a>. AISStream closes December 31, 2026. <a target=_blank rel=noreferrer href="feeds.html#sea">Vessel data options</a>. Positions are historical. Vessel identifiers and location reports can be incorrect.</p>
 <div class=row><input type=file id=ais1 aria-label="Import AIS positions" accept=".json,.jsonl,.csv"><button id=example1>Training voyage</button><button id=clearShip1>Clear tracks</button></div><p role=status id=msg1></p>
 <div class=skygrid id=deck1 hidden><article><canvas aria-label="Vessel track in nautical miles" width=740 height=400 id=sea1 style="width:100%;height:auto;max-height:none"></canvas>
 <input style="width:100%" aria-label="Position in voyage" type=range id=when1 min=0 value=0>

@@ -1,6 +1,7 @@
 'use strict'
 let panel='map'
 function switchPanel(name){
+ if(panel==='air40'&&name!==panel)window.stopAir40?.()
  if(panel==='ships1'&&name!==panel)window.stopShip?.()
  if(panel==='faces1'&&name!==panel)window.leaveFace1?.()
  if(panel==="social9"&&name!=="social9")window.stopMic9?.()
@@ -15,6 +16,7 @@ function switchPanel(name){
  refreshPanel()
 }
 function refreshPanel(){
+ if(panel==='air40')window.openAir40?.()
  if(panel==='research11')window.timeline11?.()
  if(panel==='sky8')window.openSky8?.()
  if(panel==='geo8')window.viewGeo8?.()
