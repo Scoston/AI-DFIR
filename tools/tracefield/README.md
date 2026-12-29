@@ -1,5 +1,9 @@
 # TraceField | OSINT review workbench v3.0
 
+[Published v3.0 study · DOI 10.5281/zenodo.25738164](https://doi.org/10.5281/zenodo.25738164) · [Verification and follow-up](VERIFY30.md)
+
+Stephen Coston, 29 December 2026. Report and synthetic tables CC BY 4.0. Source code Apache 2.0.
+
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
 
 ## v3.0 | Evidence and decision review
