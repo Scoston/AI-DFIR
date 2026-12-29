@@ -1,6 +1,12 @@
-# TraceField | OSINT review workbench v2.0
+# TraceField | OSINT review workbench v3.0
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v3.0 | Evidence and decision review
+
+[30-item release audit](V3.md) · [2,000 paired synthetic runs](study30/REPORT.md) · [Results explorer](https://scoston.github.io/AI-DFIR/#v3)
+
+Open Assessment to review claim scope, independent reporting and calibration. In Research lab choose Load scenario, then Compare scenarios. The private server supports authenticated approval or dissent. Hidden duplication with false provenance still defeats both tested versions. The human study, independent replication and live four-provider benchmark remain open. Earlier version notes below are historical. Use V3.md for current data formats.
 
 ## Four-interface language-model pilot
 
