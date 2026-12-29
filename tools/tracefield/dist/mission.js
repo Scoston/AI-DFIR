@@ -112,7 +112,7 @@ const tools={
  change:['Geospatial change','Compare counts in 0.1° cells for equal collection windows. Period 0 is earlier and 1 later. A cell is labeled by its southwest corner. Check coverage and coordinate accuracy.',()=>[{lat:28.71,lon:-81.2,period:0},{lat:28.74,lon:-81.22,period:1},{lat:28.77,lon:-81.23,period:1}],Q.change],
  pool:['Pool laboratory results','Combine disjoint aggregate packets only. Weight rounded scores by the rated count. Do not reuse overlapping cohorts. No raw records are required.',()=>[Q.aggregate(demoScores().slice(0,30)),Q.aggregate(demoScores().slice(30))],Q.pool]
 }
-$('lab20').innerHTML=`<div class=row><h2>Research lab</h2><a class=mint href="./trial.html">Decision study · Practice</a><a class="mint push" href="${guide}" target=_blank rel=noreferrer>Protocols & formats ↗</a></div>
+$('lab20').innerHTML=`<div class=row><h2>Research lab</h2><a class=mint href="./research/index.html">Findings &amp; model comparison</a><a class=mint href="./trial.html">Decision study · Practice</a><a class="mint push" href="${guide}" target=_blank rel=noreferrer>Protocols & formats ↗</a></div>
 <p>Use local data or run a fictional exercise. The lab does not send data to providers.</p>
 <div class=skygrid><article><label>Method <select id=method20></select></label><p id=hint20></p>
 <div class=row><button id=demoLab20>Load example</button><input aria-label="Research JSON" type=file accept=".json" id=fileLab20></div>
