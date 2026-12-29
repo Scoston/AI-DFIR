@@ -13,7 +13,11 @@
 <div class="tag">TraceField 4.0 / Reliability studies · 29 December 2026</div>
 <h2>What would change the judgment?</h2>
 <p><a href="https://doi.org/10.5281/zenodo.25760468">TraceField 4.0 study · DOI 10.5281/zenodo.25760468</a> · <a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/extension40/README.md">Post-publication tests</a></p>
-<p>When two reports described a common source as independent, both versions accepted all 100 constructed cases. When a reviewer explicitly denied independence, the new version withheld all 100 positive judgments. The earlier version accepted every one.</p>
+<section id="validation"><h3>Follow-up validation · December 29</h3>
+<p>Four local models produced 192 responses to 24 synthetic cases presented twice. All 122 answers that followed the required format said “open.” Only 29 were correct. No model beat a constant answer on this balanced set. These results describe small quantized checkpoints under a 12-token limit.</p>
+<p>The language tool suggested a status on 167 of 354 external sentences and abstained on 187. Three hosted runners recovered all 25,000 expected families from 100,000 records. Three signed C2PA fixtures validated with test roots and all three modified copies failed.</p>
+<p><a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/validation40/README.md">Read the validation report, raw responses and limitations</a> · <a href="https://github.com/Scoston/AI-DFIR/actions/runs/52558317989">Inspect the multi-host run</a></p></section>
+<h3>Original six-study release</h3><p>When two reports described a common source as independent, both versions accepted all 100 constructed cases. When a reviewer explicitly denied independence, the new version withheld all 100 positive judgments. The earlier version accepted every one.</p>
 <p><strong>Six synthetic checks</strong> cover provenance, multilingual status statements, record order, projected review effort, time leakage and probabilistic fusion. Two analyst studies remain at the rehearsal stage. No participants were enrolled.</p>
 <div style="overflow:auto"><table style="width:100%;text-align:left"><thead><tr><th>Software check</th><th>v3</th><th>v4</th></tr></thead><tbody>
 <tr><td>Repeated report found across six positions</td><td>3 / 6</td><td>6 / 6</td></tr>
