@@ -1,4 +1,5 @@
 'use strict'
+const sourcesEvidence=typeof module!=="undefined"?require("./evidence.js"):Evidence
 const Sources11=(()=>{
  const O=typeof module==='undefined'?Observations:require('./observations.js')
  function telegram(data,handle,now=new Date().toISOString()){
@@ -22,7 +23,7 @@ const Sources11=(()=>{
   return rows.filter(p=>{const text=Object.values(p).join(' ').toLowerCase();return terms.every(t=>text.includes(t))})
  }
  function review(posts){
-  const unique=new Map(posts.map(p=>[p.link,p])),list=[...unique.values()].slice(0,200)
+  const list=posts
   const groups=new Map(),direct=new Map()
   for(const p of list){
    for(const u of p.text.match(/https?:\/\/[^\s<>"']+/gi)||[]){
@@ -34,12 +35,12 @@ const Sources11=(()=>{
      direct.get(key).add(p)
     }catch{}
    }
-   const t=(p.english||(!p.language||p.language==='en'?p.text:'')).toLowerCase().replace(/https?:\/\/\S+/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+   const t=(p.english||(!p.language||p.language==='en'?p.text:'')).toLowerCase().replace(/https?:\/\/\S+/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
    if(t.length>=24){if(!groups.has(t))groups.set(t,[]);groups.get(t).push(p)}
   }
   const shared=[...direct.values()].filter(v=>v.size>1).map(s=>[...s])
   const parallel=[...groups.values()].filter(g=>new Set(g.map(x=>x.language)).size>1)
-  return {shared,parallel}
+  return {shared,parallel,graph:sourcesEvidence.graph(list)}
  }
  function redact(s){
   return s.replace(/https?:\/\/\S+/gi,'[link]').replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[email]').replace(/@[\w.]+/g,'[handle]').replace(/\+?\d[\d .()-]{6,}\d/g,'[number]')
