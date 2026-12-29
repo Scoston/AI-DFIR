@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import {sources,readFeed} from './sources.mjs'
 const minute=60000
+function decode(s){try{return JSON.parse(s)}catch{return null}}
 export async function collect(env,now=Date.now(),fetcher=fetch){
  const db=env.DB,q=(sql,...args)=>db.prepare(sql).bind(...args)
  const lease=await q("INSERT INTO tf_pulse VALUES ('main',?,0) ON CONFLICT(id) DO UPDATE SET started=excluded.started WHERE tf_pulse.started<=?",now,now-5*minute).run()
@@ -17,8 +18,26 @@ export async function collect(env,now=Date.now(),fetcher=fetch){
    total=data.total;sample=JSON.stringify(data.sample);ok=now
    if(old.fails)history(f.id,total,'Recovered after '+old.fails+' failed poll(s)',1)
    signal=data.signal
-   if(f.id.startsWith('sec')&&old.ok&&data.sample[0]&&JSON.parse(old.sample)[0]!==data.sample[0])history(f.id,total,'Filing changed · '+data.sample[0],1)
-   if(signal!==old.signal)history(f.id,total,signal||'Event threshold cleared',1)
+   if(data.events||data.filings){
+    const past=decode(old.signal)
+    if(data.filings){
+     const seen=new Set(past?.filings||JSON.parse(old.sample))
+     const anchor=data.filings.findIndex(x=>seen.has(x))
+     if(old.ok)for(const filing of data.filings.slice(0,anchor<0?undefined:anchor).reverse())
+      history(f.id,total,'Filing changed · '+filing,1)
+     signal=JSON.stringify({filings:data.filings})
+    }else{
+     const prev=new Map((past?.events||[]).map(x=>[x.id,x]))
+     for(const event of data.events){
+      const before=prev.get(event.id)
+      if(JSON.stringify(event)!==JSON.stringify(before))
+       history(f.id,total,(before?'Updated':'New')+' · '+event.id+' · '+event.label,1)
+      prev.delete(event.id)
+     }
+     for(const e of prev.values())history(f.id,total,'Event threshold cleared · '+e.id+' · '+e.label,1)
+     signal=JSON.stringify({events:data.events})
+    }
+   }else if(signal!==old.signal)history(f.id,total,signal||'Event threshold cleared',1)
   }catch(e){
    reason=/^(HTTP [1-5]\d\d|schema|outdated)$/.test(e.message)?e.message:e.name==='TimeoutError'?'timeout':e.name==='SyntaxError'?'format':'connection'
    fails=old.fails+1
@@ -47,7 +66,8 @@ export async function overview(env,now=Date.now()){
  const feeds=sources(now,env).map(({id,name,url,minutes})=>{
   const v=raw.results.find(x=>x.id===id),stats=counts.results.find(x=>x.source===id)
   const state=!v?'waiting':v.fails?'failed':now>v.due+45*minute?'stale':'ok'
-  return {id,name,minutes,url,state,attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
+  const meta=decode(v?.signal),active=(meta?.events||[]).filter(e=>e.until>now)
+  return {active,id,name,minutes,url,state,attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:meta?active.map(e=>e.label).join(' | '):v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
  })
  return {now,last,heartbeat:last===0?'waiting':now-last>60*minute?'overdue':'current',feeds,alerts:alarms.results}
 }

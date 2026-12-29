@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
+      - name: Verify event lifecycle offline
+        run: node .github/tracefield/events.mjs
       - name: Restore previous public measurements
         env:
           GH_TOKEN: ${{ github.token }}
