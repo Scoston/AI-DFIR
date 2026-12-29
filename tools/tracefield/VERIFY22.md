@@ -5,11 +5,12 @@
 | Area | Command or check | Outcome |
 | --- | --- | --- |
 | Existing workbench and study scripts | npm test | Passed, including the 19 numbered v2 checks, study simulations and adjudication controls |
-| Python components | python -B -m unittest discover | 15 passed with media dependencies |
+| Python components | python -B -m unittest discover | 16 passed with media dependencies, including the local model collector fixture |
 | Original validation and corrections | python -B validate11.py | 975 recovered, 184 repeats and 79 independent pairs queued |
 | Replay | python -B lab20.py verify compared with RESULTS20.json | Exact match |
 | Four-model experiment | python -B compare22.py verify | All 480 cases, both treatments and deterministic policy reproduced |
 | Submission scoring | python -B -m unittest test_compare22 | Fixture-only scoring, rejected missing, repeated, invalid and mismatched submissions |
+| Local model collection | python -B -m unittest test_llm22 | Two scripted adapters, 960 synthetic requests, ID mismatch and overwrite rejection. No live LLM results. |
 | Orbital calculations | python -B orbit_check.py | 25 epochs, max range difference 0.002431 km |
 | OCR and provenance | python -B provenance_test.py | Unsigned, untrusted and edited fixtures passed |
 | Team restore | node drill.cjs | 24 concurrent local reads before and after restore |
