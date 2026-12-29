@@ -1,7 +1,10 @@
 name: TraceField collection
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7 * * * *'
+    - cron: '22 * * * *'
+    - cron: '37 * * * *'
+    - cron: '52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,7 +31,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify event lifecycle offline
-        run: node .github/tracefield/events.mjs
+        run: node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs
       - name: Restore previous public measurements
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,13 +41,13 @@ jobs:
         env:
           TRACE_ADSB_KEY: ${{ secrets.TRACE_ADSB_KEY }}
           TRACE_YOUTUBE_KEY: ${{ secrets.TRACE_YOUTUBE_KEY }}
-        run: node .github/tracefield/job.mjs
+        run: node .github/tracefield/job.mjs && node .github/tracefield/restore-test.mjs
       - id: save
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: public-result-${{ github.run_attempt }}
           path: snapshot.json
-          retention-days: 1
+          retention-days: 30
           if-no-files-found: error
   publish:
     needs: collect
