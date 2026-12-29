@@ -1,4 +1,5 @@
 'use strict'
+const ledgerEvidence=typeof module!=="undefined"?require("./evidence.js"):Evidence
 const Ledger=(()=>{
  const S=typeof module==='undefined'?Sources11:require('./sources.js')
  function create(){
@@ -7,20 +8,15 @@ const Ledger=(()=>{
    const add=batch.map(p=>{
     if(!p.link||!Number.isFinite(Date.parse(p.collected)))throw Error('Missing link or collection time')
     const {history,truncated,...copy}=p
-    return copy
+    for(const f of ['ingested','effective','until'])if(copy[f]&&!Number.isFinite(Date.parse(copy[f])))throw Error('Invalid evidence interval')
+    if(copy.until&&!(Date.parse(copy.effective||copy.time)<Date.parse(copy.until)))throw Error('Invalid effective interval')
+    return {...copy,ingested:copy.ingested||new Date().toISOString()}
    })
    const bytes=new TextEncoder().encode(JSON.stringify(add)).length
    if(rows.length+add.length>10000||size+bytes>9500000)throw Error('Archive full. Export observations and clear before retrying. Batch declined.')
    rows.push(...add);size+=bytes
   }
-  function asOf(at){
-   const latest=new Map()
-   for(const r of rows){
-    const time=Date.parse(r.collected),prev=latest.get(r.link)
-    if(time<=at&&(!prev||Date.parse(prev.collected)<=time))latest.set(r.link,r)
-   }
-   return [...latest.values()].sort((a,b)=>Date.parse(a.collected)-Date.parse(b.collected))
-  }
+  function asOf(at,valid,entered){return ledgerEvidence.replay(rows,at,valid,entered)}
   return {append,asOf,export:()=>({posts:rows.map(p=>({...p}))}),clear(){rows=[];size=0},count:()=>rows.length}
  }
  function compare(a,b){
