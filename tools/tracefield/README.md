@@ -4,6 +4,8 @@
 
 ## v1.0 | Evidence replay, vessel tracks and face comparison
 
+[Published study · DOI 10.5281/zenodo.25734549](https://doi.org/10.5281/zenodo.25734549)
+
 [Setup and usage](V1.md) · [Five-question study](STUDY.md) · [Citation](CITATION.cff)
 
 Run `npm ci` and `npm run models` before serving dist. Public sessions support AIS voyage replay and local one-to-one photo comparison. The optional live AIS collector runs separately. Historical review now retains 20 versions per inbox link. The study measures technical behavior. Independent human validation remains open.
