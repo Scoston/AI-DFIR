@@ -31,14 +31,14 @@ test('04 conflicting claims',()=>{
  const x=['open','closed'].map((value,i)=>({...row(i),subject:'port',period:'today',value}))
  a.equal(Q.matrix(x).issues.length,1);x[1].period='tomorrow';a.equal(Q.matrix(x).issues.length,0)
 })
-const scores=Array.from({length:40},(_,i)=>({p:.8,y:+(i<20)}))
-const f={decision:'halt?',question:'closed?',owner:'A',deadline:'2027-01-01T00:00',requires:'notice,dispatch',assumptions:'scope',alternative:'partial',trigger:'new notice',model:'baseline',prob:'.8',reviewer:'B',challenge:'other report',response:'check scope'}
-const cases=[{...row(1),category:'notice',subject:'port',value:'closed'},{...row(2),category:'dispatch'}]
+const scores=Array.from({length:40},(_,i)=>({study:'S',domain:'ports',model:'baseline',id:i.toString(16).padStart(32,'0'),resolved:at(-1),p:.9,y:+(i<20)}))
+const f={target:'port',expected:'closed',window:'12:00',domain:'ports',comparable:'reviewed',confidence:'high',confidenceBasis:'verified',decision:'halt?',question:'closed?',owner:'A',deadline:'2027-01-01T00:00',requires:'notice,dispatch',assumptions:'scope',alternative:'partial',trigger:'new notice',model:'baseline',prob:'.9',reviewer:'B',challenge:'other report',response:'check scope'}
+const cases=[{...row(1),category:'notice',subject:'port',value:'closed'},{...row(2),category:'dispatch'}].map(r=>({...r,subject:'port',value:'closed',period:'noon',basis:'checked',independence:'verified fixture'}))
 const assess=(records=cases,changes={})=>Q.assess(records,{...f,...changes},scores.slice(0,20),'demo','test',t)
 test('05 requirements',()=>{a.equal(assess().result.decision,'Leans yes');a.throws(()=>assess(cases,{question:''}))})
 test('06 calibration and abstention',()=>{
  a.equal(Q.forecast([],0,[]).decision,'Abstain');a.equal(Q.forecast(scores,.8,[]).decision,'Abstain')
- a.equal(Q.forecast(scores.slice(0,20),.8,[]).decision,'Leans yes');a.throws(()=>Q.scores([{p:2,y:0}]))
+ a.equal(Q.forecast(scores.slice(0,20),.9,[]).decision,'Leans yes');a.throws(()=>Q.scores([{p:2,y:0}]))
 })
 test('07 challenge gate',()=>{a.throws(()=>assess(cases,{reviewer:'a'}));a.equal(assess(cases,{challenge:''}).result.decision,'Abstain')})
 test('08 multilingual status cues',()=>{
@@ -66,11 +66,11 @@ test('14 abnormal returns',()=>{
  x[23].stock+=5;a(Math.abs(Q.market(x,x[22].date).car-5/122)<1e-10);a.throws(()=>Q.market(x,x[2].date))
 })
 test('15 spatial change',()=>a.equal(Q.change([0,1,1].map(period=>({period,lat:1,lon:-2}))).cells[0].delta,1))
-test('16 Brier scoring',()=>a(Math.abs(Q.scores(scores).brier-.34)<1e-9))
+test('16 Brier scoring',()=>a(Math.abs(Q.scores(scores).brier-.41)<1e-9))
 test('17 brief abstention rationale',()=>a.match(assess(cases.slice(0,1)).brief,/Missing dispatch/))
 test('18 drift',()=>{a(Q.monitor(scores).alert);a(!Q.monitor(scores.map(r=>({...r,y:1}))).alert)})
 test('19 suppressed and pooled summaries',()=>{
- a.throws(()=>Q.aggregate(scores.slice(0,19)));a.equal(Q.pool([Q.aggregate(scores.slice(0,20)),Q.aggregate(scores.slice(20))]).approxBrier,.34)
+ a.throws(()=>Q.aggregate(scores.slice(0,19)));a.equal(Q.pool([Q.aggregate(scores.slice(0,20)),Q.aggregate(scores.slice(20))]).approxBrier,.41)
 })
 {
  const {prepare,reconcile}=require('./ops20.cjs'),{digest}=require('./verify20.cjs')
