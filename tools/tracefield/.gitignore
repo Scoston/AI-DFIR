@@ -8,3 +8,4 @@ __pycache__/
 *.jsonl.cursor*
 *.cursor
 *.health.json
+dist/face/
