@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "Cite this study with its version and Git commit."
-title: "TraceField 1.0 — Can a reviewer reconstruct the evidence?"
-version: "1.0.0"
+title: "TraceField 2.0 — Does import order change a historical assessment? A 240-case synthetic replay benchmark"
+version: "2.0.0"
 date-released: 2026-12-28
 authors:
   - family-names: Coston
     given-names: Stephen
 url: "https://github.com/Scoston/AI-DFIR/tree/feature/tracefield/tools/tracefield"
-doi: "10.5281/zenodo.25734549"
+doi: "10.5281/zenodo.25736314"
