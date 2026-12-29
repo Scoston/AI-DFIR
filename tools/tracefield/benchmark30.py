@@ -22,6 +22,12 @@ def request_body(packet,arm,model):
     reports=packet['reports'] if arm=='raw' else prepare(packet)
     return {'model':model,'messages':[{'role':'user','content':packet['instruction']+'\n'+json.dumps(reports,sort_keys=True)}]}
 
+def unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError('Duplicate JSON field')
+    return obj
+
 def paired_report(path,packets,jobs,draws=2000):
     """Keep five repeats together and resample whole cases within each model."""
     import math
@@ -31,7 +37,14 @@ def paired_report(path,packets,jobs,draws=2000):
     versions={}
     with Path(path).open() as handle:
         for line in handle:
-            item=json.loads(line)
+            item=json.loads(line, object_pairs_hook=unique_object)
+            required={'family','repeat','arm','id','model','request','answer'}
+            if not isinstance(item,dict) or not required.issubset(item):
+                raise ValueError('Missing result fields')
+            if type(item['repeat']) is not int or any(type(item[k]) is not str for k in required-{'repeat','answer'}):
+                raise ValueError('Invalid schedule field type')
+            if not item['model'].strip() or 'latest' in item['model'].lower():
+                raise ValueError('Expected a pinned model')
             f,r,arm,cid=(item[k] for k in ['family','repeat','arm','id'])
             key=f,r,arm,cid
             model=item['model']
@@ -41,6 +54,13 @@ def paired_report(path,packets,jobs,draws=2000):
                 raise ValueError('Request mismatch')
             answer=item['answer']
             if answer is not None and answer not in CODES:raise ValueError('Invalid code')
+            if 'error' in item:
+                if answer is not None or 'response' in item or not isinstance(item['error'],str) or not item['error'].strip():
+                    raise ValueError('Inconsistent error row')
+            else:
+                fingerprint=item.get('response')
+                if not isinstance(fingerprint,str) or len(fingerprint)!=64 or any(c not in '0123456789abcdef' for c in fingerprint):
+                    raise ValueError('Missing or invalid response digest')
             observed[key]=answer
     if observed.keys()!=expected or len(set(versions.values()))!=len(versions):
         raise ValueError('Incomplete schedule or reused model')
