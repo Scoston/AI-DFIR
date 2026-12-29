@@ -1,6 +1,8 @@
 'use strict'
 let panel='map'
 function switchPanel(name){
+ if(panel==='ships1'&&name!==panel)window.stopShip?.()
+ if(panel==='faces1'&&name!==panel)window.leaveFace1?.()
  if(panel==="social9"&&name!=="social9")window.stopMic9?.()
  if(panel==='lab'&&name!=='lab')window.stopAV8?.()
  if(panel==='video7'&&name!=='video7')$('player7').pause()
