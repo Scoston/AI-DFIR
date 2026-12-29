@@ -1,7 +1,0 @@
-{
-  "case_id": "SYN-microsoft.AI.Azure_MaliciousUrl.UserPrompt",
-  "schema": "ai-dfir/case/v1.6",
-  "synthetic": true,
-  "tenant_id": "SYNTHETIC",
-  "tool_version": "1.6"
-}

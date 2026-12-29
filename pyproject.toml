@@ -1,8 +1,0 @@
-[tool.ruff]
-target-version = "py311"
-line-length = 120
-exclude = ["tests/fixtures", "__pycache__"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-q"

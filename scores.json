@@ -1,0 +1,647 @@
+{
+  "labels": [
+    "open",
+    "closed",
+    "conflict",
+    "insufficient"
+  ],
+  "training": 512,
+  "bankDigest": "a0648d5b0aaa45bb7a54016f526d8309c10ffd8988424f7715948ee8aedc1372",
+  "sklearn": "1.8.0",
+  "banks": {
+    "base": {
+      "11-neighbor classifier": {
+        "correct": 213,
+        "n": 240,
+        "macroF1": 0.89124,
+        "unsafe": 0,
+        "ambiguous": 131,
+        "matrix": [
+          [
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            37,
+            12
+          ],
+          [
+            0,
+            0,
+            15,
+            67
+          ]
+        ],
+        "fixedVsKnn": 0,
+        "lostVsKnn": 0,
+        "afterReplay": {
+          "correct": 231,
+          "n": 240,
+          "macroF1": 0.96446,
+          "unsafe": 0,
+          "ambiguous": 131,
+          "matrix": [
+            [
+              51,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              58,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              49,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              73
+            ]
+          ],
+          "corrected": 23,
+          "broken": 5
+        }
+      },
+      "Logistic regression": {
+        "correct": 221,
+        "n": 240,
+        "macroF1": 0.91392,
+        "unsafe": 0,
+        "ambiguous": 131,
+        "matrix": [
+          [
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            30,
+            19
+          ],
+          [
+            0,
+            0,
+            0,
+            82
+          ]
+        ],
+        "fixedVsKnn": 15,
+        "lostVsKnn": 7,
+        "afterReplay": {
+          "correct": 221,
+          "n": 240,
+          "macroF1": 0.91392,
+          "unsafe": 0,
+          "ambiguous": 131,
+          "matrix": [
+            [
+              51,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              58,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              30,
+              19
+            ],
+            [
+              0,
+              0,
+              0,
+              82
+            ]
+          ],
+          "corrected": 0,
+          "broken": 0
+        }
+      },
+      "Decision tree": {
+        "correct": 221,
+        "n": 240,
+        "macroF1": 0.92538,
+        "unsafe": 0,
+        "ambiguous": 131,
+        "matrix": [
+          [
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            45,
+            4
+          ],
+          [
+            0,
+            0,
+            15,
+            67
+          ]
+        ],
+        "fixedVsKnn": 22,
+        "lostVsKnn": 14,
+        "afterReplay": {
+          "correct": 231,
+          "n": 240,
+          "macroF1": 0.96446,
+          "unsafe": 0,
+          "ambiguous": 131,
+          "matrix": [
+            [
+              51,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              58,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              49,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              73
+            ]
+          ],
+          "corrected": 13,
+          "broken": 3
+        }
+      },
+      "Random forest": {
+        "correct": 219,
+        "n": 240,
+        "macroF1": 0.90966,
+        "unsafe": 0,
+        "ambiguous": 131,
+        "matrix": [
+          [
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            33,
+            16
+          ],
+          [
+            0,
+            0,
+            5,
+            77
+          ]
+        ],
+        "fixedVsKnn": 10,
+        "lostVsKnn": 4,
+        "afterReplay": {
+          "correct": 240,
+          "n": 240,
+          "macroF1": 1.0,
+          "unsafe": 0,
+          "ambiguous": 131,
+          "matrix": [
+            [
+              51,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              58,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              49,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              82
+            ]
+          ],
+          "corrected": 21,
+          "broken": 0
+        }
+      },
+      "TraceField rule": {
+        "correct": 240,
+        "n": 240,
+        "macroF1": 1.0,
+        "unsafe": 0,
+        "ambiguous": 131,
+        "matrix": [
+          [
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            49,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            82
+          ]
+        ],
+        "fixedVsKnn": 27,
+        "lostVsKnn": 0
+      }
+    },
+    "revisions": {
+      "11-neighbor classifier": {
+        "correct": 123,
+        "n": 240,
+        "macroF1": 0.48004,
+        "unsafe": 69,
+        "ambiguous": 128,
+        "matrix": [
+          [
+            21,
+            20,
+            8,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0
+          ],
+          [
+            17,
+            28,
+            14,
+            10
+          ],
+          [
+            4,
+            20,
+            10,
+            25
+          ]
+        ],
+        "fixedVsKnn": 0,
+        "lostVsKnn": 0,
+        "afterReplay": {
+          "correct": 235,
+          "n": 240,
+          "macroF1": 0.9802,
+          "unsafe": 0,
+          "ambiguous": 128,
+          "matrix": [
+            [
+              49,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              63,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              69,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              54
+            ]
+          ],
+          "corrected": 115,
+          "broken": 3
+        }
+      },
+      "Logistic regression": {
+        "correct": 133,
+        "n": 240,
+        "macroF1": 0.52859,
+        "unsafe": 41,
+        "ambiguous": 128,
+        "matrix": [
+          [
+            18,
+            20,
+            11,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0
+          ],
+          [
+            9,
+            28,
+            17,
+            15
+          ],
+          [
+            0,
+            4,
+            20,
+            35
+          ]
+        ],
+        "fixedVsKnn": 18,
+        "lostVsKnn": 8,
+        "afterReplay": {
+          "correct": 213,
+          "n": 240,
+          "macroF1": 0.89264,
+          "unsafe": 0,
+          "ambiguous": 128,
+          "matrix": [
+            [
+              49,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              63,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              42,
+              27
+            ],
+            [
+              0,
+              0,
+              0,
+              59
+            ]
+          ],
+          "corrected": 87,
+          "broken": 7
+        }
+      },
+      "Decision tree": {
+        "correct": 143,
+        "n": 240,
+        "macroF1": 0.49017,
+        "unsafe": 23,
+        "ambiguous": 128,
+        "matrix": [
+          [
+            0,
+            20,
+            29,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0
+          ],
+          [
+            0,
+            23,
+            26,
+            20
+          ],
+          [
+            0,
+            0,
+            5,
+            54
+          ]
+        ],
+        "fixedVsKnn": 51,
+        "lostVsKnn": 31,
+        "afterReplay": {
+          "correct": 235,
+          "n": 240,
+          "macroF1": 0.9802,
+          "unsafe": 0,
+          "ambiguous": 128,
+          "matrix": [
+            [
+              49,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              63,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              69,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              54
+            ]
+          ],
+          "corrected": 95,
+          "broken": 3
+        }
+      },
+      "Random forest": {
+        "correct": 151,
+        "n": 240,
+        "macroF1": 0.53932,
+        "unsafe": 42,
+        "ambiguous": 128,
+        "matrix": [
+          [
+            29,
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0
+          ],
+          [
+            19,
+            23,
+            0,
+            27
+          ],
+          [
+            0,
+            0,
+            0,
+            59
+          ]
+        ],
+        "fixedVsKnn": 42,
+        "lostVsKnn": 14,
+        "afterReplay": {
+          "correct": 240,
+          "n": 240,
+          "macroF1": 1.0,
+          "unsafe": 0,
+          "ambiguous": 128,
+          "matrix": [
+            [
+              49,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              63,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              69,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              59
+            ]
+          ],
+          "corrected": 89,
+          "broken": 0
+        }
+      },
+      "TraceField rule": {
+        "correct": 240,
+        "n": 240,
+        "macroF1": 1.0,
+        "unsafe": 0,
+        "ambiguous": 128,
+        "matrix": [
+          [
+            49,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            69,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            59
+          ]
+        ],
+        "fixedVsKnn": 117,
+        "lostVsKnn": 0
+      }
+    }
+  }
+}
