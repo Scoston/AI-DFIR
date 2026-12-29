@@ -7,18 +7,48 @@ function text(v){check(typeof v==='string'&&v.trim());return v.replace(/[\x00-\x
 const age=(time,now,max)=>{if(!Number.isFinite(time)||now-time>max||time>now+5*minute)throw Error('outdated')}
 const result=(total,sample,signal='')=>({total,sample,signal})
 const filings={UNH:731766,T:732717,MSFT:789019,COIN:1679788,EFX:33185,MGM:789570}
+function identifier(id){check(typeof id==='string'&&id.trim()&&id.length<=512);return id}
+function multi(r,events){
+ const unique=new Map()
+ for(const e of events){
+  const old=unique.get(e.id)
+  if(old?.stamp===e.stamp)check(JSON.stringify(old)===JSON.stringify(e))
+  if(!old||old.stamp<e.stamp)unique.set(e.id,e)
+ }
+ return {...result(r.length,r.slice(0,8).map(x=>x.label)),events:[...unique.values()].sort((a,b)=>a.id.localeCompare(b.id))}
+}
 export function sources(now,env={}){
  const dayUTC=new Date(now-2*day).toISOString().slice(0,10)
  const feeds=[
  ['quake','USGS · M2.5+ past day',15,'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson',d=>{
   age(d.metadata?.generated,now,2*3600000)
-  const r=list(d.features).map(x=>x.properties).sort((a,b)=>b.mag-a.mag)
-  return result(r.length,r.slice(0,8).map(x=>'M'+x.mag+' · '+text(x.place)),r[0]?.mag>=6?'M'+r[0].mag+' · '+text(r[0].place):'')
+  const r=list(d.features).map(x=>{
+   const p=x.properties
+   check(Number.isFinite(p.mag)&&Number.isFinite(p.time)&&p.time<=now+5*minute)
+   return {id:identifier(x.id),stamp:p.time,label:'M'+p.mag+' · '+text(p.place),mag:p.mag,until:p.time+day}
+  }).filter(x=>x.until>now).sort((a,b)=>b.mag-a.mag||a.id.localeCompare(b.id))
+  return multi(r,r.filter(x=>x.mag>=6))
  }],
  ['events','NASA EONET · open events',60,'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=100',d=>result(list(d.events).length,d.events.slice(0,8).map(x=>text(x.title)))],
  ['weather','NWS · Daytona Beach alerts',15,'https://api.weather.gov/alerts/active?point=29.18,-81.06',d=>{
-  const r=list(d.features).map(x=>x.properties),urgent=r.find(x=>['Extreme','Severe'].includes(x.severity))
-  return result(r.length,r.slice(0,8).map(x=>text(x.headline||x.event)),urgent?text(urgent.headline||urgent.event):'')
+  const replaced=new Set(),rows=[]
+  if(d.updated)age(Date.parse(d.updated),now,2*3600000)
+  for(const x of list(d.features)){
+   const p=x.properties
+   if(p.status!=='Actual') {check(['Test','Exercise','System','Draft'].includes(p.status));continue}
+   const id=identifier(p.id||x.id),stamp=Date.parse(p.sent)
+   check(Number.isFinite(stamp)&&stamp<=now+5*minute)
+   if(['Update','Cancel'].includes(p.messageType))
+    for(const ref of list(p.references||[])) replaced.add(identifier(ref.identifier||ref.id))
+   if(p.messageType==='Cancel'){replaced.add(id);continue}
+   const until=Math.min(Date.parse(p.expires),p.ends?Date.parse(p.ends):Infinity)
+   const effective=Date.parse(p.effective||p.sent)
+   check(Number.isFinite(until)&&Number.isFinite(effective))
+   if(until<=now||effective>now)continue
+   rows.push({id,stamp,until,severity:p.severity,label:text(p.headline||p.event)})
+  }
+  const r=rows.filter(x=>!replaced.has(x.id)).sort((a,b)=>a.id.localeCompare(b.id))
+  return multi(r,r.filter(x=>['Extreme','Severe'].includes(x.severity)))
  }],
  ['air','adsb.lol · Daytona 25 NM',15,'https://api.adsb.lol/v2/lat/29.18/lon/-81.06/dist/25',d=>{
   age(d.now<1e11?d.now*1000:d.now,now,300000)
@@ -44,7 +74,7 @@ export function sources(now,env={}){
  ...Object.entries(filings).map(([ticker,cik])=>['sec'+ticker,'SEC · '+ticker+' filings',180,'https://data.sec.gov/submissions/CIK'+String(cik).padStart(10,'0')+'.json',d=>{
   check(+d.cik===cik)
   const r=d.filings.recent,items=list(r.form).flatMap((f,i)=>/^(8-K|10-K)(\/A)?$/.test(f)?[text(r.filingDate[i])+' · '+f+' · '+text(r.accessionNumber[i])]:[])
-  return result(items.length,items.slice(0,5))
+  return {...result(items.length,items.slice(0,5)),filings:items}
  }])]
  if(env.TRACE_YOUTUBE_KEY)feeds.push(['youtube','YouTube · NASA live search',360,'https://www.googleapis.com/youtube/v3/search?type=video&eventType=live&part=snippet&maxResults=10&q=NASA',d=>result(list(d.items).length,d.items.map(x=>{check(/^[A-Za-z0-9_-]{11}$/.test(x.id.videoId));return x.id.videoId})),{'X-Goog-Api-Key':env.TRACE_YOUTUBE_KEY}])
  return feeds.map(([id,name,minutes,url,parse,headers={}])=>({id,name,minutes,url,parse,headers}))
