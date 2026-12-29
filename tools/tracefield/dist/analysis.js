@@ -1,4 +1,5 @@
 'use strict'
+const analysisEvidence=typeof module!=="undefined"?require("./evidence.js"):Evidence
 const TF=(()=>{
 const key=s=>s.toLowerCase().trim().replace(/\s+/g,' ')
 function redact(s,extra=[]){
@@ -32,8 +33,9 @@ function analyze(rows){
  }
  const repeated=[...items.values()].filter(a=>a.size>1)
  const shared=new Set(repeated.flatMap(a=>[...a]))
+ const lineage=analysisEvidence.graph(rows)
  const scores=rows.map((r,i)=>{
- let n=groups.get(key(r.origin||r.source)).length
+ let n=lineage.families.get(lineage.ids[i]).length
  return {count:n,shared:shared.has(i),dependency:shared.has(i)?100:Math.round(100*(1-1/n)),provenance:25*(Number(!!r.source)+Number(!!r.time)+Number(!!r.origin&&key(r.origin)!==key(r.source))+Number(r.media.some(m=>/^[a-f0-9]{64}$/i.test(m.sha256))))}
  })
  return {scores,issues,groups,repeated}
@@ -92,7 +94,7 @@ function report(rows,mask=true,extra=[],identityScope=rows){
  }
  const {scores,issues,groups}=analyze(rows)
  let clean=v=>mask?redact(String(v),extra):String(v)
- let lines=['TraceField | Investigation report',new Date().toISOString(),mask?'Masked draft · check manually before release':'Full draft · contains case information',rows.length+' reports / '+groups.size+' origin labels','', 'Findings and review priorities']
+ let lines=['TraceField | Investigation report',new Date().toISOString(),mask?'Masked draft · check manually before release':'Full draft · contains case information',rows.length+' reports / '+groups.size+' origin labels / '+analysisEvidence.graph(rows).families.size+' potential dependency families','', 'Findings and review priorities']
  for(const x of issues)lines.push(clean(x.field+': '+x.value+' [E'+(x.i+1)+'] vs '+x.other+' [E'+(x.j+1)+']. Verify timing and subject.'))
  for(const g of groups.values())if(g.length>1)lines.push('Shared origin label: '+g.map(i=>'[E'+(i+1)+']').join(', '))
  if(!issues.length)lines.push('No conflicts detected by the limited claim rules. This does not establish agreement.')
