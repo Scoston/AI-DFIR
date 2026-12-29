@@ -79,7 +79,7 @@ function render(){
  el('change').textContent=a?a.corrected+' errors fixed · '+a.broken+' new errors':'Reference policy check'
  el('effect').textContent=a?'Replay changed correct answers from '+r.correct+' to '+a.correct+' of 240. Unsupported definite calls went from '+r.unsafe+' to '+a.unsafe+'.':'The rule already replays the evidence. There is no separate raw pass for this row.'
 }
-document.querySelectorAll('select').forEach(e=>e.onchange=render);render()
+document.querySelectorAll('#bank,#pass,#model').forEach(e=>e.onchange=render);render()
 const pilot=PILOTJSON
 const options23=el('case23')
 for(const c of pilot)options23.add(new Option(c.id,c.id))
