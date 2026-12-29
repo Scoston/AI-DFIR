@@ -125,6 +125,7 @@ function provider(){
  say('status',yt?'Manual live listing search only. Use a referrer-restricted YouTube Data API key. Each search uses quota.':'Watch off. Public access depends on provider policy.')
 }
 function add(batch){
+ window.archive11.append(batch)
  const {fresh,items:next}=S.merge(items,batch);items=next
  if(!current||!items.includes(current))select(items.find(i=>i.link===current?.link)||items[0]||null);else list()
  if(auto)for(const p of fresh)enqueue(p)
@@ -273,7 +274,7 @@ $('mic9').onclick=async()=>{
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()})
 window.resetSocial9=$('clear9').onclick=()=>{
- window.clear11?.();generation++;for(const id of ['alert10','root10','file10'])$(id).value='';$('result10').textContent='';disconnect();stop();stopMic();disable();items=[];select(null)
+ window.archive11.clear();window.clear11?.();generation++;for(const id of ['alert10','root10','file10'])$(id).value='';$('result10').textContent='';disconnect();stop();stopMic();disable();items=[];select(null)
  for(const id of ['key','raw','filter'])$(id+'9').value=''
  $('filmOnly9').checked=false;say('captions','');provider();say('status','Inbox cleared. Watch off.')
 }
