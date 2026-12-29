@@ -14,6 +14,8 @@ jobs:
   collect:
     if: github.repository == 'Scoston/AI-DFIR' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      result: ${{ steps.save.outputs.artifact-id }}
     timeout-minutes: 5
     permissions:
       contents: read
@@ -35,9 +37,10 @@ jobs:
           TRACE_ADSB_KEY: ${{ secrets.TRACE_ADSB_KEY }}
           TRACE_YOUTUBE_KEY: ${{ secrets.TRACE_YOUTUBE_KEY }}
         run: node .github/tracefield/job.mjs
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - id: save
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: public-result
+          name: public-result-${{ github.run_attempt }}
           path: snapshot.json
           retention-days: 1
           if-no-files-found: error
@@ -50,7 +53,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: public-result
+          artifact-ids: ${{ needs.collect.outputs.result }}
+          merge-multiple: true
       - name: Persist and verify public summaries on the data branch
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,6 +62,9 @@ jobs:
           set -euo pipefail
           path='repos/Scoston/AI-DFIR/contents/tracefield-public.json'
           sha=$(gh api "$path?ref=tracefield-data" --jq .sha)
+          gh api "$path?ref=tracefield-data" -H 'Accept: application/vnd.github.raw+json' > current.json
+          jq -e --slurpfile current current.json '.state.last >= $current[0].state.last and (.state.last | type == "number")' snapshot.json >/dev/null
+          if cmp -s current.json snapshot.json; then echo "Already published"; exit 0; fi
           jq -Rs --arg sha "$sha" '{branch:"tracefield-data",message:"Refresh public TraceField measurements [skip ci]",sha:$sha,content:(@base64)}' snapshot.json > payload.json
           gh api -X PUT "$path" --input payload.json --jq .commit.sha
           gh api "$path?ref=tracefield-data" -H 'Accept: application/vnd.github.raw+json' > saved.json
