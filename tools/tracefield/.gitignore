@@ -9,3 +9,4 @@ __pycache__/
 *.cursor
 *.health.json
 dist/face/
+dist/TraceField-replay-2.0.zip
