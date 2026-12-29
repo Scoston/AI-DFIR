@@ -1,4 +1,5 @@
 'use strict'
+const studioEvidence=typeof module!=="undefined"?require("./evidence.js"):Evidence
 const Studio=(()=>{
  const need=(ok,msg)=>{if(!ok)throw Error(msg)}
  const day=s=>{if(s==null||s==='')return ''
@@ -44,7 +45,7 @@ const Studio=(()=>{
   return result
  }
  function summary(cfg,rows){
-  const groups=new Map(rows.map(r=>[r.uid,r.origin.toLowerCase().trim()]))
+  const {ids}=studioEvidence.graph(rows),groups=new Map(rows.map((r,i)=>[r.uid,ids[i]]))
   return ['a','b'].map(key=>{
    const contradict=new Set(),support=new Set()
    for(const x of cfg.ratings)if(groups.has(x.uid)){
