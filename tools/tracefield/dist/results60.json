@@ -1,0 +1,182 @@
+{
+  "ageStress": [
+    {
+      "minutes": 0,
+      "observedError": 0,
+      "wouldHold": false
+    },
+    {
+      "minutes": 15,
+      "observedError": 0.1005,
+      "wouldHold": false
+    },
+    {
+      "minutes": 30,
+      "observedError": 0.172,
+      "wouldHold": true
+    },
+    {
+      "minutes": 45,
+      "observedError": 0.224,
+      "wouldHold": true
+    },
+    {
+      "minutes": 60,
+      "observedError": 0.3,
+      "wouldHold": true
+    },
+    {
+      "minutes": 75,
+      "observedError": 0.3355,
+      "wouldHold": true
+    },
+    {
+      "minutes": 90,
+      "observedError": 0.406,
+      "wouldHold": true
+    },
+    {
+      "minutes": 105,
+      "observedError": 0.3835,
+      "wouldHold": true
+    },
+    {
+      "minutes": 120,
+      "observedError": 0.398,
+      "wouldHold": true
+    },
+    {
+      "minutes": 135,
+      "observedError": 0.424,
+      "wouldHold": true
+    },
+    {
+      "minutes": 150,
+      "observedError": 0.455,
+      "wouldHold": true
+    },
+    {
+      "minutes": 165,
+      "observedError": 0.4705,
+      "wouldHold": true
+    },
+    {
+      "minutes": 180,
+      "observedError": 0.4685,
+      "wouldHold": true
+    }
+  ],
+  "alignedGroups": 91,
+  "alwaysOpen": {
+    "coverage": 1.0,
+    "error": 0.75,
+    "n": 32
+  },
+  "errorCorrelation": {
+    "Llama-3.2-1B-Instruct-Q4_K_M / SmolLM2-135M-Instruct-Q4_K_M": null,
+    "Llama-3.2-1B-Instruct-Q4_K_M / SmolLM2-360M-Instruct-Q4_K_M": 1.0,
+    "Llama-3.2-1B-Instruct-Q4_K_M / qwen2.5-0.5b-instruct-q4_k_m": 1.0,
+    "SmolLM2-135M-Instruct-Q4_K_M / SmolLM2-360M-Instruct-Q4_K_M": null,
+    "SmolLM2-135M-Instruct-Q4_K_M / qwen2.5-0.5b-instruct-q4_k_m": null,
+    "SmolLM2-360M-Instruct-Q4_K_M / qwen2.5-0.5b-instruct-q4_k_m": 1.0
+  },
+  "imagery": {
+    "baseline": {
+      "fn": 37857,
+      "fp": 166373,
+      "iou": 0.1842709643919877,
+      "precision": 0.2170977092627101,
+      "recall": 0.5492785027145443,
+      "tp": 46135
+    },
+    "development": 4,
+    "normalized": {
+      "fn": 8947,
+      "fp": 325677,
+      "iou": 0.18318447331870363,
+      "precision": 0.18727446958240376,
+      "recall": 0.8934779502809791,
+      "tp": 75045
+    },
+    "test": 7,
+    "threshold": 15
+  },
+  "languageCounts": {
+    "ar": {
+      "closed": 1,
+      "correct": 2,
+      "n": 2,
+      "open": 1
+    },
+    "de": {
+      "abstained": 32,
+      "closed": 37,
+      "correct": 37,
+      "n": 69,
+      "open": 32
+    },
+    "en": {
+      "abstained": 24,
+      "closed": 52,
+      "correct": 72,
+      "n": 96,
+      "open": 44
+    },
+    "es": {
+      "abstained": 16,
+      "closed": 17,
+      "correct": 10,
+      "n": 26,
+      "open": 9
+    },
+    "fr": {
+      "abstained": 26,
+      "closed": 28,
+      "correct": 20,
+      "n": 46,
+      "open": 18
+    },
+    "ru": {
+      "abstained": 84,
+      "closed": 63,
+      "correct": 26,
+      "n": 110,
+      "open": 47
+    },
+    "zh": {
+      "abstained": 5,
+      "closed": 2,
+      "n": 5,
+      "open": 3
+    }
+  },
+  "meanAbsoluteCalibrationGap": 0.03309657484082282,
+  "mixedAbstention": 65,
+  "postShiftBrier": [
+    0.25040828402366866,
+    0.48360000000000003
+  ],
+  "seed": 601,
+  "voteThreshold": {
+    "1": {
+      "coverage": 1.0,
+      "error": 0.75,
+      "n": 32
+    },
+    "2": {
+      "coverage": 1.0,
+      "error": 0.75,
+      "n": 32
+    },
+    "3": {
+      "coverage": 0.75,
+      "error": 0.6666666666666666,
+      "n": 24
+    },
+    "4": {
+      "coverage": 0.0,
+      "error": null,
+      "n": 0
+    }
+  }
+}

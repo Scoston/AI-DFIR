@@ -1,5 +1,7 @@
 # TraceField 4.0 | Evidence reliability
 
+[6.0 decision review preview](study60/README.md) · [Requirement status](study60/STATUS.md) · [Live review](https://tracefield.stephencoston27.chatgpt.site/review60.html)
+
 [5.0 research preview](study50/README.md) · [Evidence review and offline copy](https://tracefield.stephencoston27.chatgpt.site/assurance.html) · [Live monitoring](https://tracefield.stephencoston27.chatgpt.site/health.html)
 
 [Scheduled collection and key setup](MONITOR.md) · [Live health and alerts](https://tracefield.stephencoston27.chatgpt.site/health.html)

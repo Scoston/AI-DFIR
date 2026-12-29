@@ -1,3 +1,4 @@
+import {timing,usable} from './timing.mjs'
 // SPDX-License-Identifier: Apache-2.0
 // Read-through cache. No visitor-supplied URL, snapshot, token or change endpoint.
 import {sources} from './sources.mjs'
@@ -22,7 +23,16 @@ export async function mirror(db,now=Date.now(),fetcher=fetch){
   try{
    const r=await fetcher(origin+'?window='+Math.floor(now/(2*minute)),{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(12000)})
    if(!r.ok)throw Error('Origin unavailable')
-   const d=verify((await r.json()).state,now)
+   let d=verify((await r.json()).state,now)
+   if(now-d.last>25*minute){
+    try{
+     const alt=await fetcher('https://api.github.com/repos/Scoston/AI-DFIR/contents/tracefield-public.json?ref=tracefield-data',{headers:{Accept:'application/vnd.github.raw+json','User-Agent':'TraceField-Mirror'},redirect:'error',signal:AbortSignal.timeout(5000)})
+     if(alt.ok){
+      const candidate=verify((await alt.json()).state,now)
+      if(candidate.last>d.last)d=candidate
+     }
+    }catch{/* expose age of verified copy */}
+   }
    if(state&&d.last<state.last)throw Error('Older snapshot')
    await db.batch([
     q("INSERT INTO tf_status VALUES ('mirror',?,?,?,0,'',?,?,'') ON CONFLICT(id) DO UPDATE SET attempt=excluded.attempt,ok=excluded.ok,due=excluded.due,total=excluded.total,sample=excluded.sample WHERE excluded.ok>=tf_status.ok",now,d.last,now+2*minute,d.feeds.length,JSON.stringify(d)),
@@ -34,7 +44,9 @@ export async function mirror(db,now=Date.now(),fetcher=fetch){
  if(!state)throw Error('Not synchronized')
  state.now=now;state.mirror=delayed?'delayed':'available'
  state.heartbeat=now-state.last>60*minute?'overdue':'current'
+ state.monitoring=timing(state.monitoring,state.last,now)
  for(const f of state.feeds){
+  f.usable=usable(state,f)
   if(f.state==='ok'&&now>f.due+45*minute)f.state='stale'
   if(Array.isArray(f.active)){
    f.active=f.active.filter(e=>e.until>now)

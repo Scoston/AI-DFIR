@@ -1,3 +1,4 @@
+import {timing,usable} from './timing.mjs'
 // SPDX-License-Identifier: Apache-2.0
 import {sources,readFeed} from './sources.mjs'
 const minute=60000
@@ -74,5 +75,7 @@ export async function overview(env,now=Date.now()){
   const meta=decode(v?.signal),active=(meta?.events||[]).filter(e=>e.until>now)
   return {active,id,name,minutes,url,state,attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:meta?active.map(e=>e.label).join(' | '):v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
  })
- return {now,last,monitoring,heartbeat:last===0?'waiting':now-last>60*minute?'overdue':'current',feeds,alerts:alarms.results}
+ const result={now,last,monitoring:timing(monitoring,last,now),heartbeat:last===0?'waiting':now-last>60*minute?'overdue':'current',feeds,alerts:alarms.results}
+ for(const f of feeds)f.usable=usable(result,f)
+ return result
 }
