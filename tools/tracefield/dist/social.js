@@ -48,7 +48,7 @@ const Social9=(()=>{
   for(const p of batch){
    const prior=latest.get(p.link)
    if(prior&&(O.version(prior)===O.version(p)||Date.parse(prior.collected)>Date.parse(p.collected)))continue
-   const item=prior?{...p,history:[...(prior.history||[]),{text:prior.text,collected:prior.collected,author:prior.author,time:prior.time}].slice(-5)}:p
+   const item=prior?{...p,truncated:!!prior.truncated||(prior.history||[]).length>=19,history:[...(prior.history||[]),{text:prior.text,collected:prior.collected,author:prior.author,time:prior.time}].slice(-19)}:p
    latest.set(p.link,item);changes.set(p.link,item)
   }
   const fresh=[...changes.values()].sort((a,b)=>Date.parse(b.collected)-Date.parse(a.collected))
