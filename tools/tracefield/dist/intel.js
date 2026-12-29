@@ -56,7 +56,9 @@ $('resetB').onclick=()=>{generation++;daily.clear();$('pricesB').value=$('status
 render()
 $('bots').innerHTML=`<div class=row><h2>Bot activity</h2><button id=demoBot class=primary>Try example traffic</button><button id=clearBot>Clear traffic</button></div>
 <p>Review your own gateway or WAF logs on this device. Agent names are claims. An automated scan, browser signature or burst of requests cannot establish AI use or malicious intent.</p>
-<article><div class=row><input type=file aria-label="Request log" id=botInput accept=".json,.jsonl"><label><input type=checkbox id=priorBot> Review queue only</label><button id=saveBot>Export summaries</button></div>
+<article><details><summary>Check crawler network ranges</summary><p>Download the operator’s current <a href="https://openai.com/gptbot.json" target=_blank rel=noreferrer>GPTBot</a> or <a href="https://openai.com/searchbot.json" target=_blank rel=noreferrer>OAI-SearchBot</a> range file. Choose it before importing a log with trusted clientIp fields. Local IPv4 range membership only. Verify file origin and date independently. IPs are omitted from summaries unless included as aliases or labels.</p>
+<label>Operator <select id=op20><option>GPTBot</option><option>OAI-SearchBot</option></select></label>
+<input type=file id=prefix20 accept=".json" aria-label="Operator prefixes"></details><div class=row><input type=file aria-label="Request log"  id=botInput accept=".json,.jsonl"><label><input type=checkbox id=priorBot> Review queue only</label><button id=saveBot>Export summaries</button></div>
 <p>JSON array or JSONL · source alias, time with zone, numeric status. Optional agent, path, provider label and defensive alert. Remove secrets and personal identifiers first. Up to 25,000 rows and 8 MB.</p>
 <p role=status id=botStatus></p><div id=botList class=scrollBox></div></article>
 <div class=skygrid><article><h2>AI-assisted campaigns</h2><p>ARTEX is a framework. GTG-1002 is a reported campaign actor. Compare approved incident reports with your own security alerts, access records and endpoint evidence. Never attribute a tool from timing or a single header.</p><p id=attackLinks></p></article>
@@ -70,23 +72,28 @@ function draw(){
  $('botStatus').textContent=origin+' · '+subset.length+(subset.length===1?' group · ':' groups · ')+groups.filter(g=>g.priority).length+' for review · first 200 shown'
  for(const g of subset.slice(0,200)){
   const el=node('details','')
-  el.append(node('summary',(g.priority?'Review':'Observed')+' · '+g.source+' · '+g.claim+' (claim) · '+g.count+(g.count===1?' request':' requests')),node('p',g.first+' → '+g.last),node('p',g.peak+' peak/min · '+g.paths+' route keys · '+g.denied+' denied · '+g.limited+' limited'),node('p','Reported provider labels · '+(g.labels.join(', ')||'none')+' · Alerts · '+(g.alerts.join(', ')||'none')))
+  el.append(node('summary',(g.priority?'Review':'Observed')+' · '+g.source+' · '+g.claim+' (claim) · '+g.count+(g.count===1?' request':' requests')),node('p',g.first+' → '+g.last),node('p',g.peak+' peak/min · '+g.paths+' route keys · '+g.denied+' denied · '+g.limited+' limited'),node('p',g.verification.join(' · ')||'Network unverified'),node('p','Reported provider labels · '+(g.labels.join(', ')||'none')+' · Alerts · '+(g.alerts.join(', ')||'none')))
   list.append(el)
  }
  $('saveBot').disabled=!subset.length
 }
 $('priorBot').onchange=draw
 $('saveBot').onclick=()=>saveJSON('traffic-review.json',{origin,groups:groups.filter(g=>!$('priorBot').checked||g.priority)})
-$('clearBot').onclick=()=>{epoch++;groups=[];origin='No traffic';$('botInput').value='';$('priorBot').checked=false;draw()}
+$('clearBot').onclick=()=>{epoch++;$('prefix20').value='';groups=[];origin='No traffic';$('botInput').value='';$('priorBot').checked=false;draw()}
 $('demoBot').onclick=()=>{
  $('clearBot').onclick();origin='Synthetic traffic'
  groups=Watch.review(Array.from({length:14},(_,i)=>({source:'sample-'+Math.min(i,4),time:new Date(Date.UTC(2026,1,1,0,0,i)).toISOString(),agent:['GPTBot','CensysInspect','Shodan','ClaudeBot'][i]||'unknown',status:i<4?200:403,path:'/example',alert:i===4?'Gateway policy alert':''})));draw()
 }
+$('op20').onchange=$('prefix20').onchange=()=>{epoch++;groups=[];origin='Reimport log to check';$('botInput').value='';draw()}
 $('botInput').onchange=async()=>{
  const rev=++epoch
  try{const f=$('botInput').files[0];if(!f||f.size>8000000)throw Error('Use a file up to 8 MB.')
  const raw=(await f.text()).trim();if(rev!==epoch)return
- groups=Watch.review(raw.startsWith('[')?JSON.parse(raw):raw.split(/\r?\n/).map(s=>JSON.parse(s)));origin='Imported · attribution unverified';draw()}
+ const ranges=$('prefix20').files[0]
+ if(ranges?.size>1000000)throw Error('Range file exceeds 1 MB.')
+ const check=ranges?Watch.prefixCheck(JSON.parse(await ranges.text())):null
+ if(rev!==epoch)return
+ groups=Watch.review(raw.startsWith('[')?JSON.parse(raw):raw.split(/\r?\n/).map(s=>JSON.parse(s)),check,$('op20').value);origin='Imported · attribution unverified';draw()}
  catch(e){if(rev===epoch){groups=[];origin=e instanceof SyntaxError?'Invalid JSON':e.message;draw()}}
 }
 window.resetIntel=()=>{$('filterB').value=$('sector').value='';$('anchorB').value='incident';$('resetB').onclick();$('clearBot').onclick()}
