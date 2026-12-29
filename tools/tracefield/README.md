@@ -1,6 +1,12 @@
-# TraceField | OSINT review workbench v1.0
+# TraceField | OSINT review workbench v1.1
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v1.1 | Breach disclosures, bot activity and evidence recovery
+
+[Release guide and regression results](V11.md) · [Breach data with SEC sources](dist/register.js)
+
+Open Breach register to compare exposure and prices by sector, Bot activity for local defensive log review, or Source review to replay the session archive. The replay regression recovered 975 of 975 synthetic observations. The wider review queue flagged 184 of 200 repeats and 79 of 200 independent pairs. Analyst review remains essential. See the guide for encrypted cold recovery, paired examiner scoring and the remaining external validation work.
 
 ## v1.0 | Evidence replay, vessel tracks and face comparison
 
