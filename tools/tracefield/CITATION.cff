@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite this study with its version and Git commit."
+title: "TraceField 1.0 — Can a reviewer reconstruct the evidence?"
+version: "1.0.0"
+date-released: 2026-12-28
+authors:
+  - family-names: Coston
+    given-names: Stephen
+url: "https://github.com/Scoston/AI-DFIR/tree/feature/tracefield/tools/tracefield"
