@@ -74,7 +74,7 @@ Each request checks only the latest page. Bursts, outages and deleted items can 
 {"posts":[{"type":"Training","author":"Harbor desk","kind":"Post","link":"https://example.invalid/notice","time":"2026-06-14T15:00:00Z","collected":"2026-06-14T15:01:00Z","text":"The training port is closed until noon.","language":"en"}]}
 ```
 
-Accepted types include Training, Bluesky, Mastodon, X, Facebook, Instagram, TikTok and Other. Use Post, Image, Video or Live listing for kind. Specify publication and observation timestamps with time zones. Keep original URLs free of credentials. This import accepts source fields only. The browser retains 200 links with up to five earlier observations per link. Preserve original files separately. The count export omits post text, names and URLs. Check small counts for disclosure risk.
+Accepted types include Training, Bluesky, Mastodon, X, Facebook, Instagram, TikTok and Other. Use Post, Image, Video or Live listing for kind. Specify publication and observation timestamps with time zones. Keep original URLs free of credentials. This import accepts source fields only. The browser retains 200 links with up to 19 earlier observations per link. Preserve original files separately. The count export omits post text, names and URLs. Check small counts for disclosure risk.
 
 ## Imagery, radio and language
 
