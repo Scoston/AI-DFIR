@@ -77,6 +77,11 @@ const Reliability40=(()=>{
   const selected=scope.index.map(i=>rows[i]),g=graph(selected),coverage=screen(selected,g.ids)
   const gaps=scope.index.flatMap(i=>check(rows[i],f,now).map(t=>t+' E'+(i+1)))
   for(const bucket of [...coverage.signals,...coverage.references])bucket.records=bucket.records.map(n=>scope.index[n-1]+1)
+  if(f.entities){
+   const registry=(typeof module==='undefined'?Review40:require('./review40')).registry(f.entities)
+   if(!f.targetId||registry(f.target,f.region).id!==f.targetId)gaps.push('Ambiguous target registry entry')
+   for(const i of scope.index)if(registry(rows[i].text||rows[i].title,rows[i].region||f.region).id!==f.targetId)gaps.push('Resolve entity E'+(i+1))
+  }
   if(coverage.signals.length)gaps.push('Resolve cross-family dependencies')
   if(f.handling&&!['case','restricted'].includes(f.handling))gaps.push('Unsupported handling label')
   if(!validDate(f.deadline+'Z'))gaps.push('Invalid UTC deadline')

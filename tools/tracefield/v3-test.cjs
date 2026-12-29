@@ -36,7 +36,7 @@ async function exercise(){
  a(check(journal,anchor,pair.publicKey,sig))
  a.throws(()=>check(journal,anchor,pair.publicKey,'AA'))
  a.throws(()=>check(journal,'0'.repeat(64),pair.publicKey,sig))
- const users=['editor','editor','reader','editor','auditor'].map((role,i)=>({role,name:'u'+i,token:crypto.randomUUID().replaceAll('-',''),caseId:i===3?2:1}))
+ const users=['editor','editor','reader','editor','auditor','editor'].map((role,i)=>({role,name:'u'+i,token:crypto.randomUUID().replaceAll('-',''),caseId:i===3?2:1}))
  const {app,db}=await require('./team.cjs')(users,'memory://',0)
  try{
   const request=(i,body,path='')=>fetch('http://127.0.0.1:'+app.address().port+'/team/decisions'+path,{method:body?'POST':'GET',headers:{authorization:'Bearer '+users[i].token},body:body?JSON.stringify(body):undefined})
@@ -64,9 +64,12 @@ async function exercise(){
   a.equal((await request(1,{...vote,anchor:b})).status,409)
   a.equal((await request(1,{...vote,anchor:b,verdict:'dissent'})).status,200)
   a.equal((await (await request(1,null,'?anchor='+b)).json())[0].verdict,'dissent')
-  $('m_confidence').value='high';$('m_handling').value='restricted';await $('lock20').onclick()
+  $('m_confidence').value='high';$('m_handling').value='restricted';$('m_peerId').value='u1';await $('lock20').onclick()
   const restricted={history:window.snapshot30().history},h=restricted.history.at(-1).digest
   a.equal((await request(0,{journal:restricted,anchor:h})).status,200)
+  a.deepEqual(await (await request(5,null,'?anchor='+h)).json(),[])
+  a.equal((await request(5,{...first,anchor:h})).status,409)
+  a(!(await (await request(5)).json()).some(r=>r.anchor===h))
   a.equal((await request(1,{...first,anchor:h})).status,200)
   a.equal((await request(1,{...vote,anchor:h})).status,200)
   a.equal((await (await request(2)).json()).length,1)

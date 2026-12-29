@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this version for v4 code. The related DOI applies to the earlier v3 study only."
+message: "Cite this version for v4 code. The preferred citation covers the archived v4 study. Later extensions are separate."
 title: "TraceField 4.0 — Evidence reliability workbench"
 version: "4.0"
 date-released: 2026-12-29
@@ -8,6 +8,17 @@ authors:
   - family-names: Coston
     given-names: Stephen
 url: "https://github.com/Scoston/AI-DFIR/tree/feature/tracefield/tools/tracefield"
+preferred-citation:
+  type: report
+  title: "TraceField 4.0 — When apparent corroboration fails: Six synthetic studies of evidence reliability"
+  authors:
+    - family-names: Coston
+      given-names: Stephen
+  year: 2026
+  version: "4.0"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25760468"
 references:
   - type: report
     title: "TraceField 3.0 — Evidence dependence and decision sensitivity in 2,000 paired synthetic runs"

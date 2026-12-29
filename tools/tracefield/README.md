@@ -1,5 +1,7 @@
 # TraceField 4.0 | Evidence reliability
 
+[TraceField 4.0 study · 10.5281/zenodo.25760468](https://doi.org/10.5281/zenodo.25760468) · [Post-publication work and tests](extension40/README.md)
+
 [30-item implementation audit](V4.md) · [Six synthetic studies and two human protocols](study40/REPORT.md) · [Try Reliability](https://tracefield.stephencoston27.chatgpt.site)
 
 Start with the Reliability tab. Review the controlled-language restrictions before entering evidence. Probability scenarios are exploratory. Human outcomes, independent replication, live provider comparisons and production integration remain unverified. Earlier release notes follow.
