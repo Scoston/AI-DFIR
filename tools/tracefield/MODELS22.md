@@ -57,3 +57,18 @@ Each file contains the exact packet digest, nonempty model, version and settings
 ~~~
 
 Do not use participant data. The scorer checks structure and digests but cannot attest who ran the models.
+
+## Local automation
+
+llm22.py collects the public benchmark only from an already running localhost server supporting OpenAI-compatible chat completions. It does not install weights, manage credentials or call cloud providers. Use a server configured for local inference with no external forwarding. Pin two or more loaded models by their exact IDs and record the corresponding version or artifact digest. Example configuration shape for models.json follows.
+
+~~~json
+[{"model":"first-local-id","version":"first-pinned-version"},{"model":"second-local-id","version":"second-pinned-version"}]
+~~~
+
+~~~sh
+python llm22.py models.json "$HOME/tf-model-run" --port 1234
+python compare22.py score "$HOME/tf-model-run/model-0.json" "$HOME/tf-model-run/model-1.json"
+~~~
+
+The collector rotates order by case, starts a fresh two-message request, logs attempts and rejects model ID changes, refusals, truncation and malformed labels. The server must return the requested model ID and finish_reason stop. Keep the run plan, raw log and coverage report. Verify version pins independently because an ID does not establish model identity. Inspect failures and disclose all coverage before reporting accuracy. Do not discard incomplete models silently. The software test uses two scripted response fixtures and no model weights.
