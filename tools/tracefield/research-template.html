@@ -7,11 +7,21 @@
 @media(max-width:790px){.hero,.grid{grid-template-columns:1fr}nav b{width:100%}nav{gap:10px 15px}.box{padding:14px}th,td{padding:8px 5px}section{padding:30px 0}label{max-width:100%}.hero .graph{padding:14px}}
 @media print{nav,button{display:none}.hero{background:white;color:black}.hero p,.hero .tag,.hero a{color:black}.hero .graph{display:none}.grid,.hero{display:block}section{break-inside:avoid}a{color:black}}
 </style></head><body>
-<header><nav><b>Trace<span>Field</span> / Research</b><a href="#models">Models</a><a href="#record">Findings</a><a href="#methods">Methods</a><a href="#modules">Modules</a><a href="#study">Study kit</a><a href="WORK/">Workbench ↗</a></nav></header>
+<header><nav><b>Trace<span>Field</span> / Research</b><a href="#pilot">LLM pilot</a><a href="#models">Classifiers</a><a href="#record">Findings</a><a href="#methods">Methods</a><a href="#modules">Modules</a><a href="#study">Study kit</a><a href="WORK/">Workbench ↗</a></nav></header>
 <main>
-<div class="hero"><div><div class="tag">Research notes / 28 Dec 2026</div><h1>Which report was current?</h1><p>Older versions of a report can change a model’s decision. We tested four classifiers before and after TraceField reconstructed the evidence available at noon.</p><a href="#models">Explore the comparison ↓</a></div>
-<div class="graph"><div class="tag">Random forest · 240 revision cases</div><div class="row">Before replay <span class="big">151</span></div><div class="bar"><i style="width:62.9167%"></i></div><div class="row">After replay <span class="big">240</span></div><div class="bar"><i style="width:100%"></i></div><p>Correct classifications on the same synthetic cases. The model weights stayed fixed.</p><small>Software experiment · 0 participants</small></div></div>
-<section id="models"><div class="tag">01 / Interactive results</div><h2>When do models overstate the evidence?</h2>
+<div class="hero"><div><div class="tag">TraceField / Browser pilot · 28 Dec 2026 ET</div><h1>When reports disagree</h1><p>Four language-model interfaces received the same 24 fictional cases. Three returned complete labels on the first turn. One returned code.</p><a href="#pilot">Inspect each decision ↓</a></div>
+<div class="graph"><div class="tag">First response · Correct / valid labels</div><div class="row">GPT-6 Luna <span class="big">22/24</span></div><div class="row">Claude Haiku 5.5 <span class="big">24/24</span></div><div class="row">Gemini · Helium <span class="big">24/24</span></div><div class="row">Llama 4 Maverick <strong>No labels</strong></div><p>One batch per interface. Accuracy is undefined when no labels are returned.</p><small>Exploratory · No human analysts</small></div></div>
+<section id="pilot"><div class="tag">New / Language models</div><h2>Inspect the evidence behind each answer</h2>
+<p>At noon UTC, keep only reports already collected, entered and in effect. Retain the latest eligible collection per ID, including ties. Disagreement means conflict. Otherwise require two distinct origins to declare open or closed.</p>
+<div class="row"><label>Evidence case<select id="case23"></select></label><button id="next23">Next case</button><a href="https://doi.org/10.5281/zenodo.25737430">Pilot DOI ↗</a></div>
+<div aria-live="polite"><div class="table"><table><thead><tr><th>ID</th><th>Origin</th><th>Status</th><th>Collected</th><th>Entered</th><th>Start</th><th>End</th><th>At noon</th></tr></thead><tbody id="reports23"></tbody></table></div>
+<div class="grid"><div class="box"><div class="tag">Reference decision</div><h3 id="key23"></h3><p id="reason23"></p><p class="note">Hours are UTC on May 12, 2026. The end hour is exclusive. Gray rows were excluded.</p></div>
+<div class="box"><h3>First-turn responses</h3><table><tbody id="answers23"></tbody></table><p id="recovery23" class="note"></p></div></div></div>
+<details open><summary>Why the follow-up is scored separately</summary><p>Llama 4 Maverick returned an explanation and code without a classification list. An additional format request produced 6 correct answers out of 24. That second turn used different conditions. No generated code was executed.</p></details>
+<details><summary>What the results can tell us</summary><p>We used Duck.ai for GPT and Claude, Google Gemini in Helium mode and Llama.Online for Maverick. Labels identify interfaces, not independently attested checkpoints. Cases shared a conversation per interface and the same fixed order. These are 24 public synthetic cases, not 480 independent trials. The pilot cannot establish vendor rankings, field reliability or human performance.</p></details>
+<div class="row"><a href="GH/study23/README.md">Pilot report ↗</a><a href="GH/study23/prompt.txt">Exact prompt ↗</a><a href="GH/study23/responses.csv">Response table ↗</a><a href="GH/study23/score.py">Reproduce scores ↗</a></div>
+</section>
+<section id="models"><div class="tag">01 / Earlier classifier results</div><h2>When do models overstate the evidence?</h2>
 <p>Choose a case set and evidence treatment. A definite call means the model chose open or closed when the reference required conflict or insufficient evidence.</p>
 <div class="row"><label>Case set<select id="bank"><option value="revisions">Added revisions</option><option value="base">Base cases</option></select></label>
 <label>Evidence treatment<select id="pass"><option value="raw">Before replay</option><option value="clean">After replay</option></select></label>
@@ -19,7 +29,7 @@
 <div class="table"><table><thead><tr><th>Method</th><th>Correct</th><th>Accuracy</th><th>Macro F1</th><th>Unsupported definite calls</th></tr></thead><tbody id="results"></tbody></table></div>
 <div class="grid"><div class="box"><h3 id="title"></h3><p class="note">Rows show the reference. Columns show predictions. Green marks agreement and orange marks errors.</p><div class="table"><table id="matrix"></table></div></div>
 <div class="box" aria-live="polite"><div class="tag">Paired comparison</div><h3 id="change"></h3><p id="effect"></p><p>On revision cases before replay, the decision tree made 23 unsupported calls and the random forest made 42. The forest got eight more cases correct overall.</p><p class="note">The rule implements the reference policy. The classifiers learn from compressed counts. This comparison does not establish field performance.</p></div></div>
-<p class="note">Every row uses the same 240 cases within the chosen bank. Macro F1 averages the four class F1 scores equally. The deterministic rule always uses replay. No language-model or human trials are included.</p>
+<p class="note">Every row uses the same 240 cases within the chosen bank. Macro F1 averages the four class F1 scores equally. The deterministic rule always uses replay. This classifier table excludes language models and human participants.</p>
 <div class="row"><a href="GH/MODELS22.md">Experiment report ↗</a><a href="scores.json" download>Download scores</a><a href="GH/compare22.py">Scoring code ↗</a></div></section>
 <section id="record"><div class="tag">02 / Evidence record</div><h2>What each experiment established</h2>
 <div class="entry"><h3>1.0 · A shared omission can look like agreement</h3><p>Two implementations agreed on 975 queries, yet both missed 45 older observations. On 400 source pairs, the common-URL check scored 294 correct and logistic regression scored 318. The classifier missed 61 of 200 repeats and flagged 21 of 200 independent pairs. Correcting 27 calls cost three new errors. Median batch compute times were 1.09 and 47.17 microseconds, respectively.</p><p>Five saved translations preserved 15 of 15 selected facts from one incident. No bilingual panel or analyst speed study was conducted.</p><a href="https://doi.org/10.5281/zenodo.25734549">Published study ↗</a> · <a href="GH/STUDY.md">Five questions and methods</a></div>
@@ -32,7 +42,7 @@
 <div><h3>Experimental boundaries</h3><p>Four classifiers shared 512 training examples. The two 240-case banks exclude exact duplicate report sets. They reuse templates. The second bank has a different mix of cases.</p><p>We added the replay comparison after seeing the raw results. Replay changes the total row count as well as the versions available to the model. Independent field validation remains open.</p></div></div>
 <a href="GH/METHODS20.md">Research references ↗</a> · <a href="GH/VERIFY22.md">Verification log ↗</a> · <a href="GH/model-bank.cjs">Case generator ↗</a> · <a href="GH/MODELS22.md">Model parameters and reproduction ↗</a>
 </section>
-<section id="modules"><div class="tag">04 / Software map</div><h2>Explore the modules</h2><p>Open each group to see the code and its scope. Only the evidence and study components contributed to the model scores above.</p>
+<section id="modules"><div class="tag">04 / Software map</div><h2>Explore the modules</h2><p>Open each group to see the code and its scope. The evidence and study modules produced the classifier benchmark. The browser pilot uses its own scoring script.</p>
 MODULES
 </section>
 <section id="study"><div class="tag">05 / Study materials · Enrollment closed</div><h2>From rehearsal to analyst study</h2>
@@ -60,4 +70,20 @@ function render(){
  el('effect').textContent=a?'Replay changed correct answers from '+r.correct+' to '+a.correct+' of 240. Unsupported definite calls went from '+r.unsafe+' to '+a.unsafe+'.':'The rule already replays the evidence. There is no separate raw pass for this row.'
 }
 document.querySelectorAll('select').forEach(e=>e.onchange=render);render()
+const pilot=PILOTJSON
+const options23=el('case23')
+for(const c of pilot)options23.add(new Option(c.id,c.id))
+options23.value='R006'
+function draw23(){
+ const c=pilot[options23.selectedIndex]
+ const kept=c.rows.filter(r=>r.at(-1)==='Retained')
+ el('reports23').innerHTML=c.rows.map(r=>'<tr style="color:'+(r.at(-1)==='Retained'?'#07584f':'#5a696b')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+ el('key23').textContent=c.id+' · '+c.key
+ el('reason23').textContent=kept.length===0?'No reports qualify at noon.':kept.map(r=>r[1]+' reports '+r[2]+' at '+r[3]+':00.').join(' ')+(c.key==='conflict'?' The retained reports disagree.':c.key==='insufficient'?' Only one distinct origin remains.':' At least two distinct origins agree.')
+ el('answers23').innerHTML=Object.entries(c.first).map(([name,v])=>'<tr><th scope="row">'+name+'</th><td class="'+(v===null?'':v===c.key?'diag':'err')+'">'+(v===null?'No labels':v+(v===c.key?' · match':' · error'))+'</td></tr>').join('')
+ el('recovery23').textContent='Separate Llama follow-up · '+c.recovery+(c.recovery===c.key?' · match':' · error')
+}
+options23.onchange=draw23
+el('next23').onclick=()=>{options23.selectedIndex=(options23.selectedIndex+1)%pilot.length;draw23()}
+draw23()
 </script></body></html>
