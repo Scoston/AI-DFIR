@@ -30,6 +30,20 @@ const Lab30=(()=>{
    return {group,n:a.length,...(a.length>=40?Q.monitor(a):{alert:null})}
   })
  }
+ function dependencyReview(items,ids){
+  const ledger=typeof module==='undefined'?Ledger:require('./ledger')
+  const signals=[],limit=5000
+  let pairs=0
+  for(let i=0;i<items.length;i++)for(let j=0;j<i;j++){
+   if(ids[i]===ids[j])continue
+   if(pairs===limit)return {pairs,truncated:true,signals}
+   pairs++
+   const pair=[j,i].map(k=>({text:String(items[k].text||items[k].title||''),english:String(items[k].english||''),link:'record-'+k}))
+   const r=ledger.compare(...pair)
+   if(r.signals.length)signals.push({records:[j+1,i+1],signals:r.signals})
+  }
+  return {pairs,truncated:false,signals}
+ }
  function analyze({items,inputs,cal=[],source='Scenario',calOrigin='',hypotheses,exclude=[],reconcile=[],location,cost,replace=[]}){
   need(items.length&&items.length<=500&&hypotheses.length>=2&&hypotheses.length<=8,'Use 1–500 records and 2–8 competing values')
   const g=Q.matrix(items),s=D.scoped(items,inputs),ids=[...new Set(g.ids)]
@@ -65,15 +79,15 @@ const Lab30=(()=>{
    }
    if(cursor<target.end)uncovered.push([cursor,target.end])
   }
-  return {baseline:outcome(items),scenario,dispositions,ach,missing:s.missing,uncoveredMs:uncovered,clock:target?.type,edges,connections:g.links,issues:g.issues,media,removal,imagery:location&&geo(location),loss:cost&&costs(cost),monitor:drift(cal)}
+  return {dependencyReview:dependencyReview(items,g.ids),baseline:outcome(items),scenario,dispositions,ach,missing:s.missing,uncoveredMs:uncovered,clock:target?.type,edges,connections:g.links,issues:g.issues,media,removal,imagery:location&&geo(location),loss:cost&&costs(cost),monitor:drift(cal)}
  }
- return {geo,costs,drift,analyze}
+ return {geo,costs,drift,analyze,dependencyReview}
 })()
 if(typeof module!=='undefined')module.exports=Lab30
 else (()=>{
  const section=document.createElement('article')
- section.innerHTML=`<div class=row><h2>Decision stress test · 3.0</h2><a class=mint href="./research/index.html#v3">Study results ↗</a></div>
- <p>Compare competing values, remove source families and inspect reported time gaps. Edits here only change the scenario. Use one-based record numbers and zero-based issue indices. Imagery links send dates and bounds to NASA when opened.</p>
+ section.innerHTML=`<div class=row><h2>Decision stress test · 3.0</h2><a class=mint href="./research/index.html#v3">Study results ↗</a><a class=mint href="https://doi.org/10.5281/zenodo.25738164" target=_blank rel=noreferrer>DOI 10.5281/zenodo.25738164 ↗</a></div>
+ <p>Compare competing values, remove source families and inspect time gaps. Cross-family checks flag possible copying for review. No signal establishes independence. Edits here only change the scenario. Use one-based record numbers and zero-based issue indices. Imagery links send dates and bounds to NASA when opened.</p>
  <div class=row><button id=example30>Load scenario</button><button id=current30>Copy assessment</button><button class=primary id=run30>Compare scenarios</button><button id=save30 disabled>Export analysis</button></div>
  <div class=skygrid><label>Scenario JSON<textarea id=input30 rows=15 style="width:100%"></textarea></label><div><p id=summary30 role=status></p><div id=maps30></div><pre style="white-space:pre-wrap;overflow:auto;max-height:390px" id=output30></pre></div></div>`
  $('lab20').prepend(section)
@@ -87,7 +101,7 @@ else (()=>{
   reset()
   try{
    const input=JSON.parse($('input30').value),r=Lab30.analyze(input)
-   $('summary30').textContent=r.baseline.decision+' → '+r.scenario.decision+' · '+r.issues.length+' conflict(s) · '+r.uncoveredMs.length+' time gap(s)'
+   $('summary30').textContent=r.baseline.decision+' → '+r.scenario.decision+' · '+r.issues.length+' conflict(s) · '+r.uncoveredMs.length+' time gap(s) · '+r.dependencyReview.signals.length+' possible cross-family links'+(r.dependencyReview.truncated?' (partial, first 5,000 pairs)':'')
    for(const u of r.imagery?.links||[]){const a=document.createElement('a');a.href=u;a.textContent='Worldview '+new URL(u).searchParams.get('t')+' ↗ ';a.target='_blank';a.rel='noreferrer';$('maps30').append(a)}
    $('output30').textContent=JSON.stringify(r,null,2).slice(0,50000)
    report={input,result:r};$('save30').disabled=false
