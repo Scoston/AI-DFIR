@@ -79,7 +79,7 @@
    const el=document.createElement('p')
    el.textContent=[p.collected,p.type,p.author,linked.has(p)?'Shared reference':'',translated.has(p)?'Matching English':'',p.text].filter(Boolean).join(' · ');box.append(el)
   }
-  $('counts11').textContent=list.length+(list.length===1?' observation · ':' observations · ')+shared.length+' shared links · '+parallel.length+' cross-language matches'
+  $('counts11').textContent=list.length+(list.length===1?' observation · ':' observations · ')+shared.length+' shared links · '+parallel.length+' cross-language matches · retained observations only'+(window.inbox11().some(p=>p.truncated)?' · earlier revisions discarded':'')
   return {cutoff:at?at+'Z':'latest',observations:list.length,sharedLinks:shared.length,crossLanguageGroups:parallel.length,training:list.some(p=>p.type==='Training'),scope:'Retained observations only. Unverified.'}
  }
  window.timeline11=timeline
