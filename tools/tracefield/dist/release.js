@@ -1,7 +1,7 @@
 'use strict'
 ;(()=>{
-const report='https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/STUDY.md'
-$('ships1').innerHTML=`<div class=row><h2>Ship tracking</h2><small class="mint push" id=origin1></small></div>
+const report='https://doi.org/10.5281/zenodo.25734549'
+$('ships1').innerHTML=`<div class=row><h2>Ship tracking</h2><a href="https://doi.org/10.5281/zenodo.25734549" target=_blank rel=noreferrer>Study DOI</a><small class="mint push" id=origin1></small></div>
 <p>Replay reported AIS positions. Select a NOAA CSV, an AIS JSON array, or a snapshot from the <a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/V1.md" target=_blank rel=noreferrer>local AISStream collector</a>. Positions are historical. Vessel identifiers and location reports can be incorrect.</p>
 <div class=row><input type=file id=ais1 aria-label="Import AIS positions" accept=".json,.jsonl,.csv"><button id=example1>Training voyage</button><button id=clearShip1>Clear tracks</button></div><p role=status id=msg1></p>
 <div class=skygrid id=deck1 hidden><article><canvas aria-label="Vessel track in nautical miles" width=740 height=400 id=sea1 style="width:100%;height:auto;max-height:none"></canvas>
@@ -86,7 +86,7 @@ $('faces1').innerHTML=`<h2>Face comparison</h2>
 <label><input type=checkbox id=permission1> I have permission to compare these images.</label>
 <div class=row><button id=analyze1 class=primary>Compare faces</button><button id=erase1>Clear photos</button><button id=check1>Check model availability</button></div>
 <p id=faceStatus1 role=status></p><p>Local computation · no photo upload, persistent gallery or saved face template. Same-site model files download on demand. Lower Euclidean distance indicates more similar descriptors. Lighting, pose, age, image quality and model bias can affect results. No match threshold has been validated for this tool.</p>
-<p><a target=_blank rel=noreferrer href="${report}">Research and validation limits</a></p>`
+<p><a target=_blank rel=noreferrer href="${report}">Published validation study · DOI 10.5281/zenodo.25734549</a></p>`
 let engine,epoch=0
 async function init(){
  if(!engine)engine=(async()=>{
