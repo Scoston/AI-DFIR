@@ -1,0 +1,45 @@
+name: TraceField collection
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tracefield-collect.yml']
+permissions:
+  id-token: write
+concurrency:
+  group: tracefield-production-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'Scoston/AI-DFIR' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request fixed provider checks and verify stored heartbeat
+        shell: python
+        run: |
+          import json, os, time, urllib.parse, urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args):
+                  return None
+          client=urllib.request.build_opener(NoRedirect)
+          base='https://tracefield.stephencoston27.chatgpt.site/api/'
+          endpoint=base+'collect'
+          url=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote(endpoint,safe='')
+          def get(url, token=None, write=False):
+              headers={'Authorization':'Bearer '+token} if token else {}
+              req=urllib.request.Request(url,headers=headers,method='POST' if write else 'GET',data=b'' if write else None)
+              with client.open(req,timeout=120) as r:
+                  return json.load(r)
+          jwt=get(url,os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN'])['value']
+          result=get(endpoint,jwt,True)
+          print('Collection',result['status'],result['updated'])
+          state=get(base+'health')
+          if not state['last'] or abs(time.time()*1000-state['last'])>600000:
+              raise RuntimeError('Missing persisted heartbeat')
+          for f in state['feeds']:
+              print(f['id'],f['state'],f['reason'],f['total'])
+              if f['state']!='ok':
+                  print('::warning::'+f['id']+' requires review')
