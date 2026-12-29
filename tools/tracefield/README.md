@@ -1,6 +1,12 @@
-# TraceField | OSINT review workbench v0.11
+# TraceField | OSINT review workbench v1.0
 
 [Open the hosted workbench](https://tracefield.stephencoston27.chatgpt.site)
+
+## v1.0 | Evidence replay, vessel tracks and face comparison
+
+[Setup and usage](V1.md) · [Five-question study](STUDY.md) · [Citation](CITATION.cff)
+
+Run `npm ci` and `npm run models` before serving dist. Public sessions support AIS voyage replay and local one-to-one photo comparison. The optional live AIS collector runs separately. Historical review now retains 20 versions per inbox link. The study measures technical behavior. Independent human validation remains open.
 
 ## v0.11 Source review
 
