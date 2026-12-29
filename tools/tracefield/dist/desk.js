@@ -59,7 +59,7 @@ function hypotheses(c){
  const tally=S.summary(c,shown)
  const saved=c.ratings.find(x=>x.uid===r?.uid)
  $('deskGrid').innerHTML=card('Competing explanations',input('ideaA','Hypothesis A',c.ideas[0])+input('ideaB','Hypothesis B',c.ideas[1])+btn('keepIdeas','Save hypotheses')+
- '<p>Contradicting / consistent origin labels, counted once per column. A label can appear on both sides.</p>'+tally.map((v,i)=>line((i?'B':'A')+' · '+v.against+' against / '+v.consistent+' consistent · '+v.conflict+' mixed')).join('')+
+ '<p>Potential dependency families, counted once per column. Shared URLs, origins, hashes or wording can group distinct accounts. A family can appear on both sides.</p>'+tally.map((v,i)=>line((i?'B':'A')+' · '+v.against+' against / '+v.consistent+' consistent · '+v.conflict+' mixed')).join('')+
  '<div class=scrollBox>'+c.ratings.filter(x=>shown.some(v=>v.uid===x.uid)).map(x=>line(esc(rows.find(v=>v.uid===x.uid).title+' · '+x.a+' / '+x.b+' · '+x.why))).join('')+'</div>')+
  card('Assess one report',r?select('chooseReport','Evidence',shown.map(v=>[v.uid,v.title]),r.uid)+'<p>'+esc(r.origin+' · '+r.note)+'</p><div class=row>'+select('markA','Against A',S.marks,saved?.a)+select('markB','Against B',S.marks,saved?.b)+'</div>'+input('whyMark','Reason or falsifying observation',saved?.why)+btn('rateEvidence','Save assessment')+'<h2>Local model suggestions</h2><p>TF-IDF nearest neighbors over titles and notes. Similarity measures vocabulary overlap. Inspect the shared words and source before adding a proposed link.</p><div id=relatedDesk></div>':'No reports in scope.')
  on('keepIdeas',()=>{
