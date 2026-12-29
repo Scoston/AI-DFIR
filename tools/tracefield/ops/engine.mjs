@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: Apache-2.0
+import {sources,readFeed} from './sources.mjs'
+const minute=60000
+export async function collect(env,now=Date.now(),fetcher=fetch){
+ const db=env.DB,q=(sql,...args)=>db.prepare(sql).bind(...args)
+ const lease=await q("INSERT INTO tf_pulse VALUES ('main',?,0) ON CONFLICT(id) DO UPDATE SET started=excluded.started WHERE tf_pulse.started<=?",now,now-5*minute).run()
+ if(!lease.meta.changes)return {status:'recent',updated:0}
+ const previous=new Map((await db.prepare('SELECT * FROM tf_status').all()).results.map(x=>[x.id,x]))
+ const pending=sources(now,env).filter(f=>!previous.has(f.id)||previous.get(f.id).due<=now)
+ const writes=[],updates=[]
+ const history=(id,total,msg,flag)=>writes.push(q('INSERT INTO tf_history(source,stamp,total,message,alert) VALUES (?,?,?,?,?)',id,now,total,msg,flag))
+ async function step(f){
+  const old=previous.get(f.id)||{fails:0,total:0,ok:0,sample:'[]',signal:''}
+  let {sample,total,signal,ok}=old,reason='',fails=0,delay=f.minutes*minute
+  try{
+   const data=await readFeed(f,fetcher)
+   total=data.total;sample=JSON.stringify(data.sample);ok=now
+   if(old.fails)history(f.id,total,'Recovered after '+old.fails+' failed poll(s)',1)
+   signal=data.signal
+   if(f.id.startsWith('sec')&&old.ok&&data.sample[0]&&JSON.parse(old.sample)[0]!==data.sample[0])history(f.id,total,'Filing changed · '+data.sample[0],1)
+   if(signal!==old.signal)history(f.id,total,signal||'Event threshold cleared',1)
+  }catch(e){
+   reason=/^(HTTP [1-5]\d\d|schema|outdated)$/.test(e.message)?e.message:e.name==='TimeoutError'?'timeout':e.name==='SyntaxError'?'format':'connection'
+   fails=old.fails+1
+   delay=Math.max(delay,Math.min(360,15*2**Math.min(5,fails-1))*minute,e.retry||0)
+   if(reason==='HTTP 429')delay=Math.max(delay,60*minute)
+   if(fails===1||reason!==old.reason)history(f.id,total,'Fetch failed · '+reason,1)
+  }
+  const due=now+delay-(fails?0:2*minute)
+  writes.push(q('INSERT OR REPLACE INTO tf_status (id,attempt,ok,due,fails,reason,total,sample,signal) VALUES (?,?,?,?,?,?,?,?,?)',f.id,now,ok,due,fails,reason,total,sample,signal))
+  history(f.id,fails?0:total,reason||'OK',0);updates.push({id:f.id,status:reason||'OK'})
+ }
+ // SEC traffic is serialized and spaced independently of the other feeds.
+ const sec=pending.filter(f=>f.id.startsWith('sec')),work=pending.filter(f=>!f.id.startsWith('sec'))
+ await Promise.all([...(Array.from({length:3},async()=>{while(work.length)await step(work.shift())})),(async()=>{for(const f of sec){await step(f);if(fetcher===fetch)await new Promise(r=>setTimeout(r,300))}})()])
+ writes.push(q('DELETE FROM tf_history WHERE stamp<?',now-30*86400000))
+ writes.push(q("UPDATE tf_pulse SET finished=? WHERE id='main' AND started=?",now,now))
+ await db.batch(writes)
+ return {status:'complete',updated:updates.length,updates}
+}
+export async function overview(env,now=Date.now()){
+ const [pulse,raw,alarms,counts]=await env.DB.batch([
+  env.DB.prepare("SELECT * FROM tf_pulse WHERE id='main'"),env.DB.prepare('SELECT * FROM tf_status'),
+  env.DB.prepare('SELECT id,source,stamp,total,message FROM tf_history WHERE alert=1 ORDER BY id DESC LIMIT 50'),
+  env.DB.prepare('SELECT source,count(*) polls,sum(message=\'OK\') successes FROM tf_history WHERE alert=0 AND stamp>=? GROUP BY source').bind(now-86400000)])
+ const last=pulse.results[0]?.finished||0
+ const feeds=sources(now,env).map(({id,name,url,minutes})=>{
+  const v=raw.results.find(x=>x.id===id),stats=counts.results.find(x=>x.source===id)
+  const state=!v?'waiting':v.fails?'failed':now>v.due+45*minute?'stale':'ok'
+  return {id,name,minutes,url,state,attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
+ })
+ return {now,last,heartbeat:last===0?'waiting':now-last>60*minute?'overdue':'current',feeds,alerts:alarms.results}
+}

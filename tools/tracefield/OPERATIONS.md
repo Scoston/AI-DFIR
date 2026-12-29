@@ -1,5 +1,7 @@
 # TraceField 0.11 | Deployment and evidence review
 
+[Scheduled collection and key setup](MONITOR.md) · [Live health and alerts](https://tracefield.stephencoston27.chatgpt.site/health.html)
+
 [Public workbench](https://tracefield.stephencoston27.chatgpt.site) · [Basic setup and API keys](SETUP.md) · [Earlier platform comparison](RESEARCH.md)
 
 ## Release boundaries

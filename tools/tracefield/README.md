@@ -1,5 +1,7 @@
 # TraceField 4.0 | Evidence reliability
 
+[Scheduled collection and key setup](MONITOR.md) · [Live health and alerts](https://tracefield.stephencoston27.chatgpt.site/health.html)
+
 [API and file directory](https://tracefield.stephencoston27.chatgpt.site/feeds.html) · [Flights](https://tracefield.stephencoston27.chatgpt.site/#flights) · [Satellite downloads](https://tracefield.stephencoston27.chatgpt.site/feeds.html#space)
 
 December 29, 2026 · The public app opens with training data. Choose New case before adding real events. Regional flight snapshots use adsb.lol (ODbL 1.0). Only a rounded area and radius are required. The server may cache responses for 45 seconds. Start watch refreshes every three minutes until hidden, stopped or interrupted. Explorer receives a static copy only upon request. For a file-only host use Open current JSON and Load saved snapshot. Static hosting alone cannot run /api/flights. For an isolated local deployment use the team server with the setup in OPERATIONS.md or run node build-air.mjs in the hosted project with its worker manifest. Never serve private project files as the public root.

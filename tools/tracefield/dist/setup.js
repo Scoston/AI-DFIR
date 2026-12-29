@@ -29,7 +29,7 @@ $('yt10').onclick=()=>{switchPanel('social9');$('provider9').value='YouTube';$('
 $('social10').onclick=()=>switchPanel('social9')
 $('media10').onclick=()=>{switchPanel('lab');$('gibs10').scrollIntoView({block:'center'})}
 $('gibs10').innerHTML=`<details><summary>Historical imagery · NASA GIBS</summary>
-<p>Load two MODIS Terra true-color images of the same area. NASA receives the tile and dates when requested. Clouds, missing coverage and seasonal changes affect results.</p>
+<p>Load two true-color images from the same instrument (NOAA-20 VIIRS for dates after December 2, 2026, otherwise MODIS Terra) of the same area. NASA receives the tile and dates when requested. Clouds, missing coverage and seasonal changes affect results.</p>
 <div class=row><label>Latitude <input id=nlat10 type=number step=any value=28.5></label><label>Longitude <input id=nlon10 type=number step=any value=-80.7></label><button id=point10>Use Explorer point</button></div>
 <div class=row><label>Earlier date <input type=date id=dateA10 value=2024-01-01></label><label>Later date <input type=date id=dateB10 value=2024-01-08></label><label>Zoom <select id=zoom10><option>5</option><option>6</option><option selected>7</option><option>8</option></select></label></div>
 <button id=load10>Load and compare dates</button> <button id=meta10 hidden>Export tile references</button><p id=tiles10 role=status></p></details>`
@@ -52,7 +52,9 @@ $('load10').onclick=async()=>{
  try{
   const a=$('dateA10').value,b=$('dateB10').value
   if(a>=b)throw Error('Choose an earlier first date.')
-  const tiles=[a,b].map(d=>Observations.tile($('nlat10').valueAsNumber,$('nlon10').valueAsNumber,d,+$('zoom10').value))
+  const viirs=b>'2026-12-02'
+  if(viirs&&a<'2018-01-05')throw Error('Choose two dates in the NOAA-20 period or two earlier Terra dates.')
+  const tiles=[a,b].map(d=>Observations.tile($('nlat10').valueAsNumber,$('nlon10').valueAsNumber,d,+$('zoom10').value,viirs))
   $('tiles10').textContent='Loading NASA imagery…'
   const images=await Promise.all(tiles.map(async t=>{
    const r=await fetch(t.url,{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(20000)})
@@ -65,7 +67,7 @@ $('load10').onclick=async()=>{
   }))
   if(ticket!==rev)return
   compareImages(...images)
-  meta={provider:'NASA EOSDIS GIBS · MODIS Terra',tiles,loaded:new Date().toISOString(),threshold:+$('threshold').value}
+  meta={provider:viirs?'NASA GIBS · NOAA-20 VIIRS':'NASA EOSDIS GIBS · MODIS Terra',tiles,loaded:new Date().toISOString(),threshold:+$('threshold').value}
   $('tiles10').textContent='NASA EOSDIS GIBS · '+a+' / '+b+' · west, south, east, north '+tiles[0].bounds.join(', ')+'. Verify coverage in both images below.'
   $('meta10').hidden=false
  }catch(e){if(ticket===rev)$('tiles10').textContent=e.message}

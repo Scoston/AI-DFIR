@@ -9,9 +9,11 @@ for(const f of fs.readdirSync('dist',{recursive:true})){
  const type=types[f.split('.').pop()];assert(type,f)
  assets['/'+f]=[type,gzipSync(fs.readFileSync('dist/'+f)).toString('base64')]
 }
-const entry=fs.readFileSync('flight-service.mjs','utf8')+'\nconst files='+JSON.stringify(assets)+`
-export default {async fetch(request){
+const ops=(await (await import('esbuild')).build({entryPoints:['ops/service.mjs'],bundle:true,platform:'browser',format:'iife',globalName:'Monitor',write:false,minify:true})).outputFiles[0].text
+const entry=ops+'\n'+fs.readFileSync('flight-service.mjs','utf8')+'\nconst files='+JSON.stringify(assets)+`
+export default {async fetch(request,env){
  let p=new URL(request.url).pathname
+ if(p==='/api/health'||p==='/api/collect')return Monitor.serveMonitor(request,env)
  if(p==='/api/flights')return flights(request)
  if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
  if(p==='/research')return Response.redirect(new URL('/research/',request.url),302)
@@ -23,6 +25,7 @@ export default {async fetch(request){
 }}
 `
 fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true})
+fs.cpSync('drizzle','dist/.openai/drizzle',{recursive:true})
 fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json')
 fs.writeFileSync('dist/server/index.js',entry)
 const worker=(await import('./dist/server/index.js')).default

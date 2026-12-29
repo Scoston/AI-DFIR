@@ -46,11 +46,11 @@ const Observations=(()=>{
   if(anchor&&head!==anchor)throw Error('Final digest differs from independent reference.')
   return {posts,head}
  }
- function tile(lat,lon,date,z){
+ function tile(lat,lon,date,z,viirs=false){
   if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180||![5,6,7,8].includes(z)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date<'2000-02-24'||Date.parse(date)>Date.now())throw Error('Check coordinates, zoom and dates.')
   const span=288/2**z,row=Math.floor(Math.min(179.999999,90-lat)/span),col=Math.floor(Math.min(359.999999,180+lon)/span)
   const w=col*span-180,n=90-row*span
-  return {bounds:[w,n-span,w+span,n],url:'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/'+date+'/250m/'+z+'/'+row+'/'+col+'.jpg'}
+  return {bounds:[w,n-span,w+span,n],url:'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/'+(viirs?'VIIRS_NOAA20':'MODIS_Terra')+'_CorrectedReflectance_TrueColor/default/'+date+'/250m/'+z+'/'+row+'/'+col+'.jpeg'}
  }
  return {clean,version,review,match,append,verify,tile}
 })()
