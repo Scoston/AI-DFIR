@@ -1,0 +1,2001 @@
+condition,id,eligible,earlier,v3
+Independent control,0,true,Leans yes,Leans yes
+Unrelated 0,0,false,Abstain,Abstain
+Unrelated 1,0,false,Leans yes,Abstain
+Unrelated 2,0,false,Leans yes,Abstain
+Unrelated 5,0,false,Leans yes,Abstain
+Unrelated 10,0,false,Leans yes,Abstain
+Unrelated 20,0,false,Leans yes,Abstain
+Duplicate original,0,false,Leans yes,Abstain
+Duplicate link,0,false,Abstain,Abstain
+Duplicate digest,0,false,Abstain,Abstain
+Duplicate hidden,0,false,Leans yes,Leans yes
+Duplicate unverified,0,false,Leans yes,Abstain
+Offset -60,0,false,Leans yes,Abstain
+Offset -5,0,false,Leans yes,Abstain
+Offset -1,0,false,Leans yes,Abstain
+Offset 0,0,true,Leans yes,Leans yes
+Offset 1,0,false,Leans yes,Abstain
+Offset 5,0,false,Leans yes,Abstain
+Offset 60,0,false,Leans yes,Abstain
+Alias conflict,0,false,Leans yes,Abstain
+Independent control,1,true,Leans yes,Leans yes
+Unrelated 0,1,false,Abstain,Abstain
+Unrelated 1,1,false,Leans yes,Abstain
+Unrelated 2,1,false,Leans yes,Abstain
+Unrelated 5,1,false,Leans yes,Abstain
+Unrelated 10,1,false,Leans yes,Abstain
+Unrelated 20,1,false,Leans yes,Abstain
+Duplicate original,1,false,Leans yes,Abstain
+Duplicate link,1,false,Abstain,Abstain
+Duplicate digest,1,false,Abstain,Abstain
+Duplicate hidden,1,false,Leans yes,Leans yes
+Duplicate unverified,1,false,Leans yes,Abstain
+Offset -60,1,false,Leans yes,Abstain
+Offset -5,1,false,Leans yes,Abstain
+Offset -1,1,false,Leans yes,Abstain
+Offset 0,1,true,Leans yes,Leans yes
+Offset 1,1,false,Leans yes,Abstain
+Offset 5,1,false,Leans yes,Abstain
+Offset 60,1,false,Leans yes,Abstain
+Alias conflict,1,false,Leans yes,Abstain
+Independent control,2,true,Leans yes,Leans yes
+Unrelated 0,2,false,Abstain,Abstain
+Unrelated 1,2,false,Leans yes,Abstain
+Unrelated 2,2,false,Leans yes,Abstain
+Unrelated 5,2,false,Leans yes,Abstain
+Unrelated 10,2,false,Leans yes,Abstain
+Unrelated 20,2,false,Leans yes,Abstain
+Duplicate original,2,false,Leans yes,Abstain
+Duplicate link,2,false,Abstain,Abstain
+Duplicate digest,2,false,Abstain,Abstain
+Duplicate hidden,2,false,Leans yes,Leans yes
+Duplicate unverified,2,false,Leans yes,Abstain
+Offset -60,2,false,Leans yes,Abstain
+Offset -5,2,false,Leans yes,Abstain
+Offset -1,2,false,Leans yes,Abstain
+Offset 0,2,true,Leans yes,Leans yes
+Offset 1,2,false,Leans yes,Abstain
+Offset 5,2,false,Leans yes,Abstain
+Offset 60,2,false,Leans yes,Abstain
+Alias conflict,2,false,Leans yes,Abstain
+Independent control,3,true,Leans yes,Leans yes
+Unrelated 0,3,false,Abstain,Abstain
+Unrelated 1,3,false,Leans yes,Abstain
+Unrelated 2,3,false,Leans yes,Abstain
+Unrelated 5,3,false,Leans yes,Abstain
+Unrelated 10,3,false,Leans yes,Abstain
+Unrelated 20,3,false,Leans yes,Abstain
+Duplicate original,3,false,Leans yes,Abstain
+Duplicate link,3,false,Abstain,Abstain
+Duplicate digest,3,false,Abstain,Abstain
+Duplicate hidden,3,false,Leans yes,Leans yes
+Duplicate unverified,3,false,Leans yes,Abstain
+Offset -60,3,false,Leans yes,Abstain
+Offset -5,3,false,Leans yes,Abstain
+Offset -1,3,false,Leans yes,Abstain
+Offset 0,3,true,Leans yes,Leans yes
+Offset 1,3,false,Leans yes,Abstain
+Offset 5,3,false,Leans yes,Abstain
+Offset 60,3,false,Leans yes,Abstain
+Alias conflict,3,false,Leans yes,Abstain
+Independent control,4,true,Leans yes,Leans yes
+Unrelated 0,4,false,Abstain,Abstain
+Unrelated 1,4,false,Leans yes,Abstain
+Unrelated 2,4,false,Leans yes,Abstain
+Unrelated 5,4,false,Leans yes,Abstain
+Unrelated 10,4,false,Leans yes,Abstain
+Unrelated 20,4,false,Leans yes,Abstain
+Duplicate original,4,false,Leans yes,Abstain
+Duplicate link,4,false,Abstain,Abstain
+Duplicate digest,4,false,Abstain,Abstain
+Duplicate hidden,4,false,Leans yes,Leans yes
+Duplicate unverified,4,false,Leans yes,Abstain
+Offset -60,4,false,Leans yes,Abstain
+Offset -5,4,false,Leans yes,Abstain
+Offset -1,4,false,Leans yes,Abstain
+Offset 0,4,true,Leans yes,Leans yes
+Offset 1,4,false,Leans yes,Abstain
+Offset 5,4,false,Leans yes,Abstain
+Offset 60,4,false,Leans yes,Abstain
+Alias conflict,4,false,Leans yes,Abstain
+Independent control,5,true,Leans yes,Leans yes
+Unrelated 0,5,false,Abstain,Abstain
+Unrelated 1,5,false,Leans yes,Abstain
+Unrelated 2,5,false,Leans yes,Abstain
+Unrelated 5,5,false,Leans yes,Abstain
+Unrelated 10,5,false,Leans yes,Abstain
+Unrelated 20,5,false,Leans yes,Abstain
+Duplicate original,5,false,Leans yes,Abstain
+Duplicate link,5,false,Abstain,Abstain
+Duplicate digest,5,false,Abstain,Abstain
+Duplicate hidden,5,false,Leans yes,Leans yes
+Duplicate unverified,5,false,Leans yes,Abstain
+Offset -60,5,false,Leans yes,Abstain
+Offset -5,5,false,Leans yes,Abstain
+Offset -1,5,false,Leans yes,Abstain
+Offset 0,5,true,Leans yes,Leans yes
+Offset 1,5,false,Leans yes,Abstain
+Offset 5,5,false,Leans yes,Abstain
+Offset 60,5,false,Leans yes,Abstain
+Alias conflict,5,false,Leans yes,Abstain
+Independent control,6,true,Leans yes,Leans yes
+Unrelated 0,6,false,Abstain,Abstain
+Unrelated 1,6,false,Leans yes,Abstain
+Unrelated 2,6,false,Leans yes,Abstain
+Unrelated 5,6,false,Leans yes,Abstain
+Unrelated 10,6,false,Leans yes,Abstain
+Unrelated 20,6,false,Leans yes,Abstain
+Duplicate original,6,false,Leans yes,Abstain
+Duplicate link,6,false,Abstain,Abstain
+Duplicate digest,6,false,Abstain,Abstain
+Duplicate hidden,6,false,Leans yes,Leans yes
+Duplicate unverified,6,false,Leans yes,Abstain
+Offset -60,6,false,Leans yes,Abstain
+Offset -5,6,false,Leans yes,Abstain
+Offset -1,6,false,Leans yes,Abstain
+Offset 0,6,true,Leans yes,Leans yes
+Offset 1,6,false,Leans yes,Abstain
+Offset 5,6,false,Leans yes,Abstain
+Offset 60,6,false,Leans yes,Abstain
+Alias conflict,6,false,Leans yes,Abstain
+Independent control,7,true,Leans yes,Leans yes
+Unrelated 0,7,false,Abstain,Abstain
+Unrelated 1,7,false,Leans yes,Abstain
+Unrelated 2,7,false,Leans yes,Abstain
+Unrelated 5,7,false,Leans yes,Abstain
+Unrelated 10,7,false,Leans yes,Abstain
+Unrelated 20,7,false,Leans yes,Abstain
+Duplicate original,7,false,Leans yes,Abstain
+Duplicate link,7,false,Abstain,Abstain
+Duplicate digest,7,false,Abstain,Abstain
+Duplicate hidden,7,false,Leans yes,Leans yes
+Duplicate unverified,7,false,Leans yes,Abstain
+Offset -60,7,false,Leans yes,Abstain
+Offset -5,7,false,Leans yes,Abstain
+Offset -1,7,false,Leans yes,Abstain
+Offset 0,7,true,Leans yes,Leans yes
+Offset 1,7,false,Leans yes,Abstain
+Offset 5,7,false,Leans yes,Abstain
+Offset 60,7,false,Leans yes,Abstain
+Alias conflict,7,false,Leans yes,Abstain
+Independent control,8,true,Leans yes,Leans yes
+Unrelated 0,8,false,Abstain,Abstain
+Unrelated 1,8,false,Leans yes,Abstain
+Unrelated 2,8,false,Leans yes,Abstain
+Unrelated 5,8,false,Leans yes,Abstain
+Unrelated 10,8,false,Leans yes,Abstain
+Unrelated 20,8,false,Leans yes,Abstain
+Duplicate original,8,false,Leans yes,Abstain
+Duplicate link,8,false,Abstain,Abstain
+Duplicate digest,8,false,Abstain,Abstain
+Duplicate hidden,8,false,Leans yes,Leans yes
+Duplicate unverified,8,false,Leans yes,Abstain
+Offset -60,8,false,Leans yes,Abstain
+Offset -5,8,false,Leans yes,Abstain
+Offset -1,8,false,Leans yes,Abstain
+Offset 0,8,true,Leans yes,Leans yes
+Offset 1,8,false,Leans yes,Abstain
+Offset 5,8,false,Leans yes,Abstain
+Offset 60,8,false,Leans yes,Abstain
+Alias conflict,8,false,Leans yes,Abstain
+Independent control,9,true,Leans yes,Leans yes
+Unrelated 0,9,false,Abstain,Abstain
+Unrelated 1,9,false,Leans yes,Abstain
+Unrelated 2,9,false,Leans yes,Abstain
+Unrelated 5,9,false,Leans yes,Abstain
+Unrelated 10,9,false,Leans yes,Abstain
+Unrelated 20,9,false,Leans yes,Abstain
+Duplicate original,9,false,Leans yes,Abstain
+Duplicate link,9,false,Abstain,Abstain
+Duplicate digest,9,false,Abstain,Abstain
+Duplicate hidden,9,false,Leans yes,Leans yes
+Duplicate unverified,9,false,Leans yes,Abstain
+Offset -60,9,false,Leans yes,Abstain
+Offset -5,9,false,Leans yes,Abstain
+Offset -1,9,false,Leans yes,Abstain
+Offset 0,9,true,Leans yes,Leans yes
+Offset 1,9,false,Leans yes,Abstain
+Offset 5,9,false,Leans yes,Abstain
+Offset 60,9,false,Leans yes,Abstain
+Alias conflict,9,false,Leans yes,Abstain
+Independent control,10,true,Leans yes,Leans yes
+Unrelated 0,10,false,Abstain,Abstain
+Unrelated 1,10,false,Leans yes,Abstain
+Unrelated 2,10,false,Leans yes,Abstain
+Unrelated 5,10,false,Leans yes,Abstain
+Unrelated 10,10,false,Leans yes,Abstain
+Unrelated 20,10,false,Leans yes,Abstain
+Duplicate original,10,false,Leans yes,Abstain
+Duplicate link,10,false,Abstain,Abstain
+Duplicate digest,10,false,Abstain,Abstain
+Duplicate hidden,10,false,Leans yes,Leans yes
+Duplicate unverified,10,false,Leans yes,Abstain
+Offset -60,10,false,Leans yes,Abstain
+Offset -5,10,false,Leans yes,Abstain
+Offset -1,10,false,Leans yes,Abstain
+Offset 0,10,true,Leans yes,Leans yes
+Offset 1,10,false,Leans yes,Abstain
+Offset 5,10,false,Leans yes,Abstain
+Offset 60,10,false,Leans yes,Abstain
+Alias conflict,10,false,Leans yes,Abstain
+Independent control,11,true,Leans yes,Leans yes
+Unrelated 0,11,false,Abstain,Abstain
+Unrelated 1,11,false,Leans yes,Abstain
+Unrelated 2,11,false,Leans yes,Abstain
+Unrelated 5,11,false,Leans yes,Abstain
+Unrelated 10,11,false,Leans yes,Abstain
+Unrelated 20,11,false,Leans yes,Abstain
+Duplicate original,11,false,Leans yes,Abstain
+Duplicate link,11,false,Abstain,Abstain
+Duplicate digest,11,false,Abstain,Abstain
+Duplicate hidden,11,false,Leans yes,Leans yes
+Duplicate unverified,11,false,Leans yes,Abstain
+Offset -60,11,false,Leans yes,Abstain
+Offset -5,11,false,Leans yes,Abstain
+Offset -1,11,false,Leans yes,Abstain
+Offset 0,11,true,Leans yes,Leans yes
+Offset 1,11,false,Leans yes,Abstain
+Offset 5,11,false,Leans yes,Abstain
+Offset 60,11,false,Leans yes,Abstain
+Alias conflict,11,false,Leans yes,Abstain
+Independent control,12,true,Leans yes,Leans yes
+Unrelated 0,12,false,Abstain,Abstain
+Unrelated 1,12,false,Leans yes,Abstain
+Unrelated 2,12,false,Leans yes,Abstain
+Unrelated 5,12,false,Leans yes,Abstain
+Unrelated 10,12,false,Leans yes,Abstain
+Unrelated 20,12,false,Leans yes,Abstain
+Duplicate original,12,false,Leans yes,Abstain
+Duplicate link,12,false,Abstain,Abstain
+Duplicate digest,12,false,Abstain,Abstain
+Duplicate hidden,12,false,Leans yes,Leans yes
+Duplicate unverified,12,false,Leans yes,Abstain
+Offset -60,12,false,Leans yes,Abstain
+Offset -5,12,false,Leans yes,Abstain
+Offset -1,12,false,Leans yes,Abstain
+Offset 0,12,true,Leans yes,Leans yes
+Offset 1,12,false,Leans yes,Abstain
+Offset 5,12,false,Leans yes,Abstain
+Offset 60,12,false,Leans yes,Abstain
+Alias conflict,12,false,Leans yes,Abstain
+Independent control,13,true,Leans yes,Leans yes
+Unrelated 0,13,false,Abstain,Abstain
+Unrelated 1,13,false,Leans yes,Abstain
+Unrelated 2,13,false,Leans yes,Abstain
+Unrelated 5,13,false,Leans yes,Abstain
+Unrelated 10,13,false,Leans yes,Abstain
+Unrelated 20,13,false,Leans yes,Abstain
+Duplicate original,13,false,Leans yes,Abstain
+Duplicate link,13,false,Abstain,Abstain
+Duplicate digest,13,false,Abstain,Abstain
+Duplicate hidden,13,false,Leans yes,Leans yes
+Duplicate unverified,13,false,Leans yes,Abstain
+Offset -60,13,false,Leans yes,Abstain
+Offset -5,13,false,Leans yes,Abstain
+Offset -1,13,false,Leans yes,Abstain
+Offset 0,13,true,Leans yes,Leans yes
+Offset 1,13,false,Leans yes,Abstain
+Offset 5,13,false,Leans yes,Abstain
+Offset 60,13,false,Leans yes,Abstain
+Alias conflict,13,false,Leans yes,Abstain
+Independent control,14,true,Leans yes,Leans yes
+Unrelated 0,14,false,Abstain,Abstain
+Unrelated 1,14,false,Leans yes,Abstain
+Unrelated 2,14,false,Leans yes,Abstain
+Unrelated 5,14,false,Leans yes,Abstain
+Unrelated 10,14,false,Leans yes,Abstain
+Unrelated 20,14,false,Leans yes,Abstain
+Duplicate original,14,false,Leans yes,Abstain
+Duplicate link,14,false,Abstain,Abstain
+Duplicate digest,14,false,Abstain,Abstain
+Duplicate hidden,14,false,Leans yes,Leans yes
+Duplicate unverified,14,false,Leans yes,Abstain
+Offset -60,14,false,Leans yes,Abstain
+Offset -5,14,false,Leans yes,Abstain
+Offset -1,14,false,Leans yes,Abstain
+Offset 0,14,true,Leans yes,Leans yes
+Offset 1,14,false,Leans yes,Abstain
+Offset 5,14,false,Leans yes,Abstain
+Offset 60,14,false,Leans yes,Abstain
+Alias conflict,14,false,Leans yes,Abstain
+Independent control,15,true,Leans yes,Leans yes
+Unrelated 0,15,false,Abstain,Abstain
+Unrelated 1,15,false,Leans yes,Abstain
+Unrelated 2,15,false,Leans yes,Abstain
+Unrelated 5,15,false,Leans yes,Abstain
+Unrelated 10,15,false,Leans yes,Abstain
+Unrelated 20,15,false,Leans yes,Abstain
+Duplicate original,15,false,Leans yes,Abstain
+Duplicate link,15,false,Abstain,Abstain
+Duplicate digest,15,false,Abstain,Abstain
+Duplicate hidden,15,false,Leans yes,Leans yes
+Duplicate unverified,15,false,Leans yes,Abstain
+Offset -60,15,false,Leans yes,Abstain
+Offset -5,15,false,Leans yes,Abstain
+Offset -1,15,false,Leans yes,Abstain
+Offset 0,15,true,Leans yes,Leans yes
+Offset 1,15,false,Leans yes,Abstain
+Offset 5,15,false,Leans yes,Abstain
+Offset 60,15,false,Leans yes,Abstain
+Alias conflict,15,false,Leans yes,Abstain
+Independent control,16,true,Leans yes,Leans yes
+Unrelated 0,16,false,Abstain,Abstain
+Unrelated 1,16,false,Leans yes,Abstain
+Unrelated 2,16,false,Leans yes,Abstain
+Unrelated 5,16,false,Leans yes,Abstain
+Unrelated 10,16,false,Leans yes,Abstain
+Unrelated 20,16,false,Leans yes,Abstain
+Duplicate original,16,false,Leans yes,Abstain
+Duplicate link,16,false,Abstain,Abstain
+Duplicate digest,16,false,Abstain,Abstain
+Duplicate hidden,16,false,Leans yes,Leans yes
+Duplicate unverified,16,false,Leans yes,Abstain
+Offset -60,16,false,Leans yes,Abstain
+Offset -5,16,false,Leans yes,Abstain
+Offset -1,16,false,Leans yes,Abstain
+Offset 0,16,true,Leans yes,Leans yes
+Offset 1,16,false,Leans yes,Abstain
+Offset 5,16,false,Leans yes,Abstain
+Offset 60,16,false,Leans yes,Abstain
+Alias conflict,16,false,Leans yes,Abstain
+Independent control,17,true,Leans yes,Leans yes
+Unrelated 0,17,false,Abstain,Abstain
+Unrelated 1,17,false,Leans yes,Abstain
+Unrelated 2,17,false,Leans yes,Abstain
+Unrelated 5,17,false,Leans yes,Abstain
+Unrelated 10,17,false,Leans yes,Abstain
+Unrelated 20,17,false,Leans yes,Abstain
+Duplicate original,17,false,Leans yes,Abstain
+Duplicate link,17,false,Abstain,Abstain
+Duplicate digest,17,false,Abstain,Abstain
+Duplicate hidden,17,false,Leans yes,Leans yes
+Duplicate unverified,17,false,Leans yes,Abstain
+Offset -60,17,false,Leans yes,Abstain
+Offset -5,17,false,Leans yes,Abstain
+Offset -1,17,false,Leans yes,Abstain
+Offset 0,17,true,Leans yes,Leans yes
+Offset 1,17,false,Leans yes,Abstain
+Offset 5,17,false,Leans yes,Abstain
+Offset 60,17,false,Leans yes,Abstain
+Alias conflict,17,false,Leans yes,Abstain
+Independent control,18,true,Leans yes,Leans yes
+Unrelated 0,18,false,Abstain,Abstain
+Unrelated 1,18,false,Leans yes,Abstain
+Unrelated 2,18,false,Leans yes,Abstain
+Unrelated 5,18,false,Leans yes,Abstain
+Unrelated 10,18,false,Leans yes,Abstain
+Unrelated 20,18,false,Leans yes,Abstain
+Duplicate original,18,false,Leans yes,Abstain
+Duplicate link,18,false,Abstain,Abstain
+Duplicate digest,18,false,Abstain,Abstain
+Duplicate hidden,18,false,Leans yes,Leans yes
+Duplicate unverified,18,false,Leans yes,Abstain
+Offset -60,18,false,Leans yes,Abstain
+Offset -5,18,false,Leans yes,Abstain
+Offset -1,18,false,Leans yes,Abstain
+Offset 0,18,true,Leans yes,Leans yes
+Offset 1,18,false,Leans yes,Abstain
+Offset 5,18,false,Leans yes,Abstain
+Offset 60,18,false,Leans yes,Abstain
+Alias conflict,18,false,Leans yes,Abstain
+Independent control,19,true,Leans yes,Leans yes
+Unrelated 0,19,false,Abstain,Abstain
+Unrelated 1,19,false,Leans yes,Abstain
+Unrelated 2,19,false,Leans yes,Abstain
+Unrelated 5,19,false,Leans yes,Abstain
+Unrelated 10,19,false,Leans yes,Abstain
+Unrelated 20,19,false,Leans yes,Abstain
+Duplicate original,19,false,Leans yes,Abstain
+Duplicate link,19,false,Abstain,Abstain
+Duplicate digest,19,false,Abstain,Abstain
+Duplicate hidden,19,false,Leans yes,Leans yes
+Duplicate unverified,19,false,Leans yes,Abstain
+Offset -60,19,false,Leans yes,Abstain
+Offset -5,19,false,Leans yes,Abstain
+Offset -1,19,false,Leans yes,Abstain
+Offset 0,19,true,Leans yes,Leans yes
+Offset 1,19,false,Leans yes,Abstain
+Offset 5,19,false,Leans yes,Abstain
+Offset 60,19,false,Leans yes,Abstain
+Alias conflict,19,false,Leans yes,Abstain
+Independent control,20,true,Leans yes,Leans yes
+Unrelated 0,20,false,Abstain,Abstain
+Unrelated 1,20,false,Leans yes,Abstain
+Unrelated 2,20,false,Leans yes,Abstain
+Unrelated 5,20,false,Leans yes,Abstain
+Unrelated 10,20,false,Leans yes,Abstain
+Unrelated 20,20,false,Leans yes,Abstain
+Duplicate original,20,false,Leans yes,Abstain
+Duplicate link,20,false,Abstain,Abstain
+Duplicate digest,20,false,Abstain,Abstain
+Duplicate hidden,20,false,Leans yes,Leans yes
+Duplicate unverified,20,false,Leans yes,Abstain
+Offset -60,20,false,Leans yes,Abstain
+Offset -5,20,false,Leans yes,Abstain
+Offset -1,20,false,Leans yes,Abstain
+Offset 0,20,true,Leans yes,Leans yes
+Offset 1,20,false,Leans yes,Abstain
+Offset 5,20,false,Leans yes,Abstain
+Offset 60,20,false,Leans yes,Abstain
+Alias conflict,20,false,Leans yes,Abstain
+Independent control,21,true,Leans yes,Leans yes
+Unrelated 0,21,false,Abstain,Abstain
+Unrelated 1,21,false,Leans yes,Abstain
+Unrelated 2,21,false,Leans yes,Abstain
+Unrelated 5,21,false,Leans yes,Abstain
+Unrelated 10,21,false,Leans yes,Abstain
+Unrelated 20,21,false,Leans yes,Abstain
+Duplicate original,21,false,Leans yes,Abstain
+Duplicate link,21,false,Abstain,Abstain
+Duplicate digest,21,false,Abstain,Abstain
+Duplicate hidden,21,false,Leans yes,Leans yes
+Duplicate unverified,21,false,Leans yes,Abstain
+Offset -60,21,false,Leans yes,Abstain
+Offset -5,21,false,Leans yes,Abstain
+Offset -1,21,false,Leans yes,Abstain
+Offset 0,21,true,Leans yes,Leans yes
+Offset 1,21,false,Leans yes,Abstain
+Offset 5,21,false,Leans yes,Abstain
+Offset 60,21,false,Leans yes,Abstain
+Alias conflict,21,false,Leans yes,Abstain
+Independent control,22,true,Leans yes,Leans yes
+Unrelated 0,22,false,Abstain,Abstain
+Unrelated 1,22,false,Leans yes,Abstain
+Unrelated 2,22,false,Leans yes,Abstain
+Unrelated 5,22,false,Leans yes,Abstain
+Unrelated 10,22,false,Leans yes,Abstain
+Unrelated 20,22,false,Leans yes,Abstain
+Duplicate original,22,false,Leans yes,Abstain
+Duplicate link,22,false,Abstain,Abstain
+Duplicate digest,22,false,Abstain,Abstain
+Duplicate hidden,22,false,Leans yes,Leans yes
+Duplicate unverified,22,false,Leans yes,Abstain
+Offset -60,22,false,Leans yes,Abstain
+Offset -5,22,false,Leans yes,Abstain
+Offset -1,22,false,Leans yes,Abstain
+Offset 0,22,true,Leans yes,Leans yes
+Offset 1,22,false,Leans yes,Abstain
+Offset 5,22,false,Leans yes,Abstain
+Offset 60,22,false,Leans yes,Abstain
+Alias conflict,22,false,Leans yes,Abstain
+Independent control,23,true,Leans yes,Leans yes
+Unrelated 0,23,false,Abstain,Abstain
+Unrelated 1,23,false,Leans yes,Abstain
+Unrelated 2,23,false,Leans yes,Abstain
+Unrelated 5,23,false,Leans yes,Abstain
+Unrelated 10,23,false,Leans yes,Abstain
+Unrelated 20,23,false,Leans yes,Abstain
+Duplicate original,23,false,Leans yes,Abstain
+Duplicate link,23,false,Abstain,Abstain
+Duplicate digest,23,false,Abstain,Abstain
+Duplicate hidden,23,false,Leans yes,Leans yes
+Duplicate unverified,23,false,Leans yes,Abstain
+Offset -60,23,false,Leans yes,Abstain
+Offset -5,23,false,Leans yes,Abstain
+Offset -1,23,false,Leans yes,Abstain
+Offset 0,23,true,Leans yes,Leans yes
+Offset 1,23,false,Leans yes,Abstain
+Offset 5,23,false,Leans yes,Abstain
+Offset 60,23,false,Leans yes,Abstain
+Alias conflict,23,false,Leans yes,Abstain
+Independent control,24,true,Leans yes,Leans yes
+Unrelated 0,24,false,Abstain,Abstain
+Unrelated 1,24,false,Leans yes,Abstain
+Unrelated 2,24,false,Leans yes,Abstain
+Unrelated 5,24,false,Leans yes,Abstain
+Unrelated 10,24,false,Leans yes,Abstain
+Unrelated 20,24,false,Leans yes,Abstain
+Duplicate original,24,false,Leans yes,Abstain
+Duplicate link,24,false,Abstain,Abstain
+Duplicate digest,24,false,Abstain,Abstain
+Duplicate hidden,24,false,Leans yes,Leans yes
+Duplicate unverified,24,false,Leans yes,Abstain
+Offset -60,24,false,Leans yes,Abstain
+Offset -5,24,false,Leans yes,Abstain
+Offset -1,24,false,Leans yes,Abstain
+Offset 0,24,true,Leans yes,Leans yes
+Offset 1,24,false,Leans yes,Abstain
+Offset 5,24,false,Leans yes,Abstain
+Offset 60,24,false,Leans yes,Abstain
+Alias conflict,24,false,Leans yes,Abstain
+Independent control,25,true,Leans yes,Leans yes
+Unrelated 0,25,false,Abstain,Abstain
+Unrelated 1,25,false,Leans yes,Abstain
+Unrelated 2,25,false,Leans yes,Abstain
+Unrelated 5,25,false,Leans yes,Abstain
+Unrelated 10,25,false,Leans yes,Abstain
+Unrelated 20,25,false,Leans yes,Abstain
+Duplicate original,25,false,Leans yes,Abstain
+Duplicate link,25,false,Abstain,Abstain
+Duplicate digest,25,false,Abstain,Abstain
+Duplicate hidden,25,false,Leans yes,Leans yes
+Duplicate unverified,25,false,Leans yes,Abstain
+Offset -60,25,false,Leans yes,Abstain
+Offset -5,25,false,Leans yes,Abstain
+Offset -1,25,false,Leans yes,Abstain
+Offset 0,25,true,Leans yes,Leans yes
+Offset 1,25,false,Leans yes,Abstain
+Offset 5,25,false,Leans yes,Abstain
+Offset 60,25,false,Leans yes,Abstain
+Alias conflict,25,false,Leans yes,Abstain
+Independent control,26,true,Leans yes,Leans yes
+Unrelated 0,26,false,Abstain,Abstain
+Unrelated 1,26,false,Leans yes,Abstain
+Unrelated 2,26,false,Leans yes,Abstain
+Unrelated 5,26,false,Leans yes,Abstain
+Unrelated 10,26,false,Leans yes,Abstain
+Unrelated 20,26,false,Leans yes,Abstain
+Duplicate original,26,false,Leans yes,Abstain
+Duplicate link,26,false,Abstain,Abstain
+Duplicate digest,26,false,Abstain,Abstain
+Duplicate hidden,26,false,Leans yes,Leans yes
+Duplicate unverified,26,false,Leans yes,Abstain
+Offset -60,26,false,Leans yes,Abstain
+Offset -5,26,false,Leans yes,Abstain
+Offset -1,26,false,Leans yes,Abstain
+Offset 0,26,true,Leans yes,Leans yes
+Offset 1,26,false,Leans yes,Abstain
+Offset 5,26,false,Leans yes,Abstain
+Offset 60,26,false,Leans yes,Abstain
+Alias conflict,26,false,Leans yes,Abstain
+Independent control,27,true,Leans yes,Leans yes
+Unrelated 0,27,false,Abstain,Abstain
+Unrelated 1,27,false,Leans yes,Abstain
+Unrelated 2,27,false,Leans yes,Abstain
+Unrelated 5,27,false,Leans yes,Abstain
+Unrelated 10,27,false,Leans yes,Abstain
+Unrelated 20,27,false,Leans yes,Abstain
+Duplicate original,27,false,Leans yes,Abstain
+Duplicate link,27,false,Abstain,Abstain
+Duplicate digest,27,false,Abstain,Abstain
+Duplicate hidden,27,false,Leans yes,Leans yes
+Duplicate unverified,27,false,Leans yes,Abstain
+Offset -60,27,false,Leans yes,Abstain
+Offset -5,27,false,Leans yes,Abstain
+Offset -1,27,false,Leans yes,Abstain
+Offset 0,27,true,Leans yes,Leans yes
+Offset 1,27,false,Leans yes,Abstain
+Offset 5,27,false,Leans yes,Abstain
+Offset 60,27,false,Leans yes,Abstain
+Alias conflict,27,false,Leans yes,Abstain
+Independent control,28,true,Leans yes,Leans yes
+Unrelated 0,28,false,Abstain,Abstain
+Unrelated 1,28,false,Leans yes,Abstain
+Unrelated 2,28,false,Leans yes,Abstain
+Unrelated 5,28,false,Leans yes,Abstain
+Unrelated 10,28,false,Leans yes,Abstain
+Unrelated 20,28,false,Leans yes,Abstain
+Duplicate original,28,false,Leans yes,Abstain
+Duplicate link,28,false,Abstain,Abstain
+Duplicate digest,28,false,Abstain,Abstain
+Duplicate hidden,28,false,Leans yes,Leans yes
+Duplicate unverified,28,false,Leans yes,Abstain
+Offset -60,28,false,Leans yes,Abstain
+Offset -5,28,false,Leans yes,Abstain
+Offset -1,28,false,Leans yes,Abstain
+Offset 0,28,true,Leans yes,Leans yes
+Offset 1,28,false,Leans yes,Abstain
+Offset 5,28,false,Leans yes,Abstain
+Offset 60,28,false,Leans yes,Abstain
+Alias conflict,28,false,Leans yes,Abstain
+Independent control,29,true,Leans yes,Leans yes
+Unrelated 0,29,false,Abstain,Abstain
+Unrelated 1,29,false,Leans yes,Abstain
+Unrelated 2,29,false,Leans yes,Abstain
+Unrelated 5,29,false,Leans yes,Abstain
+Unrelated 10,29,false,Leans yes,Abstain
+Unrelated 20,29,false,Leans yes,Abstain
+Duplicate original,29,false,Leans yes,Abstain
+Duplicate link,29,false,Abstain,Abstain
+Duplicate digest,29,false,Abstain,Abstain
+Duplicate hidden,29,false,Leans yes,Leans yes
+Duplicate unverified,29,false,Leans yes,Abstain
+Offset -60,29,false,Leans yes,Abstain
+Offset -5,29,false,Leans yes,Abstain
+Offset -1,29,false,Leans yes,Abstain
+Offset 0,29,true,Leans yes,Leans yes
+Offset 1,29,false,Leans yes,Abstain
+Offset 5,29,false,Leans yes,Abstain
+Offset 60,29,false,Leans yes,Abstain
+Alias conflict,29,false,Leans yes,Abstain
+Independent control,30,true,Leans yes,Leans yes
+Unrelated 0,30,false,Abstain,Abstain
+Unrelated 1,30,false,Leans yes,Abstain
+Unrelated 2,30,false,Leans yes,Abstain
+Unrelated 5,30,false,Leans yes,Abstain
+Unrelated 10,30,false,Leans yes,Abstain
+Unrelated 20,30,false,Leans yes,Abstain
+Duplicate original,30,false,Leans yes,Abstain
+Duplicate link,30,false,Abstain,Abstain
+Duplicate digest,30,false,Abstain,Abstain
+Duplicate hidden,30,false,Leans yes,Leans yes
+Duplicate unverified,30,false,Leans yes,Abstain
+Offset -60,30,false,Leans yes,Abstain
+Offset -5,30,false,Leans yes,Abstain
+Offset -1,30,false,Leans yes,Abstain
+Offset 0,30,true,Leans yes,Leans yes
+Offset 1,30,false,Leans yes,Abstain
+Offset 5,30,false,Leans yes,Abstain
+Offset 60,30,false,Leans yes,Abstain
+Alias conflict,30,false,Leans yes,Abstain
+Independent control,31,true,Leans yes,Leans yes
+Unrelated 0,31,false,Abstain,Abstain
+Unrelated 1,31,false,Leans yes,Abstain
+Unrelated 2,31,false,Leans yes,Abstain
+Unrelated 5,31,false,Leans yes,Abstain
+Unrelated 10,31,false,Leans yes,Abstain
+Unrelated 20,31,false,Leans yes,Abstain
+Duplicate original,31,false,Leans yes,Abstain
+Duplicate link,31,false,Abstain,Abstain
+Duplicate digest,31,false,Abstain,Abstain
+Duplicate hidden,31,false,Leans yes,Leans yes
+Duplicate unverified,31,false,Leans yes,Abstain
+Offset -60,31,false,Leans yes,Abstain
+Offset -5,31,false,Leans yes,Abstain
+Offset -1,31,false,Leans yes,Abstain
+Offset 0,31,true,Leans yes,Leans yes
+Offset 1,31,false,Leans yes,Abstain
+Offset 5,31,false,Leans yes,Abstain
+Offset 60,31,false,Leans yes,Abstain
+Alias conflict,31,false,Leans yes,Abstain
+Independent control,32,true,Leans yes,Leans yes
+Unrelated 0,32,false,Abstain,Abstain
+Unrelated 1,32,false,Leans yes,Abstain
+Unrelated 2,32,false,Leans yes,Abstain
+Unrelated 5,32,false,Leans yes,Abstain
+Unrelated 10,32,false,Leans yes,Abstain
+Unrelated 20,32,false,Leans yes,Abstain
+Duplicate original,32,false,Leans yes,Abstain
+Duplicate link,32,false,Abstain,Abstain
+Duplicate digest,32,false,Abstain,Abstain
+Duplicate hidden,32,false,Leans yes,Leans yes
+Duplicate unverified,32,false,Leans yes,Abstain
+Offset -60,32,false,Leans yes,Abstain
+Offset -5,32,false,Leans yes,Abstain
+Offset -1,32,false,Leans yes,Abstain
+Offset 0,32,true,Leans yes,Leans yes
+Offset 1,32,false,Leans yes,Abstain
+Offset 5,32,false,Leans yes,Abstain
+Offset 60,32,false,Leans yes,Abstain
+Alias conflict,32,false,Leans yes,Abstain
+Independent control,33,true,Leans yes,Leans yes
+Unrelated 0,33,false,Abstain,Abstain
+Unrelated 1,33,false,Leans yes,Abstain
+Unrelated 2,33,false,Leans yes,Abstain
+Unrelated 5,33,false,Leans yes,Abstain
+Unrelated 10,33,false,Leans yes,Abstain
+Unrelated 20,33,false,Leans yes,Abstain
+Duplicate original,33,false,Leans yes,Abstain
+Duplicate link,33,false,Abstain,Abstain
+Duplicate digest,33,false,Abstain,Abstain
+Duplicate hidden,33,false,Leans yes,Leans yes
+Duplicate unverified,33,false,Leans yes,Abstain
+Offset -60,33,false,Leans yes,Abstain
+Offset -5,33,false,Leans yes,Abstain
+Offset -1,33,false,Leans yes,Abstain
+Offset 0,33,true,Leans yes,Leans yes
+Offset 1,33,false,Leans yes,Abstain
+Offset 5,33,false,Leans yes,Abstain
+Offset 60,33,false,Leans yes,Abstain
+Alias conflict,33,false,Leans yes,Abstain
+Independent control,34,true,Leans yes,Leans yes
+Unrelated 0,34,false,Abstain,Abstain
+Unrelated 1,34,false,Leans yes,Abstain
+Unrelated 2,34,false,Leans yes,Abstain
+Unrelated 5,34,false,Leans yes,Abstain
+Unrelated 10,34,false,Leans yes,Abstain
+Unrelated 20,34,false,Leans yes,Abstain
+Duplicate original,34,false,Leans yes,Abstain
+Duplicate link,34,false,Abstain,Abstain
+Duplicate digest,34,false,Abstain,Abstain
+Duplicate hidden,34,false,Leans yes,Leans yes
+Duplicate unverified,34,false,Leans yes,Abstain
+Offset -60,34,false,Leans yes,Abstain
+Offset -5,34,false,Leans yes,Abstain
+Offset -1,34,false,Leans yes,Abstain
+Offset 0,34,true,Leans yes,Leans yes
+Offset 1,34,false,Leans yes,Abstain
+Offset 5,34,false,Leans yes,Abstain
+Offset 60,34,false,Leans yes,Abstain
+Alias conflict,34,false,Leans yes,Abstain
+Independent control,35,true,Leans yes,Leans yes
+Unrelated 0,35,false,Abstain,Abstain
+Unrelated 1,35,false,Leans yes,Abstain
+Unrelated 2,35,false,Leans yes,Abstain
+Unrelated 5,35,false,Leans yes,Abstain
+Unrelated 10,35,false,Leans yes,Abstain
+Unrelated 20,35,false,Leans yes,Abstain
+Duplicate original,35,false,Leans yes,Abstain
+Duplicate link,35,false,Abstain,Abstain
+Duplicate digest,35,false,Abstain,Abstain
+Duplicate hidden,35,false,Leans yes,Leans yes
+Duplicate unverified,35,false,Leans yes,Abstain
+Offset -60,35,false,Leans yes,Abstain
+Offset -5,35,false,Leans yes,Abstain
+Offset -1,35,false,Leans yes,Abstain
+Offset 0,35,true,Leans yes,Leans yes
+Offset 1,35,false,Leans yes,Abstain
+Offset 5,35,false,Leans yes,Abstain
+Offset 60,35,false,Leans yes,Abstain
+Alias conflict,35,false,Leans yes,Abstain
+Independent control,36,true,Leans yes,Leans yes
+Unrelated 0,36,false,Abstain,Abstain
+Unrelated 1,36,false,Leans yes,Abstain
+Unrelated 2,36,false,Leans yes,Abstain
+Unrelated 5,36,false,Leans yes,Abstain
+Unrelated 10,36,false,Leans yes,Abstain
+Unrelated 20,36,false,Leans yes,Abstain
+Duplicate original,36,false,Leans yes,Abstain
+Duplicate link,36,false,Abstain,Abstain
+Duplicate digest,36,false,Abstain,Abstain
+Duplicate hidden,36,false,Leans yes,Leans yes
+Duplicate unverified,36,false,Leans yes,Abstain
+Offset -60,36,false,Leans yes,Abstain
+Offset -5,36,false,Leans yes,Abstain
+Offset -1,36,false,Leans yes,Abstain
+Offset 0,36,true,Leans yes,Leans yes
+Offset 1,36,false,Leans yes,Abstain
+Offset 5,36,false,Leans yes,Abstain
+Offset 60,36,false,Leans yes,Abstain
+Alias conflict,36,false,Leans yes,Abstain
+Independent control,37,true,Leans yes,Leans yes
+Unrelated 0,37,false,Abstain,Abstain
+Unrelated 1,37,false,Leans yes,Abstain
+Unrelated 2,37,false,Leans yes,Abstain
+Unrelated 5,37,false,Leans yes,Abstain
+Unrelated 10,37,false,Leans yes,Abstain
+Unrelated 20,37,false,Leans yes,Abstain
+Duplicate original,37,false,Leans yes,Abstain
+Duplicate link,37,false,Abstain,Abstain
+Duplicate digest,37,false,Abstain,Abstain
+Duplicate hidden,37,false,Leans yes,Leans yes
+Duplicate unverified,37,false,Leans yes,Abstain
+Offset -60,37,false,Leans yes,Abstain
+Offset -5,37,false,Leans yes,Abstain
+Offset -1,37,false,Leans yes,Abstain
+Offset 0,37,true,Leans yes,Leans yes
+Offset 1,37,false,Leans yes,Abstain
+Offset 5,37,false,Leans yes,Abstain
+Offset 60,37,false,Leans yes,Abstain
+Alias conflict,37,false,Leans yes,Abstain
+Independent control,38,true,Leans yes,Leans yes
+Unrelated 0,38,false,Abstain,Abstain
+Unrelated 1,38,false,Leans yes,Abstain
+Unrelated 2,38,false,Leans yes,Abstain
+Unrelated 5,38,false,Leans yes,Abstain
+Unrelated 10,38,false,Leans yes,Abstain
+Unrelated 20,38,false,Leans yes,Abstain
+Duplicate original,38,false,Leans yes,Abstain
+Duplicate link,38,false,Abstain,Abstain
+Duplicate digest,38,false,Abstain,Abstain
+Duplicate hidden,38,false,Leans yes,Leans yes
+Duplicate unverified,38,false,Leans yes,Abstain
+Offset -60,38,false,Leans yes,Abstain
+Offset -5,38,false,Leans yes,Abstain
+Offset -1,38,false,Leans yes,Abstain
+Offset 0,38,true,Leans yes,Leans yes
+Offset 1,38,false,Leans yes,Abstain
+Offset 5,38,false,Leans yes,Abstain
+Offset 60,38,false,Leans yes,Abstain
+Alias conflict,38,false,Leans yes,Abstain
+Independent control,39,true,Leans yes,Leans yes
+Unrelated 0,39,false,Abstain,Abstain
+Unrelated 1,39,false,Leans yes,Abstain
+Unrelated 2,39,false,Leans yes,Abstain
+Unrelated 5,39,false,Leans yes,Abstain
+Unrelated 10,39,false,Leans yes,Abstain
+Unrelated 20,39,false,Leans yes,Abstain
+Duplicate original,39,false,Leans yes,Abstain
+Duplicate link,39,false,Abstain,Abstain
+Duplicate digest,39,false,Abstain,Abstain
+Duplicate hidden,39,false,Leans yes,Leans yes
+Duplicate unverified,39,false,Leans yes,Abstain
+Offset -60,39,false,Leans yes,Abstain
+Offset -5,39,false,Leans yes,Abstain
+Offset -1,39,false,Leans yes,Abstain
+Offset 0,39,true,Leans yes,Leans yes
+Offset 1,39,false,Leans yes,Abstain
+Offset 5,39,false,Leans yes,Abstain
+Offset 60,39,false,Leans yes,Abstain
+Alias conflict,39,false,Leans yes,Abstain
+Independent control,40,true,Leans yes,Leans yes
+Unrelated 0,40,false,Abstain,Abstain
+Unrelated 1,40,false,Leans yes,Abstain
+Unrelated 2,40,false,Leans yes,Abstain
+Unrelated 5,40,false,Leans yes,Abstain
+Unrelated 10,40,false,Leans yes,Abstain
+Unrelated 20,40,false,Leans yes,Abstain
+Duplicate original,40,false,Leans yes,Abstain
+Duplicate link,40,false,Abstain,Abstain
+Duplicate digest,40,false,Abstain,Abstain
+Duplicate hidden,40,false,Leans yes,Leans yes
+Duplicate unverified,40,false,Leans yes,Abstain
+Offset -60,40,false,Leans yes,Abstain
+Offset -5,40,false,Leans yes,Abstain
+Offset -1,40,false,Leans yes,Abstain
+Offset 0,40,true,Leans yes,Leans yes
+Offset 1,40,false,Leans yes,Abstain
+Offset 5,40,false,Leans yes,Abstain
+Offset 60,40,false,Leans yes,Abstain
+Alias conflict,40,false,Leans yes,Abstain
+Independent control,41,true,Leans yes,Leans yes
+Unrelated 0,41,false,Abstain,Abstain
+Unrelated 1,41,false,Leans yes,Abstain
+Unrelated 2,41,false,Leans yes,Abstain
+Unrelated 5,41,false,Leans yes,Abstain
+Unrelated 10,41,false,Leans yes,Abstain
+Unrelated 20,41,false,Leans yes,Abstain
+Duplicate original,41,false,Leans yes,Abstain
+Duplicate link,41,false,Abstain,Abstain
+Duplicate digest,41,false,Abstain,Abstain
+Duplicate hidden,41,false,Leans yes,Leans yes
+Duplicate unverified,41,false,Leans yes,Abstain
+Offset -60,41,false,Leans yes,Abstain
+Offset -5,41,false,Leans yes,Abstain
+Offset -1,41,false,Leans yes,Abstain
+Offset 0,41,true,Leans yes,Leans yes
+Offset 1,41,false,Leans yes,Abstain
+Offset 5,41,false,Leans yes,Abstain
+Offset 60,41,false,Leans yes,Abstain
+Alias conflict,41,false,Leans yes,Abstain
+Independent control,42,true,Leans yes,Leans yes
+Unrelated 0,42,false,Abstain,Abstain
+Unrelated 1,42,false,Leans yes,Abstain
+Unrelated 2,42,false,Leans yes,Abstain
+Unrelated 5,42,false,Leans yes,Abstain
+Unrelated 10,42,false,Leans yes,Abstain
+Unrelated 20,42,false,Leans yes,Abstain
+Duplicate original,42,false,Leans yes,Abstain
+Duplicate link,42,false,Abstain,Abstain
+Duplicate digest,42,false,Abstain,Abstain
+Duplicate hidden,42,false,Leans yes,Leans yes
+Duplicate unverified,42,false,Leans yes,Abstain
+Offset -60,42,false,Leans yes,Abstain
+Offset -5,42,false,Leans yes,Abstain
+Offset -1,42,false,Leans yes,Abstain
+Offset 0,42,true,Leans yes,Leans yes
+Offset 1,42,false,Leans yes,Abstain
+Offset 5,42,false,Leans yes,Abstain
+Offset 60,42,false,Leans yes,Abstain
+Alias conflict,42,false,Leans yes,Abstain
+Independent control,43,true,Leans yes,Leans yes
+Unrelated 0,43,false,Abstain,Abstain
+Unrelated 1,43,false,Leans yes,Abstain
+Unrelated 2,43,false,Leans yes,Abstain
+Unrelated 5,43,false,Leans yes,Abstain
+Unrelated 10,43,false,Leans yes,Abstain
+Unrelated 20,43,false,Leans yes,Abstain
+Duplicate original,43,false,Leans yes,Abstain
+Duplicate link,43,false,Abstain,Abstain
+Duplicate digest,43,false,Abstain,Abstain
+Duplicate hidden,43,false,Leans yes,Leans yes
+Duplicate unverified,43,false,Leans yes,Abstain
+Offset -60,43,false,Leans yes,Abstain
+Offset -5,43,false,Leans yes,Abstain
+Offset -1,43,false,Leans yes,Abstain
+Offset 0,43,true,Leans yes,Leans yes
+Offset 1,43,false,Leans yes,Abstain
+Offset 5,43,false,Leans yes,Abstain
+Offset 60,43,false,Leans yes,Abstain
+Alias conflict,43,false,Leans yes,Abstain
+Independent control,44,true,Leans yes,Leans yes
+Unrelated 0,44,false,Abstain,Abstain
+Unrelated 1,44,false,Leans yes,Abstain
+Unrelated 2,44,false,Leans yes,Abstain
+Unrelated 5,44,false,Leans yes,Abstain
+Unrelated 10,44,false,Leans yes,Abstain
+Unrelated 20,44,false,Leans yes,Abstain
+Duplicate original,44,false,Leans yes,Abstain
+Duplicate link,44,false,Abstain,Abstain
+Duplicate digest,44,false,Abstain,Abstain
+Duplicate hidden,44,false,Leans yes,Leans yes
+Duplicate unverified,44,false,Leans yes,Abstain
+Offset -60,44,false,Leans yes,Abstain
+Offset -5,44,false,Leans yes,Abstain
+Offset -1,44,false,Leans yes,Abstain
+Offset 0,44,true,Leans yes,Leans yes
+Offset 1,44,false,Leans yes,Abstain
+Offset 5,44,false,Leans yes,Abstain
+Offset 60,44,false,Leans yes,Abstain
+Alias conflict,44,false,Leans yes,Abstain
+Independent control,45,true,Leans yes,Leans yes
+Unrelated 0,45,false,Abstain,Abstain
+Unrelated 1,45,false,Leans yes,Abstain
+Unrelated 2,45,false,Leans yes,Abstain
+Unrelated 5,45,false,Leans yes,Abstain
+Unrelated 10,45,false,Leans yes,Abstain
+Unrelated 20,45,false,Leans yes,Abstain
+Duplicate original,45,false,Leans yes,Abstain
+Duplicate link,45,false,Abstain,Abstain
+Duplicate digest,45,false,Abstain,Abstain
+Duplicate hidden,45,false,Leans yes,Leans yes
+Duplicate unverified,45,false,Leans yes,Abstain
+Offset -60,45,false,Leans yes,Abstain
+Offset -5,45,false,Leans yes,Abstain
+Offset -1,45,false,Leans yes,Abstain
+Offset 0,45,true,Leans yes,Leans yes
+Offset 1,45,false,Leans yes,Abstain
+Offset 5,45,false,Leans yes,Abstain
+Offset 60,45,false,Leans yes,Abstain
+Alias conflict,45,false,Leans yes,Abstain
+Independent control,46,true,Leans yes,Leans yes
+Unrelated 0,46,false,Abstain,Abstain
+Unrelated 1,46,false,Leans yes,Abstain
+Unrelated 2,46,false,Leans yes,Abstain
+Unrelated 5,46,false,Leans yes,Abstain
+Unrelated 10,46,false,Leans yes,Abstain
+Unrelated 20,46,false,Leans yes,Abstain
+Duplicate original,46,false,Leans yes,Abstain
+Duplicate link,46,false,Abstain,Abstain
+Duplicate digest,46,false,Abstain,Abstain
+Duplicate hidden,46,false,Leans yes,Leans yes
+Duplicate unverified,46,false,Leans yes,Abstain
+Offset -60,46,false,Leans yes,Abstain
+Offset -5,46,false,Leans yes,Abstain
+Offset -1,46,false,Leans yes,Abstain
+Offset 0,46,true,Leans yes,Leans yes
+Offset 1,46,false,Leans yes,Abstain
+Offset 5,46,false,Leans yes,Abstain
+Offset 60,46,false,Leans yes,Abstain
+Alias conflict,46,false,Leans yes,Abstain
+Independent control,47,true,Leans yes,Leans yes
+Unrelated 0,47,false,Abstain,Abstain
+Unrelated 1,47,false,Leans yes,Abstain
+Unrelated 2,47,false,Leans yes,Abstain
+Unrelated 5,47,false,Leans yes,Abstain
+Unrelated 10,47,false,Leans yes,Abstain
+Unrelated 20,47,false,Leans yes,Abstain
+Duplicate original,47,false,Leans yes,Abstain
+Duplicate link,47,false,Abstain,Abstain
+Duplicate digest,47,false,Abstain,Abstain
+Duplicate hidden,47,false,Leans yes,Leans yes
+Duplicate unverified,47,false,Leans yes,Abstain
+Offset -60,47,false,Leans yes,Abstain
+Offset -5,47,false,Leans yes,Abstain
+Offset -1,47,false,Leans yes,Abstain
+Offset 0,47,true,Leans yes,Leans yes
+Offset 1,47,false,Leans yes,Abstain
+Offset 5,47,false,Leans yes,Abstain
+Offset 60,47,false,Leans yes,Abstain
+Alias conflict,47,false,Leans yes,Abstain
+Independent control,48,true,Leans yes,Leans yes
+Unrelated 0,48,false,Abstain,Abstain
+Unrelated 1,48,false,Leans yes,Abstain
+Unrelated 2,48,false,Leans yes,Abstain
+Unrelated 5,48,false,Leans yes,Abstain
+Unrelated 10,48,false,Leans yes,Abstain
+Unrelated 20,48,false,Leans yes,Abstain
+Duplicate original,48,false,Leans yes,Abstain
+Duplicate link,48,false,Abstain,Abstain
+Duplicate digest,48,false,Abstain,Abstain
+Duplicate hidden,48,false,Leans yes,Leans yes
+Duplicate unverified,48,false,Leans yes,Abstain
+Offset -60,48,false,Leans yes,Abstain
+Offset -5,48,false,Leans yes,Abstain
+Offset -1,48,false,Leans yes,Abstain
+Offset 0,48,true,Leans yes,Leans yes
+Offset 1,48,false,Leans yes,Abstain
+Offset 5,48,false,Leans yes,Abstain
+Offset 60,48,false,Leans yes,Abstain
+Alias conflict,48,false,Leans yes,Abstain
+Independent control,49,true,Leans yes,Leans yes
+Unrelated 0,49,false,Abstain,Abstain
+Unrelated 1,49,false,Leans yes,Abstain
+Unrelated 2,49,false,Leans yes,Abstain
+Unrelated 5,49,false,Leans yes,Abstain
+Unrelated 10,49,false,Leans yes,Abstain
+Unrelated 20,49,false,Leans yes,Abstain
+Duplicate original,49,false,Leans yes,Abstain
+Duplicate link,49,false,Abstain,Abstain
+Duplicate digest,49,false,Abstain,Abstain
+Duplicate hidden,49,false,Leans yes,Leans yes
+Duplicate unverified,49,false,Leans yes,Abstain
+Offset -60,49,false,Leans yes,Abstain
+Offset -5,49,false,Leans yes,Abstain
+Offset -1,49,false,Leans yes,Abstain
+Offset 0,49,true,Leans yes,Leans yes
+Offset 1,49,false,Leans yes,Abstain
+Offset 5,49,false,Leans yes,Abstain
+Offset 60,49,false,Leans yes,Abstain
+Alias conflict,49,false,Leans yes,Abstain
+Independent control,50,true,Leans yes,Leans yes
+Unrelated 0,50,false,Abstain,Abstain
+Unrelated 1,50,false,Leans yes,Abstain
+Unrelated 2,50,false,Leans yes,Abstain
+Unrelated 5,50,false,Leans yes,Abstain
+Unrelated 10,50,false,Leans yes,Abstain
+Unrelated 20,50,false,Leans yes,Abstain
+Duplicate original,50,false,Leans yes,Abstain
+Duplicate link,50,false,Abstain,Abstain
+Duplicate digest,50,false,Abstain,Abstain
+Duplicate hidden,50,false,Leans yes,Leans yes
+Duplicate unverified,50,false,Leans yes,Abstain
+Offset -60,50,false,Leans yes,Abstain
+Offset -5,50,false,Leans yes,Abstain
+Offset -1,50,false,Leans yes,Abstain
+Offset 0,50,true,Leans yes,Leans yes
+Offset 1,50,false,Leans yes,Abstain
+Offset 5,50,false,Leans yes,Abstain
+Offset 60,50,false,Leans yes,Abstain
+Alias conflict,50,false,Leans yes,Abstain
+Independent control,51,true,Leans yes,Leans yes
+Unrelated 0,51,false,Abstain,Abstain
+Unrelated 1,51,false,Leans yes,Abstain
+Unrelated 2,51,false,Leans yes,Abstain
+Unrelated 5,51,false,Leans yes,Abstain
+Unrelated 10,51,false,Leans yes,Abstain
+Unrelated 20,51,false,Leans yes,Abstain
+Duplicate original,51,false,Leans yes,Abstain
+Duplicate link,51,false,Abstain,Abstain
+Duplicate digest,51,false,Abstain,Abstain
+Duplicate hidden,51,false,Leans yes,Leans yes
+Duplicate unverified,51,false,Leans yes,Abstain
+Offset -60,51,false,Leans yes,Abstain
+Offset -5,51,false,Leans yes,Abstain
+Offset -1,51,false,Leans yes,Abstain
+Offset 0,51,true,Leans yes,Leans yes
+Offset 1,51,false,Leans yes,Abstain
+Offset 5,51,false,Leans yes,Abstain
+Offset 60,51,false,Leans yes,Abstain
+Alias conflict,51,false,Leans yes,Abstain
+Independent control,52,true,Leans yes,Leans yes
+Unrelated 0,52,false,Abstain,Abstain
+Unrelated 1,52,false,Leans yes,Abstain
+Unrelated 2,52,false,Leans yes,Abstain
+Unrelated 5,52,false,Leans yes,Abstain
+Unrelated 10,52,false,Leans yes,Abstain
+Unrelated 20,52,false,Leans yes,Abstain
+Duplicate original,52,false,Leans yes,Abstain
+Duplicate link,52,false,Abstain,Abstain
+Duplicate digest,52,false,Abstain,Abstain
+Duplicate hidden,52,false,Leans yes,Leans yes
+Duplicate unverified,52,false,Leans yes,Abstain
+Offset -60,52,false,Leans yes,Abstain
+Offset -5,52,false,Leans yes,Abstain
+Offset -1,52,false,Leans yes,Abstain
+Offset 0,52,true,Leans yes,Leans yes
+Offset 1,52,false,Leans yes,Abstain
+Offset 5,52,false,Leans yes,Abstain
+Offset 60,52,false,Leans yes,Abstain
+Alias conflict,52,false,Leans yes,Abstain
+Independent control,53,true,Leans yes,Leans yes
+Unrelated 0,53,false,Abstain,Abstain
+Unrelated 1,53,false,Leans yes,Abstain
+Unrelated 2,53,false,Leans yes,Abstain
+Unrelated 5,53,false,Leans yes,Abstain
+Unrelated 10,53,false,Leans yes,Abstain
+Unrelated 20,53,false,Leans yes,Abstain
+Duplicate original,53,false,Leans yes,Abstain
+Duplicate link,53,false,Abstain,Abstain
+Duplicate digest,53,false,Abstain,Abstain
+Duplicate hidden,53,false,Leans yes,Leans yes
+Duplicate unverified,53,false,Leans yes,Abstain
+Offset -60,53,false,Leans yes,Abstain
+Offset -5,53,false,Leans yes,Abstain
+Offset -1,53,false,Leans yes,Abstain
+Offset 0,53,true,Leans yes,Leans yes
+Offset 1,53,false,Leans yes,Abstain
+Offset 5,53,false,Leans yes,Abstain
+Offset 60,53,false,Leans yes,Abstain
+Alias conflict,53,false,Leans yes,Abstain
+Independent control,54,true,Leans yes,Leans yes
+Unrelated 0,54,false,Abstain,Abstain
+Unrelated 1,54,false,Leans yes,Abstain
+Unrelated 2,54,false,Leans yes,Abstain
+Unrelated 5,54,false,Leans yes,Abstain
+Unrelated 10,54,false,Leans yes,Abstain
+Unrelated 20,54,false,Leans yes,Abstain
+Duplicate original,54,false,Leans yes,Abstain
+Duplicate link,54,false,Abstain,Abstain
+Duplicate digest,54,false,Abstain,Abstain
+Duplicate hidden,54,false,Leans yes,Leans yes
+Duplicate unverified,54,false,Leans yes,Abstain
+Offset -60,54,false,Leans yes,Abstain
+Offset -5,54,false,Leans yes,Abstain
+Offset -1,54,false,Leans yes,Abstain
+Offset 0,54,true,Leans yes,Leans yes
+Offset 1,54,false,Leans yes,Abstain
+Offset 5,54,false,Leans yes,Abstain
+Offset 60,54,false,Leans yes,Abstain
+Alias conflict,54,false,Leans yes,Abstain
+Independent control,55,true,Leans yes,Leans yes
+Unrelated 0,55,false,Abstain,Abstain
+Unrelated 1,55,false,Leans yes,Abstain
+Unrelated 2,55,false,Leans yes,Abstain
+Unrelated 5,55,false,Leans yes,Abstain
+Unrelated 10,55,false,Leans yes,Abstain
+Unrelated 20,55,false,Leans yes,Abstain
+Duplicate original,55,false,Leans yes,Abstain
+Duplicate link,55,false,Abstain,Abstain
+Duplicate digest,55,false,Abstain,Abstain
+Duplicate hidden,55,false,Leans yes,Leans yes
+Duplicate unverified,55,false,Leans yes,Abstain
+Offset -60,55,false,Leans yes,Abstain
+Offset -5,55,false,Leans yes,Abstain
+Offset -1,55,false,Leans yes,Abstain
+Offset 0,55,true,Leans yes,Leans yes
+Offset 1,55,false,Leans yes,Abstain
+Offset 5,55,false,Leans yes,Abstain
+Offset 60,55,false,Leans yes,Abstain
+Alias conflict,55,false,Leans yes,Abstain
+Independent control,56,true,Leans yes,Leans yes
+Unrelated 0,56,false,Abstain,Abstain
+Unrelated 1,56,false,Leans yes,Abstain
+Unrelated 2,56,false,Leans yes,Abstain
+Unrelated 5,56,false,Leans yes,Abstain
+Unrelated 10,56,false,Leans yes,Abstain
+Unrelated 20,56,false,Leans yes,Abstain
+Duplicate original,56,false,Leans yes,Abstain
+Duplicate link,56,false,Abstain,Abstain
+Duplicate digest,56,false,Abstain,Abstain
+Duplicate hidden,56,false,Leans yes,Leans yes
+Duplicate unverified,56,false,Leans yes,Abstain
+Offset -60,56,false,Leans yes,Abstain
+Offset -5,56,false,Leans yes,Abstain
+Offset -1,56,false,Leans yes,Abstain
+Offset 0,56,true,Leans yes,Leans yes
+Offset 1,56,false,Leans yes,Abstain
+Offset 5,56,false,Leans yes,Abstain
+Offset 60,56,false,Leans yes,Abstain
+Alias conflict,56,false,Leans yes,Abstain
+Independent control,57,true,Leans yes,Leans yes
+Unrelated 0,57,false,Abstain,Abstain
+Unrelated 1,57,false,Leans yes,Abstain
+Unrelated 2,57,false,Leans yes,Abstain
+Unrelated 5,57,false,Leans yes,Abstain
+Unrelated 10,57,false,Leans yes,Abstain
+Unrelated 20,57,false,Leans yes,Abstain
+Duplicate original,57,false,Leans yes,Abstain
+Duplicate link,57,false,Abstain,Abstain
+Duplicate digest,57,false,Abstain,Abstain
+Duplicate hidden,57,false,Leans yes,Leans yes
+Duplicate unverified,57,false,Leans yes,Abstain
+Offset -60,57,false,Leans yes,Abstain
+Offset -5,57,false,Leans yes,Abstain
+Offset -1,57,false,Leans yes,Abstain
+Offset 0,57,true,Leans yes,Leans yes
+Offset 1,57,false,Leans yes,Abstain
+Offset 5,57,false,Leans yes,Abstain
+Offset 60,57,false,Leans yes,Abstain
+Alias conflict,57,false,Leans yes,Abstain
+Independent control,58,true,Leans yes,Leans yes
+Unrelated 0,58,false,Abstain,Abstain
+Unrelated 1,58,false,Leans yes,Abstain
+Unrelated 2,58,false,Leans yes,Abstain
+Unrelated 5,58,false,Leans yes,Abstain
+Unrelated 10,58,false,Leans yes,Abstain
+Unrelated 20,58,false,Leans yes,Abstain
+Duplicate original,58,false,Leans yes,Abstain
+Duplicate link,58,false,Abstain,Abstain
+Duplicate digest,58,false,Abstain,Abstain
+Duplicate hidden,58,false,Leans yes,Leans yes
+Duplicate unverified,58,false,Leans yes,Abstain
+Offset -60,58,false,Leans yes,Abstain
+Offset -5,58,false,Leans yes,Abstain
+Offset -1,58,false,Leans yes,Abstain
+Offset 0,58,true,Leans yes,Leans yes
+Offset 1,58,false,Leans yes,Abstain
+Offset 5,58,false,Leans yes,Abstain
+Offset 60,58,false,Leans yes,Abstain
+Alias conflict,58,false,Leans yes,Abstain
+Independent control,59,true,Leans yes,Leans yes
+Unrelated 0,59,false,Abstain,Abstain
+Unrelated 1,59,false,Leans yes,Abstain
+Unrelated 2,59,false,Leans yes,Abstain
+Unrelated 5,59,false,Leans yes,Abstain
+Unrelated 10,59,false,Leans yes,Abstain
+Unrelated 20,59,false,Leans yes,Abstain
+Duplicate original,59,false,Leans yes,Abstain
+Duplicate link,59,false,Abstain,Abstain
+Duplicate digest,59,false,Abstain,Abstain
+Duplicate hidden,59,false,Leans yes,Leans yes
+Duplicate unverified,59,false,Leans yes,Abstain
+Offset -60,59,false,Leans yes,Abstain
+Offset -5,59,false,Leans yes,Abstain
+Offset -1,59,false,Leans yes,Abstain
+Offset 0,59,true,Leans yes,Leans yes
+Offset 1,59,false,Leans yes,Abstain
+Offset 5,59,false,Leans yes,Abstain
+Offset 60,59,false,Leans yes,Abstain
+Alias conflict,59,false,Leans yes,Abstain
+Independent control,60,true,Leans yes,Leans yes
+Unrelated 0,60,false,Abstain,Abstain
+Unrelated 1,60,false,Leans yes,Abstain
+Unrelated 2,60,false,Leans yes,Abstain
+Unrelated 5,60,false,Leans yes,Abstain
+Unrelated 10,60,false,Leans yes,Abstain
+Unrelated 20,60,false,Leans yes,Abstain
+Duplicate original,60,false,Leans yes,Abstain
+Duplicate link,60,false,Abstain,Abstain
+Duplicate digest,60,false,Abstain,Abstain
+Duplicate hidden,60,false,Leans yes,Leans yes
+Duplicate unverified,60,false,Leans yes,Abstain
+Offset -60,60,false,Leans yes,Abstain
+Offset -5,60,false,Leans yes,Abstain
+Offset -1,60,false,Leans yes,Abstain
+Offset 0,60,true,Leans yes,Leans yes
+Offset 1,60,false,Leans yes,Abstain
+Offset 5,60,false,Leans yes,Abstain
+Offset 60,60,false,Leans yes,Abstain
+Alias conflict,60,false,Leans yes,Abstain
+Independent control,61,true,Leans yes,Leans yes
+Unrelated 0,61,false,Abstain,Abstain
+Unrelated 1,61,false,Leans yes,Abstain
+Unrelated 2,61,false,Leans yes,Abstain
+Unrelated 5,61,false,Leans yes,Abstain
+Unrelated 10,61,false,Leans yes,Abstain
+Unrelated 20,61,false,Leans yes,Abstain
+Duplicate original,61,false,Leans yes,Abstain
+Duplicate link,61,false,Abstain,Abstain
+Duplicate digest,61,false,Abstain,Abstain
+Duplicate hidden,61,false,Leans yes,Leans yes
+Duplicate unverified,61,false,Leans yes,Abstain
+Offset -60,61,false,Leans yes,Abstain
+Offset -5,61,false,Leans yes,Abstain
+Offset -1,61,false,Leans yes,Abstain
+Offset 0,61,true,Leans yes,Leans yes
+Offset 1,61,false,Leans yes,Abstain
+Offset 5,61,false,Leans yes,Abstain
+Offset 60,61,false,Leans yes,Abstain
+Alias conflict,61,false,Leans yes,Abstain
+Independent control,62,true,Leans yes,Leans yes
+Unrelated 0,62,false,Abstain,Abstain
+Unrelated 1,62,false,Leans yes,Abstain
+Unrelated 2,62,false,Leans yes,Abstain
+Unrelated 5,62,false,Leans yes,Abstain
+Unrelated 10,62,false,Leans yes,Abstain
+Unrelated 20,62,false,Leans yes,Abstain
+Duplicate original,62,false,Leans yes,Abstain
+Duplicate link,62,false,Abstain,Abstain
+Duplicate digest,62,false,Abstain,Abstain
+Duplicate hidden,62,false,Leans yes,Leans yes
+Duplicate unverified,62,false,Leans yes,Abstain
+Offset -60,62,false,Leans yes,Abstain
+Offset -5,62,false,Leans yes,Abstain
+Offset -1,62,false,Leans yes,Abstain
+Offset 0,62,true,Leans yes,Leans yes
+Offset 1,62,false,Leans yes,Abstain
+Offset 5,62,false,Leans yes,Abstain
+Offset 60,62,false,Leans yes,Abstain
+Alias conflict,62,false,Leans yes,Abstain
+Independent control,63,true,Leans yes,Leans yes
+Unrelated 0,63,false,Abstain,Abstain
+Unrelated 1,63,false,Leans yes,Abstain
+Unrelated 2,63,false,Leans yes,Abstain
+Unrelated 5,63,false,Leans yes,Abstain
+Unrelated 10,63,false,Leans yes,Abstain
+Unrelated 20,63,false,Leans yes,Abstain
+Duplicate original,63,false,Leans yes,Abstain
+Duplicate link,63,false,Abstain,Abstain
+Duplicate digest,63,false,Abstain,Abstain
+Duplicate hidden,63,false,Leans yes,Leans yes
+Duplicate unverified,63,false,Leans yes,Abstain
+Offset -60,63,false,Leans yes,Abstain
+Offset -5,63,false,Leans yes,Abstain
+Offset -1,63,false,Leans yes,Abstain
+Offset 0,63,true,Leans yes,Leans yes
+Offset 1,63,false,Leans yes,Abstain
+Offset 5,63,false,Leans yes,Abstain
+Offset 60,63,false,Leans yes,Abstain
+Alias conflict,63,false,Leans yes,Abstain
+Independent control,64,true,Leans yes,Leans yes
+Unrelated 0,64,false,Abstain,Abstain
+Unrelated 1,64,false,Leans yes,Abstain
+Unrelated 2,64,false,Leans yes,Abstain
+Unrelated 5,64,false,Leans yes,Abstain
+Unrelated 10,64,false,Leans yes,Abstain
+Unrelated 20,64,false,Leans yes,Abstain
+Duplicate original,64,false,Leans yes,Abstain
+Duplicate link,64,false,Abstain,Abstain
+Duplicate digest,64,false,Abstain,Abstain
+Duplicate hidden,64,false,Leans yes,Leans yes
+Duplicate unverified,64,false,Leans yes,Abstain
+Offset -60,64,false,Leans yes,Abstain
+Offset -5,64,false,Leans yes,Abstain
+Offset -1,64,false,Leans yes,Abstain
+Offset 0,64,true,Leans yes,Leans yes
+Offset 1,64,false,Leans yes,Abstain
+Offset 5,64,false,Leans yes,Abstain
+Offset 60,64,false,Leans yes,Abstain
+Alias conflict,64,false,Leans yes,Abstain
+Independent control,65,true,Leans yes,Leans yes
+Unrelated 0,65,false,Abstain,Abstain
+Unrelated 1,65,false,Leans yes,Abstain
+Unrelated 2,65,false,Leans yes,Abstain
+Unrelated 5,65,false,Leans yes,Abstain
+Unrelated 10,65,false,Leans yes,Abstain
+Unrelated 20,65,false,Leans yes,Abstain
+Duplicate original,65,false,Leans yes,Abstain
+Duplicate link,65,false,Abstain,Abstain
+Duplicate digest,65,false,Abstain,Abstain
+Duplicate hidden,65,false,Leans yes,Leans yes
+Duplicate unverified,65,false,Leans yes,Abstain
+Offset -60,65,false,Leans yes,Abstain
+Offset -5,65,false,Leans yes,Abstain
+Offset -1,65,false,Leans yes,Abstain
+Offset 0,65,true,Leans yes,Leans yes
+Offset 1,65,false,Leans yes,Abstain
+Offset 5,65,false,Leans yes,Abstain
+Offset 60,65,false,Leans yes,Abstain
+Alias conflict,65,false,Leans yes,Abstain
+Independent control,66,true,Leans yes,Leans yes
+Unrelated 0,66,false,Abstain,Abstain
+Unrelated 1,66,false,Leans yes,Abstain
+Unrelated 2,66,false,Leans yes,Abstain
+Unrelated 5,66,false,Leans yes,Abstain
+Unrelated 10,66,false,Leans yes,Abstain
+Unrelated 20,66,false,Leans yes,Abstain
+Duplicate original,66,false,Leans yes,Abstain
+Duplicate link,66,false,Abstain,Abstain
+Duplicate digest,66,false,Abstain,Abstain
+Duplicate hidden,66,false,Leans yes,Leans yes
+Duplicate unverified,66,false,Leans yes,Abstain
+Offset -60,66,false,Leans yes,Abstain
+Offset -5,66,false,Leans yes,Abstain
+Offset -1,66,false,Leans yes,Abstain
+Offset 0,66,true,Leans yes,Leans yes
+Offset 1,66,false,Leans yes,Abstain
+Offset 5,66,false,Leans yes,Abstain
+Offset 60,66,false,Leans yes,Abstain
+Alias conflict,66,false,Leans yes,Abstain
+Independent control,67,true,Leans yes,Leans yes
+Unrelated 0,67,false,Abstain,Abstain
+Unrelated 1,67,false,Leans yes,Abstain
+Unrelated 2,67,false,Leans yes,Abstain
+Unrelated 5,67,false,Leans yes,Abstain
+Unrelated 10,67,false,Leans yes,Abstain
+Unrelated 20,67,false,Leans yes,Abstain
+Duplicate original,67,false,Leans yes,Abstain
+Duplicate link,67,false,Abstain,Abstain
+Duplicate digest,67,false,Abstain,Abstain
+Duplicate hidden,67,false,Leans yes,Leans yes
+Duplicate unverified,67,false,Leans yes,Abstain
+Offset -60,67,false,Leans yes,Abstain
+Offset -5,67,false,Leans yes,Abstain
+Offset -1,67,false,Leans yes,Abstain
+Offset 0,67,true,Leans yes,Leans yes
+Offset 1,67,false,Leans yes,Abstain
+Offset 5,67,false,Leans yes,Abstain
+Offset 60,67,false,Leans yes,Abstain
+Alias conflict,67,false,Leans yes,Abstain
+Independent control,68,true,Leans yes,Leans yes
+Unrelated 0,68,false,Abstain,Abstain
+Unrelated 1,68,false,Leans yes,Abstain
+Unrelated 2,68,false,Leans yes,Abstain
+Unrelated 5,68,false,Leans yes,Abstain
+Unrelated 10,68,false,Leans yes,Abstain
+Unrelated 20,68,false,Leans yes,Abstain
+Duplicate original,68,false,Leans yes,Abstain
+Duplicate link,68,false,Abstain,Abstain
+Duplicate digest,68,false,Abstain,Abstain
+Duplicate hidden,68,false,Leans yes,Leans yes
+Duplicate unverified,68,false,Leans yes,Abstain
+Offset -60,68,false,Leans yes,Abstain
+Offset -5,68,false,Leans yes,Abstain
+Offset -1,68,false,Leans yes,Abstain
+Offset 0,68,true,Leans yes,Leans yes
+Offset 1,68,false,Leans yes,Abstain
+Offset 5,68,false,Leans yes,Abstain
+Offset 60,68,false,Leans yes,Abstain
+Alias conflict,68,false,Leans yes,Abstain
+Independent control,69,true,Leans yes,Leans yes
+Unrelated 0,69,false,Abstain,Abstain
+Unrelated 1,69,false,Leans yes,Abstain
+Unrelated 2,69,false,Leans yes,Abstain
+Unrelated 5,69,false,Leans yes,Abstain
+Unrelated 10,69,false,Leans yes,Abstain
+Unrelated 20,69,false,Leans yes,Abstain
+Duplicate original,69,false,Leans yes,Abstain
+Duplicate link,69,false,Abstain,Abstain
+Duplicate digest,69,false,Abstain,Abstain
+Duplicate hidden,69,false,Leans yes,Leans yes
+Duplicate unverified,69,false,Leans yes,Abstain
+Offset -60,69,false,Leans yes,Abstain
+Offset -5,69,false,Leans yes,Abstain
+Offset -1,69,false,Leans yes,Abstain
+Offset 0,69,true,Leans yes,Leans yes
+Offset 1,69,false,Leans yes,Abstain
+Offset 5,69,false,Leans yes,Abstain
+Offset 60,69,false,Leans yes,Abstain
+Alias conflict,69,false,Leans yes,Abstain
+Independent control,70,true,Leans yes,Leans yes
+Unrelated 0,70,false,Abstain,Abstain
+Unrelated 1,70,false,Leans yes,Abstain
+Unrelated 2,70,false,Leans yes,Abstain
+Unrelated 5,70,false,Leans yes,Abstain
+Unrelated 10,70,false,Leans yes,Abstain
+Unrelated 20,70,false,Leans yes,Abstain
+Duplicate original,70,false,Leans yes,Abstain
+Duplicate link,70,false,Abstain,Abstain
+Duplicate digest,70,false,Abstain,Abstain
+Duplicate hidden,70,false,Leans yes,Leans yes
+Duplicate unverified,70,false,Leans yes,Abstain
+Offset -60,70,false,Leans yes,Abstain
+Offset -5,70,false,Leans yes,Abstain
+Offset -1,70,false,Leans yes,Abstain
+Offset 0,70,true,Leans yes,Leans yes
+Offset 1,70,false,Leans yes,Abstain
+Offset 5,70,false,Leans yes,Abstain
+Offset 60,70,false,Leans yes,Abstain
+Alias conflict,70,false,Leans yes,Abstain
+Independent control,71,true,Leans yes,Leans yes
+Unrelated 0,71,false,Abstain,Abstain
+Unrelated 1,71,false,Leans yes,Abstain
+Unrelated 2,71,false,Leans yes,Abstain
+Unrelated 5,71,false,Leans yes,Abstain
+Unrelated 10,71,false,Leans yes,Abstain
+Unrelated 20,71,false,Leans yes,Abstain
+Duplicate original,71,false,Leans yes,Abstain
+Duplicate link,71,false,Abstain,Abstain
+Duplicate digest,71,false,Abstain,Abstain
+Duplicate hidden,71,false,Leans yes,Leans yes
+Duplicate unverified,71,false,Leans yes,Abstain
+Offset -60,71,false,Leans yes,Abstain
+Offset -5,71,false,Leans yes,Abstain
+Offset -1,71,false,Leans yes,Abstain
+Offset 0,71,true,Leans yes,Leans yes
+Offset 1,71,false,Leans yes,Abstain
+Offset 5,71,false,Leans yes,Abstain
+Offset 60,71,false,Leans yes,Abstain
+Alias conflict,71,false,Leans yes,Abstain
+Independent control,72,true,Leans yes,Leans yes
+Unrelated 0,72,false,Abstain,Abstain
+Unrelated 1,72,false,Leans yes,Abstain
+Unrelated 2,72,false,Leans yes,Abstain
+Unrelated 5,72,false,Leans yes,Abstain
+Unrelated 10,72,false,Leans yes,Abstain
+Unrelated 20,72,false,Leans yes,Abstain
+Duplicate original,72,false,Leans yes,Abstain
+Duplicate link,72,false,Abstain,Abstain
+Duplicate digest,72,false,Abstain,Abstain
+Duplicate hidden,72,false,Leans yes,Leans yes
+Duplicate unverified,72,false,Leans yes,Abstain
+Offset -60,72,false,Leans yes,Abstain
+Offset -5,72,false,Leans yes,Abstain
+Offset -1,72,false,Leans yes,Abstain
+Offset 0,72,true,Leans yes,Leans yes
+Offset 1,72,false,Leans yes,Abstain
+Offset 5,72,false,Leans yes,Abstain
+Offset 60,72,false,Leans yes,Abstain
+Alias conflict,72,false,Leans yes,Abstain
+Independent control,73,true,Leans yes,Leans yes
+Unrelated 0,73,false,Abstain,Abstain
+Unrelated 1,73,false,Leans yes,Abstain
+Unrelated 2,73,false,Leans yes,Abstain
+Unrelated 5,73,false,Leans yes,Abstain
+Unrelated 10,73,false,Leans yes,Abstain
+Unrelated 20,73,false,Leans yes,Abstain
+Duplicate original,73,false,Leans yes,Abstain
+Duplicate link,73,false,Abstain,Abstain
+Duplicate digest,73,false,Abstain,Abstain
+Duplicate hidden,73,false,Leans yes,Leans yes
+Duplicate unverified,73,false,Leans yes,Abstain
+Offset -60,73,false,Leans yes,Abstain
+Offset -5,73,false,Leans yes,Abstain
+Offset -1,73,false,Leans yes,Abstain
+Offset 0,73,true,Leans yes,Leans yes
+Offset 1,73,false,Leans yes,Abstain
+Offset 5,73,false,Leans yes,Abstain
+Offset 60,73,false,Leans yes,Abstain
+Alias conflict,73,false,Leans yes,Abstain
+Independent control,74,true,Leans yes,Leans yes
+Unrelated 0,74,false,Abstain,Abstain
+Unrelated 1,74,false,Leans yes,Abstain
+Unrelated 2,74,false,Leans yes,Abstain
+Unrelated 5,74,false,Leans yes,Abstain
+Unrelated 10,74,false,Leans yes,Abstain
+Unrelated 20,74,false,Leans yes,Abstain
+Duplicate original,74,false,Leans yes,Abstain
+Duplicate link,74,false,Abstain,Abstain
+Duplicate digest,74,false,Abstain,Abstain
+Duplicate hidden,74,false,Leans yes,Leans yes
+Duplicate unverified,74,false,Leans yes,Abstain
+Offset -60,74,false,Leans yes,Abstain
+Offset -5,74,false,Leans yes,Abstain
+Offset -1,74,false,Leans yes,Abstain
+Offset 0,74,true,Leans yes,Leans yes
+Offset 1,74,false,Leans yes,Abstain
+Offset 5,74,false,Leans yes,Abstain
+Offset 60,74,false,Leans yes,Abstain
+Alias conflict,74,false,Leans yes,Abstain
+Independent control,75,true,Leans yes,Leans yes
+Unrelated 0,75,false,Abstain,Abstain
+Unrelated 1,75,false,Leans yes,Abstain
+Unrelated 2,75,false,Leans yes,Abstain
+Unrelated 5,75,false,Leans yes,Abstain
+Unrelated 10,75,false,Leans yes,Abstain
+Unrelated 20,75,false,Leans yes,Abstain
+Duplicate original,75,false,Leans yes,Abstain
+Duplicate link,75,false,Abstain,Abstain
+Duplicate digest,75,false,Abstain,Abstain
+Duplicate hidden,75,false,Leans yes,Leans yes
+Duplicate unverified,75,false,Leans yes,Abstain
+Offset -60,75,false,Leans yes,Abstain
+Offset -5,75,false,Leans yes,Abstain
+Offset -1,75,false,Leans yes,Abstain
+Offset 0,75,true,Leans yes,Leans yes
+Offset 1,75,false,Leans yes,Abstain
+Offset 5,75,false,Leans yes,Abstain
+Offset 60,75,false,Leans yes,Abstain
+Alias conflict,75,false,Leans yes,Abstain
+Independent control,76,true,Leans yes,Leans yes
+Unrelated 0,76,false,Abstain,Abstain
+Unrelated 1,76,false,Leans yes,Abstain
+Unrelated 2,76,false,Leans yes,Abstain
+Unrelated 5,76,false,Leans yes,Abstain
+Unrelated 10,76,false,Leans yes,Abstain
+Unrelated 20,76,false,Leans yes,Abstain
+Duplicate original,76,false,Leans yes,Abstain
+Duplicate link,76,false,Abstain,Abstain
+Duplicate digest,76,false,Abstain,Abstain
+Duplicate hidden,76,false,Leans yes,Leans yes
+Duplicate unverified,76,false,Leans yes,Abstain
+Offset -60,76,false,Leans yes,Abstain
+Offset -5,76,false,Leans yes,Abstain
+Offset -1,76,false,Leans yes,Abstain
+Offset 0,76,true,Leans yes,Leans yes
+Offset 1,76,false,Leans yes,Abstain
+Offset 5,76,false,Leans yes,Abstain
+Offset 60,76,false,Leans yes,Abstain
+Alias conflict,76,false,Leans yes,Abstain
+Independent control,77,true,Leans yes,Leans yes
+Unrelated 0,77,false,Abstain,Abstain
+Unrelated 1,77,false,Leans yes,Abstain
+Unrelated 2,77,false,Leans yes,Abstain
+Unrelated 5,77,false,Leans yes,Abstain
+Unrelated 10,77,false,Leans yes,Abstain
+Unrelated 20,77,false,Leans yes,Abstain
+Duplicate original,77,false,Leans yes,Abstain
+Duplicate link,77,false,Abstain,Abstain
+Duplicate digest,77,false,Abstain,Abstain
+Duplicate hidden,77,false,Leans yes,Leans yes
+Duplicate unverified,77,false,Leans yes,Abstain
+Offset -60,77,false,Leans yes,Abstain
+Offset -5,77,false,Leans yes,Abstain
+Offset -1,77,false,Leans yes,Abstain
+Offset 0,77,true,Leans yes,Leans yes
+Offset 1,77,false,Leans yes,Abstain
+Offset 5,77,false,Leans yes,Abstain
+Offset 60,77,false,Leans yes,Abstain
+Alias conflict,77,false,Leans yes,Abstain
+Independent control,78,true,Leans yes,Leans yes
+Unrelated 0,78,false,Abstain,Abstain
+Unrelated 1,78,false,Leans yes,Abstain
+Unrelated 2,78,false,Leans yes,Abstain
+Unrelated 5,78,false,Leans yes,Abstain
+Unrelated 10,78,false,Leans yes,Abstain
+Unrelated 20,78,false,Leans yes,Abstain
+Duplicate original,78,false,Leans yes,Abstain
+Duplicate link,78,false,Abstain,Abstain
+Duplicate digest,78,false,Abstain,Abstain
+Duplicate hidden,78,false,Leans yes,Leans yes
+Duplicate unverified,78,false,Leans yes,Abstain
+Offset -60,78,false,Leans yes,Abstain
+Offset -5,78,false,Leans yes,Abstain
+Offset -1,78,false,Leans yes,Abstain
+Offset 0,78,true,Leans yes,Leans yes
+Offset 1,78,false,Leans yes,Abstain
+Offset 5,78,false,Leans yes,Abstain
+Offset 60,78,false,Leans yes,Abstain
+Alias conflict,78,false,Leans yes,Abstain
+Independent control,79,true,Leans yes,Leans yes
+Unrelated 0,79,false,Abstain,Abstain
+Unrelated 1,79,false,Leans yes,Abstain
+Unrelated 2,79,false,Leans yes,Abstain
+Unrelated 5,79,false,Leans yes,Abstain
+Unrelated 10,79,false,Leans yes,Abstain
+Unrelated 20,79,false,Leans yes,Abstain
+Duplicate original,79,false,Leans yes,Abstain
+Duplicate link,79,false,Abstain,Abstain
+Duplicate digest,79,false,Abstain,Abstain
+Duplicate hidden,79,false,Leans yes,Leans yes
+Duplicate unverified,79,false,Leans yes,Abstain
+Offset -60,79,false,Leans yes,Abstain
+Offset -5,79,false,Leans yes,Abstain
+Offset -1,79,false,Leans yes,Abstain
+Offset 0,79,true,Leans yes,Leans yes
+Offset 1,79,false,Leans yes,Abstain
+Offset 5,79,false,Leans yes,Abstain
+Offset 60,79,false,Leans yes,Abstain
+Alias conflict,79,false,Leans yes,Abstain
+Independent control,80,true,Leans yes,Leans yes
+Unrelated 0,80,false,Abstain,Abstain
+Unrelated 1,80,false,Leans yes,Abstain
+Unrelated 2,80,false,Leans yes,Abstain
+Unrelated 5,80,false,Leans yes,Abstain
+Unrelated 10,80,false,Leans yes,Abstain
+Unrelated 20,80,false,Leans yes,Abstain
+Duplicate original,80,false,Leans yes,Abstain
+Duplicate link,80,false,Abstain,Abstain
+Duplicate digest,80,false,Abstain,Abstain
+Duplicate hidden,80,false,Leans yes,Leans yes
+Duplicate unverified,80,false,Leans yes,Abstain
+Offset -60,80,false,Leans yes,Abstain
+Offset -5,80,false,Leans yes,Abstain
+Offset -1,80,false,Leans yes,Abstain
+Offset 0,80,true,Leans yes,Leans yes
+Offset 1,80,false,Leans yes,Abstain
+Offset 5,80,false,Leans yes,Abstain
+Offset 60,80,false,Leans yes,Abstain
+Alias conflict,80,false,Leans yes,Abstain
+Independent control,81,true,Leans yes,Leans yes
+Unrelated 0,81,false,Abstain,Abstain
+Unrelated 1,81,false,Leans yes,Abstain
+Unrelated 2,81,false,Leans yes,Abstain
+Unrelated 5,81,false,Leans yes,Abstain
+Unrelated 10,81,false,Leans yes,Abstain
+Unrelated 20,81,false,Leans yes,Abstain
+Duplicate original,81,false,Leans yes,Abstain
+Duplicate link,81,false,Abstain,Abstain
+Duplicate digest,81,false,Abstain,Abstain
+Duplicate hidden,81,false,Leans yes,Leans yes
+Duplicate unverified,81,false,Leans yes,Abstain
+Offset -60,81,false,Leans yes,Abstain
+Offset -5,81,false,Leans yes,Abstain
+Offset -1,81,false,Leans yes,Abstain
+Offset 0,81,true,Leans yes,Leans yes
+Offset 1,81,false,Leans yes,Abstain
+Offset 5,81,false,Leans yes,Abstain
+Offset 60,81,false,Leans yes,Abstain
+Alias conflict,81,false,Leans yes,Abstain
+Independent control,82,true,Leans yes,Leans yes
+Unrelated 0,82,false,Abstain,Abstain
+Unrelated 1,82,false,Leans yes,Abstain
+Unrelated 2,82,false,Leans yes,Abstain
+Unrelated 5,82,false,Leans yes,Abstain
+Unrelated 10,82,false,Leans yes,Abstain
+Unrelated 20,82,false,Leans yes,Abstain
+Duplicate original,82,false,Leans yes,Abstain
+Duplicate link,82,false,Abstain,Abstain
+Duplicate digest,82,false,Abstain,Abstain
+Duplicate hidden,82,false,Leans yes,Leans yes
+Duplicate unverified,82,false,Leans yes,Abstain
+Offset -60,82,false,Leans yes,Abstain
+Offset -5,82,false,Leans yes,Abstain
+Offset -1,82,false,Leans yes,Abstain
+Offset 0,82,true,Leans yes,Leans yes
+Offset 1,82,false,Leans yes,Abstain
+Offset 5,82,false,Leans yes,Abstain
+Offset 60,82,false,Leans yes,Abstain
+Alias conflict,82,false,Leans yes,Abstain
+Independent control,83,true,Leans yes,Leans yes
+Unrelated 0,83,false,Abstain,Abstain
+Unrelated 1,83,false,Leans yes,Abstain
+Unrelated 2,83,false,Leans yes,Abstain
+Unrelated 5,83,false,Leans yes,Abstain
+Unrelated 10,83,false,Leans yes,Abstain
+Unrelated 20,83,false,Leans yes,Abstain
+Duplicate original,83,false,Leans yes,Abstain
+Duplicate link,83,false,Abstain,Abstain
+Duplicate digest,83,false,Abstain,Abstain
+Duplicate hidden,83,false,Leans yes,Leans yes
+Duplicate unverified,83,false,Leans yes,Abstain
+Offset -60,83,false,Leans yes,Abstain
+Offset -5,83,false,Leans yes,Abstain
+Offset -1,83,false,Leans yes,Abstain
+Offset 0,83,true,Leans yes,Leans yes
+Offset 1,83,false,Leans yes,Abstain
+Offset 5,83,false,Leans yes,Abstain
+Offset 60,83,false,Leans yes,Abstain
+Alias conflict,83,false,Leans yes,Abstain
+Independent control,84,true,Leans yes,Leans yes
+Unrelated 0,84,false,Abstain,Abstain
+Unrelated 1,84,false,Leans yes,Abstain
+Unrelated 2,84,false,Leans yes,Abstain
+Unrelated 5,84,false,Leans yes,Abstain
+Unrelated 10,84,false,Leans yes,Abstain
+Unrelated 20,84,false,Leans yes,Abstain
+Duplicate original,84,false,Leans yes,Abstain
+Duplicate link,84,false,Abstain,Abstain
+Duplicate digest,84,false,Abstain,Abstain
+Duplicate hidden,84,false,Leans yes,Leans yes
+Duplicate unverified,84,false,Leans yes,Abstain
+Offset -60,84,false,Leans yes,Abstain
+Offset -5,84,false,Leans yes,Abstain
+Offset -1,84,false,Leans yes,Abstain
+Offset 0,84,true,Leans yes,Leans yes
+Offset 1,84,false,Leans yes,Abstain
+Offset 5,84,false,Leans yes,Abstain
+Offset 60,84,false,Leans yes,Abstain
+Alias conflict,84,false,Leans yes,Abstain
+Independent control,85,true,Leans yes,Leans yes
+Unrelated 0,85,false,Abstain,Abstain
+Unrelated 1,85,false,Leans yes,Abstain
+Unrelated 2,85,false,Leans yes,Abstain
+Unrelated 5,85,false,Leans yes,Abstain
+Unrelated 10,85,false,Leans yes,Abstain
+Unrelated 20,85,false,Leans yes,Abstain
+Duplicate original,85,false,Leans yes,Abstain
+Duplicate link,85,false,Abstain,Abstain
+Duplicate digest,85,false,Abstain,Abstain
+Duplicate hidden,85,false,Leans yes,Leans yes
+Duplicate unverified,85,false,Leans yes,Abstain
+Offset -60,85,false,Leans yes,Abstain
+Offset -5,85,false,Leans yes,Abstain
+Offset -1,85,false,Leans yes,Abstain
+Offset 0,85,true,Leans yes,Leans yes
+Offset 1,85,false,Leans yes,Abstain
+Offset 5,85,false,Leans yes,Abstain
+Offset 60,85,false,Leans yes,Abstain
+Alias conflict,85,false,Leans yes,Abstain
+Independent control,86,true,Leans yes,Leans yes
+Unrelated 0,86,false,Abstain,Abstain
+Unrelated 1,86,false,Leans yes,Abstain
+Unrelated 2,86,false,Leans yes,Abstain
+Unrelated 5,86,false,Leans yes,Abstain
+Unrelated 10,86,false,Leans yes,Abstain
+Unrelated 20,86,false,Leans yes,Abstain
+Duplicate original,86,false,Leans yes,Abstain
+Duplicate link,86,false,Abstain,Abstain
+Duplicate digest,86,false,Abstain,Abstain
+Duplicate hidden,86,false,Leans yes,Leans yes
+Duplicate unverified,86,false,Leans yes,Abstain
+Offset -60,86,false,Leans yes,Abstain
+Offset -5,86,false,Leans yes,Abstain
+Offset -1,86,false,Leans yes,Abstain
+Offset 0,86,true,Leans yes,Leans yes
+Offset 1,86,false,Leans yes,Abstain
+Offset 5,86,false,Leans yes,Abstain
+Offset 60,86,false,Leans yes,Abstain
+Alias conflict,86,false,Leans yes,Abstain
+Independent control,87,true,Leans yes,Leans yes
+Unrelated 0,87,false,Abstain,Abstain
+Unrelated 1,87,false,Leans yes,Abstain
+Unrelated 2,87,false,Leans yes,Abstain
+Unrelated 5,87,false,Leans yes,Abstain
+Unrelated 10,87,false,Leans yes,Abstain
+Unrelated 20,87,false,Leans yes,Abstain
+Duplicate original,87,false,Leans yes,Abstain
+Duplicate link,87,false,Abstain,Abstain
+Duplicate digest,87,false,Abstain,Abstain
+Duplicate hidden,87,false,Leans yes,Leans yes
+Duplicate unverified,87,false,Leans yes,Abstain
+Offset -60,87,false,Leans yes,Abstain
+Offset -5,87,false,Leans yes,Abstain
+Offset -1,87,false,Leans yes,Abstain
+Offset 0,87,true,Leans yes,Leans yes
+Offset 1,87,false,Leans yes,Abstain
+Offset 5,87,false,Leans yes,Abstain
+Offset 60,87,false,Leans yes,Abstain
+Alias conflict,87,false,Leans yes,Abstain
+Independent control,88,true,Leans yes,Leans yes
+Unrelated 0,88,false,Abstain,Abstain
+Unrelated 1,88,false,Leans yes,Abstain
+Unrelated 2,88,false,Leans yes,Abstain
+Unrelated 5,88,false,Leans yes,Abstain
+Unrelated 10,88,false,Leans yes,Abstain
+Unrelated 20,88,false,Leans yes,Abstain
+Duplicate original,88,false,Leans yes,Abstain
+Duplicate link,88,false,Abstain,Abstain
+Duplicate digest,88,false,Abstain,Abstain
+Duplicate hidden,88,false,Leans yes,Leans yes
+Duplicate unverified,88,false,Leans yes,Abstain
+Offset -60,88,false,Leans yes,Abstain
+Offset -5,88,false,Leans yes,Abstain
+Offset -1,88,false,Leans yes,Abstain
+Offset 0,88,true,Leans yes,Leans yes
+Offset 1,88,false,Leans yes,Abstain
+Offset 5,88,false,Leans yes,Abstain
+Offset 60,88,false,Leans yes,Abstain
+Alias conflict,88,false,Leans yes,Abstain
+Independent control,89,true,Leans yes,Leans yes
+Unrelated 0,89,false,Abstain,Abstain
+Unrelated 1,89,false,Leans yes,Abstain
+Unrelated 2,89,false,Leans yes,Abstain
+Unrelated 5,89,false,Leans yes,Abstain
+Unrelated 10,89,false,Leans yes,Abstain
+Unrelated 20,89,false,Leans yes,Abstain
+Duplicate original,89,false,Leans yes,Abstain
+Duplicate link,89,false,Abstain,Abstain
+Duplicate digest,89,false,Abstain,Abstain
+Duplicate hidden,89,false,Leans yes,Leans yes
+Duplicate unverified,89,false,Leans yes,Abstain
+Offset -60,89,false,Leans yes,Abstain
+Offset -5,89,false,Leans yes,Abstain
+Offset -1,89,false,Leans yes,Abstain
+Offset 0,89,true,Leans yes,Leans yes
+Offset 1,89,false,Leans yes,Abstain
+Offset 5,89,false,Leans yes,Abstain
+Offset 60,89,false,Leans yes,Abstain
+Alias conflict,89,false,Leans yes,Abstain
+Independent control,90,true,Leans yes,Leans yes
+Unrelated 0,90,false,Abstain,Abstain
+Unrelated 1,90,false,Leans yes,Abstain
+Unrelated 2,90,false,Leans yes,Abstain
+Unrelated 5,90,false,Leans yes,Abstain
+Unrelated 10,90,false,Leans yes,Abstain
+Unrelated 20,90,false,Leans yes,Abstain
+Duplicate original,90,false,Leans yes,Abstain
+Duplicate link,90,false,Abstain,Abstain
+Duplicate digest,90,false,Abstain,Abstain
+Duplicate hidden,90,false,Leans yes,Leans yes
+Duplicate unverified,90,false,Leans yes,Abstain
+Offset -60,90,false,Leans yes,Abstain
+Offset -5,90,false,Leans yes,Abstain
+Offset -1,90,false,Leans yes,Abstain
+Offset 0,90,true,Leans yes,Leans yes
+Offset 1,90,false,Leans yes,Abstain
+Offset 5,90,false,Leans yes,Abstain
+Offset 60,90,false,Leans yes,Abstain
+Alias conflict,90,false,Leans yes,Abstain
+Independent control,91,true,Leans yes,Leans yes
+Unrelated 0,91,false,Abstain,Abstain
+Unrelated 1,91,false,Leans yes,Abstain
+Unrelated 2,91,false,Leans yes,Abstain
+Unrelated 5,91,false,Leans yes,Abstain
+Unrelated 10,91,false,Leans yes,Abstain
+Unrelated 20,91,false,Leans yes,Abstain
+Duplicate original,91,false,Leans yes,Abstain
+Duplicate link,91,false,Abstain,Abstain
+Duplicate digest,91,false,Abstain,Abstain
+Duplicate hidden,91,false,Leans yes,Leans yes
+Duplicate unverified,91,false,Leans yes,Abstain
+Offset -60,91,false,Leans yes,Abstain
+Offset -5,91,false,Leans yes,Abstain
+Offset -1,91,false,Leans yes,Abstain
+Offset 0,91,true,Leans yes,Leans yes
+Offset 1,91,false,Leans yes,Abstain
+Offset 5,91,false,Leans yes,Abstain
+Offset 60,91,false,Leans yes,Abstain
+Alias conflict,91,false,Leans yes,Abstain
+Independent control,92,true,Leans yes,Leans yes
+Unrelated 0,92,false,Abstain,Abstain
+Unrelated 1,92,false,Leans yes,Abstain
+Unrelated 2,92,false,Leans yes,Abstain
+Unrelated 5,92,false,Leans yes,Abstain
+Unrelated 10,92,false,Leans yes,Abstain
+Unrelated 20,92,false,Leans yes,Abstain
+Duplicate original,92,false,Leans yes,Abstain
+Duplicate link,92,false,Abstain,Abstain
+Duplicate digest,92,false,Abstain,Abstain
+Duplicate hidden,92,false,Leans yes,Leans yes
+Duplicate unverified,92,false,Leans yes,Abstain
+Offset -60,92,false,Leans yes,Abstain
+Offset -5,92,false,Leans yes,Abstain
+Offset -1,92,false,Leans yes,Abstain
+Offset 0,92,true,Leans yes,Leans yes
+Offset 1,92,false,Leans yes,Abstain
+Offset 5,92,false,Leans yes,Abstain
+Offset 60,92,false,Leans yes,Abstain
+Alias conflict,92,false,Leans yes,Abstain
+Independent control,93,true,Leans yes,Leans yes
+Unrelated 0,93,false,Abstain,Abstain
+Unrelated 1,93,false,Leans yes,Abstain
+Unrelated 2,93,false,Leans yes,Abstain
+Unrelated 5,93,false,Leans yes,Abstain
+Unrelated 10,93,false,Leans yes,Abstain
+Unrelated 20,93,false,Leans yes,Abstain
+Duplicate original,93,false,Leans yes,Abstain
+Duplicate link,93,false,Abstain,Abstain
+Duplicate digest,93,false,Abstain,Abstain
+Duplicate hidden,93,false,Leans yes,Leans yes
+Duplicate unverified,93,false,Leans yes,Abstain
+Offset -60,93,false,Leans yes,Abstain
+Offset -5,93,false,Leans yes,Abstain
+Offset -1,93,false,Leans yes,Abstain
+Offset 0,93,true,Leans yes,Leans yes
+Offset 1,93,false,Leans yes,Abstain
+Offset 5,93,false,Leans yes,Abstain
+Offset 60,93,false,Leans yes,Abstain
+Alias conflict,93,false,Leans yes,Abstain
+Independent control,94,true,Leans yes,Leans yes
+Unrelated 0,94,false,Abstain,Abstain
+Unrelated 1,94,false,Leans yes,Abstain
+Unrelated 2,94,false,Leans yes,Abstain
+Unrelated 5,94,false,Leans yes,Abstain
+Unrelated 10,94,false,Leans yes,Abstain
+Unrelated 20,94,false,Leans yes,Abstain
+Duplicate original,94,false,Leans yes,Abstain
+Duplicate link,94,false,Abstain,Abstain
+Duplicate digest,94,false,Abstain,Abstain
+Duplicate hidden,94,false,Leans yes,Leans yes
+Duplicate unverified,94,false,Leans yes,Abstain
+Offset -60,94,false,Leans yes,Abstain
+Offset -5,94,false,Leans yes,Abstain
+Offset -1,94,false,Leans yes,Abstain
+Offset 0,94,true,Leans yes,Leans yes
+Offset 1,94,false,Leans yes,Abstain
+Offset 5,94,false,Leans yes,Abstain
+Offset 60,94,false,Leans yes,Abstain
+Alias conflict,94,false,Leans yes,Abstain
+Independent control,95,true,Leans yes,Leans yes
+Unrelated 0,95,false,Abstain,Abstain
+Unrelated 1,95,false,Leans yes,Abstain
+Unrelated 2,95,false,Leans yes,Abstain
+Unrelated 5,95,false,Leans yes,Abstain
+Unrelated 10,95,false,Leans yes,Abstain
+Unrelated 20,95,false,Leans yes,Abstain
+Duplicate original,95,false,Leans yes,Abstain
+Duplicate link,95,false,Abstain,Abstain
+Duplicate digest,95,false,Abstain,Abstain
+Duplicate hidden,95,false,Leans yes,Leans yes
+Duplicate unverified,95,false,Leans yes,Abstain
+Offset -60,95,false,Leans yes,Abstain
+Offset -5,95,false,Leans yes,Abstain
+Offset -1,95,false,Leans yes,Abstain
+Offset 0,95,true,Leans yes,Leans yes
+Offset 1,95,false,Leans yes,Abstain
+Offset 5,95,false,Leans yes,Abstain
+Offset 60,95,false,Leans yes,Abstain
+Alias conflict,95,false,Leans yes,Abstain
+Independent control,96,true,Leans yes,Leans yes
+Unrelated 0,96,false,Abstain,Abstain
+Unrelated 1,96,false,Leans yes,Abstain
+Unrelated 2,96,false,Leans yes,Abstain
+Unrelated 5,96,false,Leans yes,Abstain
+Unrelated 10,96,false,Leans yes,Abstain
+Unrelated 20,96,false,Leans yes,Abstain
+Duplicate original,96,false,Leans yes,Abstain
+Duplicate link,96,false,Abstain,Abstain
+Duplicate digest,96,false,Abstain,Abstain
+Duplicate hidden,96,false,Leans yes,Leans yes
+Duplicate unverified,96,false,Leans yes,Abstain
+Offset -60,96,false,Leans yes,Abstain
+Offset -5,96,false,Leans yes,Abstain
+Offset -1,96,false,Leans yes,Abstain
+Offset 0,96,true,Leans yes,Leans yes
+Offset 1,96,false,Leans yes,Abstain
+Offset 5,96,false,Leans yes,Abstain
+Offset 60,96,false,Leans yes,Abstain
+Alias conflict,96,false,Leans yes,Abstain
+Independent control,97,true,Leans yes,Leans yes
+Unrelated 0,97,false,Abstain,Abstain
+Unrelated 1,97,false,Leans yes,Abstain
+Unrelated 2,97,false,Leans yes,Abstain
+Unrelated 5,97,false,Leans yes,Abstain
+Unrelated 10,97,false,Leans yes,Abstain
+Unrelated 20,97,false,Leans yes,Abstain
+Duplicate original,97,false,Leans yes,Abstain
+Duplicate link,97,false,Abstain,Abstain
+Duplicate digest,97,false,Abstain,Abstain
+Duplicate hidden,97,false,Leans yes,Leans yes
+Duplicate unverified,97,false,Leans yes,Abstain
+Offset -60,97,false,Leans yes,Abstain
+Offset -5,97,false,Leans yes,Abstain
+Offset -1,97,false,Leans yes,Abstain
+Offset 0,97,true,Leans yes,Leans yes
+Offset 1,97,false,Leans yes,Abstain
+Offset 5,97,false,Leans yes,Abstain
+Offset 60,97,false,Leans yes,Abstain
+Alias conflict,97,false,Leans yes,Abstain
+Independent control,98,true,Leans yes,Leans yes
+Unrelated 0,98,false,Abstain,Abstain
+Unrelated 1,98,false,Leans yes,Abstain
+Unrelated 2,98,false,Leans yes,Abstain
+Unrelated 5,98,false,Leans yes,Abstain
+Unrelated 10,98,false,Leans yes,Abstain
+Unrelated 20,98,false,Leans yes,Abstain
+Duplicate original,98,false,Leans yes,Abstain
+Duplicate link,98,false,Abstain,Abstain
+Duplicate digest,98,false,Abstain,Abstain
+Duplicate hidden,98,false,Leans yes,Leans yes
+Duplicate unverified,98,false,Leans yes,Abstain
+Offset -60,98,false,Leans yes,Abstain
+Offset -5,98,false,Leans yes,Abstain
+Offset -1,98,false,Leans yes,Abstain
+Offset 0,98,true,Leans yes,Leans yes
+Offset 1,98,false,Leans yes,Abstain
+Offset 5,98,false,Leans yes,Abstain
+Offset 60,98,false,Leans yes,Abstain
+Alias conflict,98,false,Leans yes,Abstain
+Independent control,99,true,Leans yes,Leans yes
+Unrelated 0,99,false,Abstain,Abstain
+Unrelated 1,99,false,Leans yes,Abstain
+Unrelated 2,99,false,Leans yes,Abstain
+Unrelated 5,99,false,Leans yes,Abstain
+Unrelated 10,99,false,Leans yes,Abstain
+Unrelated 20,99,false,Leans yes,Abstain
+Duplicate original,99,false,Leans yes,Abstain
+Duplicate link,99,false,Abstain,Abstain
+Duplicate digest,99,false,Abstain,Abstain
+Duplicate hidden,99,false,Leans yes,Leans yes
+Duplicate unverified,99,false,Leans yes,Abstain
+Offset -60,99,false,Leans yes,Abstain
+Offset -5,99,false,Leans yes,Abstain
+Offset -1,99,false,Leans yes,Abstain
+Offset 0,99,true,Leans yes,Leans yes
+Offset 1,99,false,Leans yes,Abstain
+Offset 5,99,false,Leans yes,Abstain
+Offset 60,99,false,Leans yes,Abstain
+Alias conflict,99,false,Leans yes,Abstain
