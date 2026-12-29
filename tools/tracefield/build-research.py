@@ -35,4 +35,27 @@ packet="""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 data=Path('MODELS22.json').read_text()
 (out/'scores.json').write_text(data)
 page=Path('research-template.html').read_text().replace('MODULES',modules).replace('FORMS',forms).replace('WORK/',work+'/').replace('GH/',gh+'/').replace('REPO',repo+'tree/feature/tracefield/tools/tracefield').replace('DATA',json.dumps(json.loads(data),separators=(',',':')))
+import csv
+from study23.score import compute
+score=compute()
+assert score==json.loads(Path('study23/scores.json').read_text())
+pilot=[]
+with open('study23/responses.csv') as f:
+    for line,answer in zip(Path('study23/prompt.txt').read_text().splitlines()[1:],csv.DictReader(f),strict=True):
+        cid,items=line.split(' ',1)
+        assert answer['case']==cid
+        rows=[]
+        for item in items.split(';'):
+            i,o,v,*hours=item.split(',')
+            h,t,start,end=map(int,hours)
+            why='Late collection' if h>12 else 'Late entry' if t>12 else 'Future' if start>12 else 'Expired' if end<=12 else 'Retained'
+            rows.append([i,o,{'O':'open','C':'closed'}[v],h,t,start,end,why])
+        eligible=[r for r in rows if r[-1]=='Retained']
+        for r in eligible:
+            if any(z[0]==r[0] and z[3]>r[3] for z in eligible):r[-1]='Superseded'
+        keep=[r for r in rows if r[-1]=='Retained']
+        key='conflict' if len({r[2] for r in keep})>1 else 'insufficient' if len({r[1] for r in keep})<2 else keep[0][2]
+        assert key==score['reference'][cid]
+        pilot.append(dict(id=cid,rows=rows,key=key,first={name:answer.get(name) for name in score['firstTurn']},recovery=answer['Llama 4 Maverick follow-up']))
+page=page.replace('PILOTJSON',json.dumps(pilot,separators=(',',':')).replace('<',r'\u003c'))
 (out/'index.html').write_text(page)
