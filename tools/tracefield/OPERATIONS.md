@@ -10,7 +10,7 @@
 | 2. Intelligence | Telegram import, credentialed API adapters, shared-link and English text matching, source timeline and optional multilingual vector comparison. | Provider credentials, entitlements, validated model weights, language-specific calibration and independent corroboration. |
 | 3. Forensics | Automated draft masking, blind exercise preparation and scoring, optional voice, frame and geographic model adapters. | Real-world holdouts, independent forensic examiners and measured accuracy, including demographic, codec and device effects. |
 
-The static public site cannot run local services. It does not collect in the background after a browser exits. The browser retains up to 200 inbox links and five prior observations per link. Save evidence separately before clearing a session. The timeline reconstructs retained fields by collection time. It cannot account for missed material or prove who saw a record.
+The static public site cannot run local services. It does not collect in the background after a browser exits. The browser retains up to 200 inbox links and 19 prior observations per link. Save evidence separately before clearing a session. The timeline reconstructs retained fields by collection time. It cannot account for missed material or prove who saw a record.
 
 ## Telegram
 
