@@ -1,0 +1,15 @@
+{
+  "n": 3000,
+  "holds": {
+    "control": 0,
+    "declared": 500,
+    "copied": 500,
+    "concealed": 0,
+    "conflict": 500,
+    "expired": 500
+  },
+  "node": "v24.24.0",
+  "medianMs": 0.010564999999999714,
+  "p95Ms": 0.05019500000000221,
+  "sumMs": 56.35161600000019
+}

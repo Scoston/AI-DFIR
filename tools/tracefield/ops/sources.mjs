@@ -75,7 +75,7 @@ export function sources(now,env={}){
   check(+d.cik===cik)
   const r=d.filings.recent,items=list(r.form).flatMap((f,i)=>/^(8-K|10-K)(\/A)?$/.test(f)?[text(r.filingDate[i])+' · '+f+' · '+text(r.accessionNumber[i])]:[])
   return {...result(items.length,items.slice(0,5)),filings:items}
- }])]
+ },secIdentity(env.TRACE_SEC_CONTACT)])]
  if(env.TRACE_YOUTUBE_KEY)feeds.push(['youtube','YouTube · NASA live search',360,'https://www.googleapis.com/youtube/v3/search?type=video&eventType=live&part=snippet&maxResults=10&q=NASA',d=>result(list(d.items).length,d.items.map(x=>{check(/^[A-Za-z0-9_-]{11}$/.test(x.id.videoId));return x.id.videoId})),{'X-Goog-Api-Key':env.TRACE_YOUTUBE_KEY}])
  return feeds.map(([id,name,minutes,url,parse,headers={}])=>({id,name,minutes,url,parse,headers}))
 }
@@ -89,4 +89,10 @@ export async function readFeed(feed,fetcher=fetch){
  const buf=new Uint8Array(await r.arrayBuffer())
  check(buf.length&&buf.length<5e6)
  return await feed.parse(feed.id==='imagery'?buf:JSON.parse(new TextDecoder().decode(buf)))
+}
+
+function secIdentity(contact){
+ if(!contact)return {}
+ if(!/^[a-zA-Z0-9._+-]{1,64}@[a-zA-Z0-9.-]{1,190}\.[a-zA-Z]{2,24}$/.test(contact))throw Error('Invalid SEC contact configuration')
+ return {'User-Agent':'TraceField Research/6.0 '+contact}
 }

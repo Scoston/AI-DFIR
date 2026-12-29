@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+const context60=typeof module!=='undefined'?require('./context60.js'):{validArea,alternatives,plotAreas}
 function assess(d,now){
  const holds=new Set(),flag=t=>holds.add(t),origin=new Set(),quotes=[],docs=new Set(),ids=new Set(),sides=new Map()
  const clean=x=>x.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
@@ -20,7 +21,7 @@ function assess(d,now){
   if(clean(r.entity)!==clean(d.entity)&&!(d.aliases||[]).map(clean).includes(clean(r.entity)))flag('Unresolved entity')
   if(r.entityVerified!==true)flag('Confirm entity mapping')
   if(r.media&&(!r.media.policy||r.media.status!=='trusted'||r.media.consistent!==true))flag('Check media policy and consistency')
-  if(r.location&&!(Number.isFinite(r.location.radiusKm)&&r.location.radiusKm>0))flag('Provide geographic uncertainty')
+  if('location' in r&&!context60.validArea(r.location))flag('Provide latitude, longitude and a positive uncertainty radius in km')
   if(r.independent!==true)flag('Verify acquisition independence')
   if(docs.has(clean(r.document))||origin.has(clean(r.origin)))flag('Shared document or origin')
   docs.add(clean(r.document));origin.add(clean(r.origin))
@@ -35,13 +36,13 @@ function assess(d,now){
  if(sides.size>1)flag('Resolve contradictory reports')
  if(d.dissent?.trim().toLowerCase()!=='none')flag('Review recorded dissent')
  if(d.missing?.trim().toLowerCase()!=='none')flag('Review evidence gaps')
- return {time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
+ return {prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
 }
 if(typeof module!=='undefined')module.exports=assess
 else{
  const el=id=>document.getElementById(id),input=el('case'),out=el('out')
  let record
- function reset(){record=null;el('save').disabled=true;out.textContent='Run review to check this draft.'}
+ function reset(){el('areas').hidden=true;el('legend').textContent='';record=null;el('save').disabled=true;out.textContent='Run review to check this draft.'}
  input.oninput=reset
  el('clear').onclick=()=>{input.value='';reset();input.focus()}
  el('run').onclick=()=>{
@@ -50,6 +51,13 @@ else{
    const d=JSON.parse(input.value),r=assess(d,Date.now())
    record={schema:'TraceField-6-preview.1',assessment:r,input:d}
    out.textContent=[r.status,r.origins+' declared origins',...r.holds.map(h=>'• '+h)].join('\n')
+   out.textContent+='\n\nAlternatives to test\n'+r.prompts.join('\n')
+   const lines=d.reports.map(({location:l},i)=>context60.validArea(l)?(i+1)+'. '+l.lat+'°, '+l.lon+'° ± '+l.radiusKm+' km':'').filter(Boolean)
+   if(lines.length){
+    el('areas').hidden=false
+    el('legend').textContent=lines.join('\n')
+    context60.plotAreas(el('map'),d.reports)
+   }
    el('save').disabled=false
   }catch{out.textContent='Check JSON syntax, required text fields and reports array.'}
  }
@@ -61,7 +69,7 @@ else{
  }
  el('sample').onclick=()=>{
   const stamp=n=>new Date(Date.now()+n*60000).toISOString()
-  const reports=['The port has resumed cargo transfers after inspection.','An inbound ship unloaded goods at berth four.'].map((document,i)=>({id:String(i+1),origin:'Observer A',source:'Training log '+i,method:'Direct observation',observed:stamp(-20),acquired:stamp(-10),expires:stamp(20),document,quote:document,language:'en',entity:'Example Harbor',entityVerified:true,independent:true,stance:'supports',custody:'Training fixture',rights:'Synthetic',reviewer:'Exercise'}))
+  const reports=['The port has resumed cargo transfers after inspection.','An inbound ship unloaded goods at berth four.'].map((document,i)=>({id:String(i+1),location:{lat:12,lon:155+i*7,radiusKm:490},origin:'Observer A',source:'Training log '+i,method:'Direct observation',observed:stamp(-20),acquired:stamp(-10),expires:stamp(20),document,quote:document,language:'en',entity:'Example Harbor',entityVerified:true,independent:true,stance:'supports',custody:'Training fixture',rights:'Synthetic',reviewer:'Exercise'}))
   input.value=JSON.stringify({question:'Is Example Harbor operating?',entity:'Example Harbor',owner:'Duty analyst',deadline:stamp(30),hypothesis:'Open',alternative:'Restricted access',consequence:'Delay delivery',reversal:'Closure notice',dissent:'none',missing:'none',reports},null,2)
   el('run').click()
  }

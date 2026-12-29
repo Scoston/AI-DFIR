@@ -1,0 +1,322 @@
+[
+  {
+    "id": "B224",
+    "truth": "insufficient",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "invalid",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R187",
+    "truth": "open",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R048",
+    "truth": "open",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B111",
+    "truth": "insufficient",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B103",
+    "truth": "closed",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "invalid",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R019",
+    "truth": "insufficient",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B095",
+    "truth": "open",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B053",
+    "truth": "closed",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B190",
+    "truth": "closed",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R103",
+    "truth": "conflict",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B107",
+    "truth": "open",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R094",
+    "truth": "conflict",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B045",
+    "truth": "conflict",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B058",
+    "truth": "conflict",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B127",
+    "truth": "insufficient",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R183",
+    "truth": "open",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R037",
+    "truth": "insufficient",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "invalid",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R046",
+    "truth": "conflict",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B213",
+    "truth": "closed",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "invalid",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B217",
+    "truth": "insufficient",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "invalid",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B234",
+    "truth": "conflict",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R016",
+    "truth": "closed",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "invalid",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B049",
+    "truth": "conflict",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "invalid",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R086",
+    "truth": "closed",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R074",
+    "truth": "insufficient",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R140",
+    "truth": "closed",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R102",
+    "truth": "closed",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R175",
+    "truth": "conflict",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "invalid",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B174",
+    "truth": "open",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R007",
+    "truth": "insufficient",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "B035",
+    "truth": "open",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  },
+  {
+    "id": "R132",
+    "truth": "open",
+    "answers": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": "open",
+      "SmolLM2-135M-Instruct-Q4_K_M": "invalid",
+      "SmolLM2-360M-Instruct-Q4_K_M": "open",
+      "qwen2.5-0.5b-instruct-q4_k_m": "open"
+    }
+  }
+]

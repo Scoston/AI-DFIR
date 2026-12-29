@@ -25,17 +25,17 @@ Scope is limited to the stated implementation or test. Partial means further wor
 620|Partial|Timestamped journal and prior graph slices. No distributed temporal query service.|
 621|Partial|Unverified entity hold. No calibrated match probability.|
 622|Partial|Declared aliases and normalized text. No autonomous cross-language matching.|
-623|Open|Feed health counts are separate from source credibility history.|
+623|Partial|Time-filtered adjudication history tested. No field adjudications.|
 624|Partial|Revision events with stale-head conflict rejection.|
 625|Partial|Declared gaps trigger hold. Undisclosed missing evidence unresolved.|
-626|Partial|Consequence and reversal fields. No validated cost model.|
-627|Open|Analyst provides alternatives. No automatic generation.|
-628|Open|Radius check only. Uncertainty map outstanding.|
+626|Partial|Scenario losses and reversal fields. No field cost estimates.|
+627|Partial|Rule-based competing explanations and collection prompts tested. Analyst review required.|
+628|Partial|World grid with spherical radii and coordinate checks. Independent geographic validation pending.|
 629|Partial|Quotation inclusion check and separate receipt tests. Semantic entailment outstanding.|
 630|Partial|JSON export with inputs and review. External signed brief outstanding.|
-631|Open|No validated probabilistic fusion.|
+631|Partial|Family-collapsed likelihood ratios tested. Independence assumptions require external evidence.|
 632|Partial|Smoothed binary update in drift simulation only.|
-633|Open|Forecast log available. Prospective outcomes pending.|
+633|Partial|Time-ordered forecast scoring tested. Prospective outcomes pending.|
 634|Partial|Simulated drift evaluation. Production continuous monitoring pending.|
 635|Open|Local model replay only. Commercial endpoints untested.|
 636|Partial|Duplicate and conflicting synthetic inputs. Representative deception benchmark outstanding.|
@@ -46,11 +46,11 @@ Scope is limited to the stated implementation or test. Partial means further wor
 641|Partial|Declared consistency hold. No automated semantic comparison.|
 642|Partial|Policy and trust status checks. Production trust configuration outstanding.|
 643|Partial|Public rolling retention. Private deletion policies and legal holds pending.|
-644|Open|Representative service cost and latency study outstanding.|
+644|Partial|Local latency measured. Deployment cost study outstanding.|
 645|Partial|Reproduction commands and checks. Clean independent replication pending.|
 646|Partial|Workspace ACL tests. Hosted isolation review pending.|
 647|Partial|Research metrics and feed flags. Formal scorecard acceptance pending.|
-648|Partial|Labels, status region, responsive layout. Browser suite and user study pending.|
+648|Partial|Labels, status region, responsive layout. Live clear and reset checked. Full browser suite and user study pending.|
 649|Open|External replication required.|
 650|Pending|Existing 30-day evaluation scheduled for January 28, 2027.|
 
