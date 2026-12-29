@@ -1,0 +1,166 @@
+{
+  "design": "matched deterministic fixture sweep",
+  "runs": 2000,
+  "summary": {
+    "Independent control": {
+      "n": 100,
+      "eligible": true,
+      "before": 100,
+      "after": 100
+    },
+    "Unrelated 0": {
+      "n": 100,
+      "eligible": false,
+      "before": 0,
+      "after": 0
+    },
+    "Unrelated 1": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Unrelated 2": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Unrelated 5": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Unrelated 10": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Unrelated 20": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Duplicate original": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Duplicate link": {
+      "n": 100,
+      "eligible": false,
+      "before": 0,
+      "after": 0
+    },
+    "Duplicate digest": {
+      "n": 100,
+      "eligible": false,
+      "before": 0,
+      "after": 0
+    },
+    "Duplicate hidden": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 100
+    },
+    "Duplicate unverified": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Offset -60": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Offset -5": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Offset -1": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Offset 0": {
+      "n": 100,
+      "eligible": true,
+      "before": 100,
+      "after": 100
+    },
+    "Offset 1": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Offset 5": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Offset 60": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    },
+    "Alias conflict": {
+      "n": 100,
+      "eligible": false,
+      "before": 100,
+      "after": 0
+    }
+  },
+  "valid": 72,
+  "wrong": 2,
+  "switches": [
+    {
+      "adoption": 0,
+      "expected": 0
+    },
+    {
+      "adoption": 0.25,
+      "expected": 0.5
+    },
+    {
+      "adoption": 0.5,
+      "expected": 1
+    },
+    {
+      "adoption": 1,
+      "expected": 2
+    }
+  ],
+  "costs": [
+    {
+      "falseAction": 250,
+      "review": 100,
+      "before": 405000,
+      "after": 195000
+    },
+    {
+      "falseAction": 2500,
+      "review": 100,
+      "before": 3780000,
+      "after": 420000
+    },
+    {
+      "falseAction": 25000,
+      "review": 100,
+      "before": 37530000,
+      "after": 2670000
+    }
+  ]
+}
