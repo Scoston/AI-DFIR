@@ -41,3 +41,5 @@ assert(sec().every(f=>f.usable))
 assert.equal(r.state.alerts.filter(a=>a.source.startsWith('sec')&&a.message.startsWith('Recovered')).length,6)
 assert(!JSON.stringify(r).includes('operator@example.org'))
 console.log('Verified 5-minute opportunity gate, shared SEC cooldown, Retry-After, no duplicate polls/alerts, other feeds independent, checkpoint recovery and six successful SEC probes (fixtures).')
+
+await import('./checkpoint-test.mjs')
