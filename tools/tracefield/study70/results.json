@@ -1,0 +1,191 @@
+{
+  "baseline": {
+    "correct": 86,
+    "invalid": 129,
+    "confusion": {
+      "closed": {
+        "closed": 40,
+        "invalid": 34,
+        "unknown": 1,
+        "open": 20,
+        "conflict": 1
+      },
+      "conflict": {
+        "closed": 33,
+        "invalid": 32,
+        "open": 31
+      },
+      "open": {
+        "closed": 23,
+        "invalid": 32,
+        "open": 41
+      },
+      "unknown": {
+        "closed": 37,
+        "unknown": 5,
+        "invalid": 31,
+        "open": 23
+      }
+    },
+    "matchedCoverage": 39,
+    "rawCorrect": 19,
+    "familyCorrect": 17,
+    "thresholds": {
+      "1": [
+        19,
+        20,
+        9
+      ],
+      "2": [
+        19,
+        20,
+        9
+      ],
+      "3": [
+        19,
+        20,
+        9
+      ],
+      "4": [
+        11,
+        4,
+        33
+      ],
+      "5": [
+        3,
+        0,
+        45
+      ],
+      "6": [
+        0,
+        0,
+        48
+      ],
+      "7": [
+        0,
+        0,
+        48
+      ],
+      "8": [
+        0,
+        0,
+        48
+      ]
+    }
+  },
+  "grammar": {
+    "correct": 131,
+    "invalid": 0,
+    "confusion": {
+      "closed": {
+        "closed": 56,
+        "open": 26,
+        "unknown": 12,
+        "conflict": 2
+      },
+      "conflict": {
+        "closed": 38,
+        "open": 46,
+        "conflict": 1,
+        "unknown": 11
+      },
+      "open": {
+        "open": 61,
+        "closed": 23,
+        "unknown": 7,
+        "conflict": 5
+      },
+      "unknown": {
+        "closed": 43,
+        "open": 36,
+        "unknown": 13,
+        "conflict": 4
+      }
+    },
+    "matchedCoverage": 44,
+    "rawCorrect": 23,
+    "familyCorrect": 18,
+    "thresholds": {
+      "1": [
+        23,
+        21,
+        4
+      ],
+      "2": [
+        23,
+        21,
+        4
+      ],
+      "3": [
+        23,
+        21,
+        4
+      ],
+      "4": [
+        23,
+        21,
+        4
+      ],
+      "5": [
+        15,
+        4,
+        29
+      ],
+      "6": [
+        7,
+        0,
+        41
+      ],
+      "7": [
+        0,
+        0,
+        48
+      ],
+      "8": [
+        0,
+        0,
+        48
+      ]
+    }
+  },
+  "delta95": [
+    0.1015625,
+    0.13541666666666666
+  ],
+  "gainsFromInvalid": 41,
+  "validChanged": 8,
+  "models": {
+    "Llama-3.2-1B-Instruct-Q4_K_M": [
+      15,
+      17
+    ],
+    "Qwen2-0.5B-Instruct-Q4_K_M": [
+      13,
+      13
+    ],
+    "Qwen3-0.6B-Q8_0": [
+      0,
+      9
+    ],
+    "SmolLM2-1.7B-Instruct-Q4_K_M": [
+      21,
+      21
+    ],
+    "SmolLM2-135M-Instruct-Q4_K_M": [
+      0,
+      15
+    ],
+    "SmolLM2-360M-Instruct-Q4_K_M": [
+      7,
+      24
+    ],
+    "qwen2.5-0.5b-instruct-q4_k_m": [
+      12,
+      14
+    ],
+    "qwen2.5-1.5b-instruct-q4_k_m": [
+      18,
+      18
+    ]
+  }
+}

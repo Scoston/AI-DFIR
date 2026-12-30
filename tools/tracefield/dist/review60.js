@@ -15,6 +15,53 @@ function scenario63(d,audit){
  const prob=x=>1/(1+Math.exp(-x)),posterior=prob(logit)
  return {posterior,ifRemoved:families.map(x=>prob(logit-x)),expectedMiss:posterior*p.missCost,expectedFalse:(1-posterior)*p.falseCost}
 }
+// A deliberately small controlled language. Anything else needs human interpretation.
+function checks70(d,now,flag,clean){
+ const rows=d.reports, byId=new Map(rows.map(r=>[r.id,r])),affected=new Set(),files=new Set()
+ const timeline=[],links=[],states=new Set(),gaps=[]
+ const target=clean(d.hypothesis),entity=clean(d.entity)
+ const hold=(r,why)=>{flag(why);gaps.push({report:r.id,need:why,owner:d.owner,due:d.deadline})}
+ for(const r of rows){
+  timeline.push({id:r.id,observed:r.observed,acquired:r.acquired,stance:r.stance,source:r.source})
+  for(const key of ['translatedFrom','citedFrom','syndicatedFrom','originalId','corrects']){
+   if(r[key])links.push({from:r[key],to:r.id,kind:key})
+  }
+  if(r.corrects&&!byId.has(r.corrects))hold(r,'Supply the superseded report')
+  if(r.corrects)affected.add(r.corrects)
+  if(r.withdrawn||r.corrected)affected.add(r.id)
+  const proof=clean(r.acquisition)
+  if(!proof||files.has(proof)||!clean(r.acquisitionRecord)||clean(r.acquisitionReviewer)===clean(r.reviewer)||!clean(r.acquisitionReviewer))
+    hold(r,'Provide distinct acquisition IDs, records and a second reviewer')
+  files.add(proof)
+  if(r.lr!==undefined&&(!Number.isFinite(r.lr)||r.lr<.001||r.lr>1000||(r.stance==='supports'?r.lr<=1:r.lr>=1)))
+    hold(r,'Likelihood ratio disagrees with stance or falls outside allowed range')
+  if(r.aiGenerated||r.model)hold(r,'Isolate model output and obtain original evidence')
+  if(r.media&&(r.media.contextVerified!==true||!r.media.contextRecord||r.media.revocation!=='good'))
+    hold(r,'Verify media context and revocation independently')
+  if(r.language!=='en'&&(!clean(r.translationReviewer)||clean(r.translationReviewer)===clean(r.reviewer)))
+    hold(r,'Require a separate bilingual reviewer')
+  const q=r.language==='en'?r.quote:r.translation
+  const words=clean(q)
+  const status=['open','closed'].find(s=>[entity+' is '+s,entity+' remains '+s,'at present '+entity+' is '+s].includes(words))
+  if(!status||!['open','closed'].includes(target)||/[?？]/u.test(q)||r.document?.trim()!==r.quote?.trim())
+    hold(r,'Check claim relevance and full context against the original')
+  else{
+   if((status===target)!==(r.stance==='supports'))hold(r,'Quotation conflicts with recorded stance')
+   if(Date.parse(r.observed)<=Date.parse(r.acquired)&&Date.parse(r.acquired)<=now&&now<Date.parse(r.expires))states.add(status)
+  }
+ }
+ for(let size=-1;size!==affected.size;){
+  size=affected.size
+  for(const link of links)if(link.kind!=='corrects'&&affected.has(link.from))affected.add(link.to)
+ }
+ if(affected.size)flag('Reassess corrected or withdrawn reports and their derivatives')
+ const observation=states.size===2?'conflict':states.size?[...states][0]:'unknown'
+ if(observation==='conflict')flag('Conflicting status observations')
+ if(observation==='unknown')flag('No current explicit status')
+ timeline.sort((a,b)=>Date.parse(a.acquired)-Date.parse(b.acquired))
+ return {observation,affected:[...affected],links,timeline,gaps}
+}
+
 function assess(d,now){
  const holds=new Set(),flag=t=>holds.add(t),origin=new Set(),quotes=[],docs=new Set(),ids=new Set(),sides=new Map()
  const clean=x=>String(x??'').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
@@ -23,7 +70,7 @@ function assess(d,now){
  if(!(Date.parse(d.deadline)>now))flag('Decision deadline missing or elapsed')
  if(clean(d.hypothesis)===clean(d.alternative))flag('Add a distinct competing explanation')
  if(!Array.isArray(d.reports)||d.reports.length>1000)throw Error('Use an array of up to 1,000 reports')
- const aliases=new Map()
+ const trace=checks70(d,now,flag,clean)
  for(const r of d.reports){
   if(!required(r,'id origin source acquired observed expires document quote language entity stance method custody rights reviewer')){flag('Incomplete evidence record');continue}
   if(ids.has(r.id))flag('Repeated report identifier')
@@ -80,7 +127,7 @@ function assess(d,now){
  if(leads.length)flag('Review repeated seven-word passages for a common source')
  let scenario=null
  try{if(!holds.size)scenario=scenario63(d,audit)}catch{flag('Check scenario costs, prior and family likelihood ratios')}
- return {brief,matrix,leads,scenario,audit,prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
+ return {trace,brief,matrix,leads,scenario,audit,prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
 }
 if(typeof module!=='undefined')module.exports=assess
 else{
@@ -93,11 +140,12 @@ else{
   reset()
   try{
    const d=JSON.parse(input.value),r=assess(d,Date.now())
-   record={schema:'TraceField-6.3-preview.1',assessment:r,input:d}
+   record={schema:'TraceField-7.0-preview.1',assessment:r,input:d}
    out.textContent=[r.status,r.origins+' declared origins',...r.holds.map(h=>'• '+h)].join('\n')
    out.textContent+='\n\n'+r.audit.groups.length+' evidence families from supplied identifiers. Independence requires verification.\nRecheck by '+(r.audit.recheck||'unknown')+'\n\nIf you remove one family\n'+r.audit.removal.slice(0,20).map(x=>'Remove reports '+x.remove.join(', ')+' → '+x.support+' supporting, '+x.challenge+' challenging families remain').join('\n')+(r.audit.removal.length>20?'\nFull list in export.':'')
    out.textContent+='\n\nAlternatives to test\n'+r.prompts.join('\n')
    out.textContent+='\n\nDecision brief\n'+[d.question,d.hypothesis+' vs '+d.alternative,'Owner · '+d.owner,'Consequence · '+d.consequence,'Reverse if · '+d.reversal,'Gaps · '+d.missing,'Dissent · '+d.dissent].join('\n')
+   out.textContent+='\n\nStatus in dated text · '+r.trace.observation+' (before review)\nAcquisition order · '+r.trace.timeline.map(x=>x.id).join(' → ')+'\nRecheck · '+(r.trace.affected.join(', ')||'no declared corrections')+'\n'+r.trace.links.map(x=>x.from+' → '+x.to+' · '+x.kind).join('\n')+'\n'+r.trace.gaps.slice(0,8).map(x=>'Report '+x.report+' · '+x.need).join('\n')
    if(r.leads.length)out.textContent+='\nShared text in reports '+r.leads.map(pair=>pair.join(' and ')).join(', ')
    if(r.scenario)out.textContent+='\n\nAssumption check only · '+(100*r.scenario.posterior).toFixed(1)+'% under supplied inputs. Expected losses for a miss / false alarm · '+r.scenario.expectedMiss.toFixed(2)+' / '+r.scenario.expectedFalse.toFixed(2)+'\nProbability after removing each family · '+r.scenario.ifRemoved.map(x=>(100*x).toFixed(1)+'%').join(', ')
    const delay=Date.parse(r.brief.reassessBy)-Date.now()
@@ -119,7 +167,7 @@ else{
  }
  el('sample').onclick=()=>{
   const stamp=n=>new Date(Date.now()+n*60000).toISOString()
-  const reports=['The port has resumed cargo transfers after inspection.','An inbound ship unloaded goods at berth four.'].map((document,i)=>({id:String(i+1),location:{lat:12,lon:155+i*7,radiusKm:490},origin:'Observer A',source:'Training log '+i,method:'Direct observation',observed:stamp(-20),acquired:stamp(-10),expires:stamp(20),document,quote:document,language:'en',entity:'Example Harbor',entityVerified:true,independent:true,stance:'supports',custody:'Training fixture',rights:'Synthetic',reviewer:'Exercise'}))
+  const reports=['Example Harbor is open.','At present Example Harbor is open.'].map((document,i)=>({id:String(i+1),location:{lat:12,lon:155+i*7,radiusKm:490},origin:'Observer A',acquisition:'Capture '+i,acquisitionRecord:'Synthetic log '+i,acquisitionReviewer:'Verifier',source:'Training log '+i,method:'Direct observation',observed:stamp(-20),acquired:stamp(-10),expires:stamp(20),document,quote:document,language:'en',entity:'Example Harbor',entityVerified:true,independent:true,stance:'supports',custody:'Training fixture',rights:'Synthetic',reviewer:'Exercise'}))
   input.value=JSON.stringify({question:'Is Example Harbor operating?',entity:'Example Harbor',owner:'Duty analyst',deadline:stamp(30),hypothesis:'Open',alternative:'Restricted access',consequence:'Delay delivery',reversal:'Closure notice',dissent:'none',missing:'none',reports},null,2)
   el('run').click()
  }

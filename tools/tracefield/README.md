@@ -1,5 +1,7 @@
 # TraceField | Evidence reliability
 
+[7.0 study](https://doi.org/10.5281/zenodo.25812192) · [Results](study70/REPORT.md) · [Verification and open items](study70/STATUS.md)
+
 [6.3 · Eight-checkpoint voting pilot](https://doi.org/10.5281/zenodo.25798414) · [30 questions and engineering status](study63/STATUS.md) · [Report](study63/REPORT.md)
 
 [TraceField 6.2 · When agreement hides shared errors](https://doi.org/10.5281/zenodo.25796844) · [Results](https://tracefield.stephencoston27.chatgpt.site/research/#v62) · [Report](study60/REPORT62.md)
