@@ -1,21 +1,19 @@
-Three reports land on an analyst’s desk. One is a translation of the first. The third challenges both.
+Two reports agree 100% of the time. How often are they both wrong?
 
-Remove the first source. How many reports still support the decision?
+In one TraceField calculation, the answer was 20%.
 
-Zero.
+I started with two independent measurements, each right 80% of the time. They agreed 68% of the time. When they agreed, they were wrong about 6% of the time.
 
-I added that test to TraceField. You can now remove a source family from the assessment and see how much support and disagreement remain.
+Then I had both reports use the same measurement. Agreement jumped to 100%. The error rate among matching reports more than tripled.
 
-I ran 2,400 controlled checks across five repeated patterns. TraceField linked all 1,440 examples with an explicit translation reference, syndication reference or matching digest. When I withheld the common origin and supplied no other matching clue, it detected 0 of 480.
+That’s a calculation with known assumptions. In an investigation, the hard part is finding out who copied whom.
 
-That last result is the one I’d put in front of a review team. A blank connection on a graph can mean we simply don’t know who supplied the information.
+TraceField linked all 1,440 cases with explicit clues in a repeated software test. It missed all 480 cases where we hid the connection.
 
-Before signing off on a high-impact judgment, ask the analyst to show what survives if the strongest source is wrong.
+Before a team closes an investigation, I’d ask one question. If we remove the original source and everything that cites it, what evidence is left?
 
-These are software checks using synthetic metadata. The earlier 32-case model study is a separate experiment.
-
-Try it https://tracefield.stephencoston27.chatgpt.site/review60.html
-Test results https://tracefield.stephencoston27.chatgpt.site/validation61.json
-Earlier study https://doi.org/10.5281/zenodo.25772710
+Research and data https://doi.org/10.5281/zenodo.25796844
+All results https://scoston.github.io/AI-DFIR/#v62
+Earlier model replay https://doi.org/10.5281/zenodo.25772710
 
 All views are my own.

@@ -15,6 +15,16 @@ function assess(d,now){
   ids.add(r.id)
   const t=['observed','acquired','expires'].map(k=>Date.parse(r[k]))
   if(!(t[0]<=t[1]&&t[1]<=now&&now<t[2]))flag('Expired or inconsistent observation times')
+  // A correctly copied quote can still contradict the recorded stance.
+  const wanted=clean(d.hypothesis)
+  if(['open','closed'].includes(wanted)&&r.language==='en'&&r.stance==='supports'){
+   const q=clean(r.quote),entity=clean(d.entity)
+   const other=wanted==='open'?'closed':'open'
+   if(q.split(' ').includes(other)||/\b(?:not|never|might|may|possibly|could|was|were|will|reportedly|if|yesterday)\b/u.test(q)||/[?]/u.test(r.quote))
+    flag('Check quoted status, uncertainty and time against the hypothesis')
+   if(/\d/u.test(entity)&&/\d/u.test(q)&&!(' '+q+' ').includes(' '+entity+' '))
+    flag('Check the numbered entity in the quotation')
+  }
   if(!r.document.includes(r.quote)||!clean(r.quote))flag('Quotation unavailable in supplied document')
   if(r.language!=='en'&&(!r.translation?.trim()||r.translationVerified!==true))flag('Translation requires review')
   if(!['supports','challenges'].includes(r.stance))flag('Unknown evidence stance')

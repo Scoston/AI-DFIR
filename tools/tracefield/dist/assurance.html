@@ -396,6 +396,8 @@ const Assurance=(()=>{
  }
  function context(text,base){
   const s=clean(text).replaceAll('關','关').replaceAll('閉','闭').replaceAll('開','开').replaceAll('營','营')
+  if(/(?:^|\s)(?:no|nunca|tampoco|ليس|ليست|لم|لن|لا|قد)(?:\s|$)/u.test(s.normalize('NFD').replace(/\p{M}/gu,'')))return 'uncertain'
+  if(/^(?:el puerto está cerrado|le port est fermé)[.!]?$/u.test(s))return 'closed'
   if(/[?？¿]|\b(?:might|may|was|not|if|will|reported|allegedly|apparently)\b|(?:^|\s)(?:не|был[аио]?|если|может|будет|якобы|сообщили)(?:\s|$)|如果|尚未|没有|沒有|未|不|据称|可能|吗|嗎|曾经|曾經|将|將|昨天|据报道|«|»|“|”/u.test(s))return 'uncertain'
   if(/^(?:порт|причал|терминал|гавань|ворота) (?:сейчас )?открыт[аыо]?[.!]?$/u.test(s)||/^(?:港口|码头|碼頭)(?:目前|现在|現在)?(?:开放|恢复通行|恢復通行)[。!]?$/u.test(s))return 'open'
   if(/^(?:порт|причал|терминал|гавань|ворота) (?:сейчас )?закрыт[аыо]?[.!]?$/u.test(s)||/^(?:港口|码头|碼頭)(?:目前|现在|現在)?(?:关闭|暂停运营)[。!]?$/u.test(s))return 'closed'

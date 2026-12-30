@@ -1,5 +1,7 @@
 # TraceField | Evidence reliability
 
+[TraceField 6.2 · When agreement hides shared errors](https://doi.org/10.5281/zenodo.25796844) · [Results](https://tracefield.stephencoston27.chatgpt.site/research/#v62) · [Report](study60/REPORT62.md)
+
 [6.1 engineering preview and status of recommendations 1–100](study60/STATUS61.md) · [Controlled fixture results](dist/validation61.json) · [Updated LinkedIn draft](study60/LINKEDIN.md)
 
 [When three models agree · DOI 10.5281/zenodo.25772710](https://doi.org/10.5281/zenodo.25772710) · [6.0 report](study60/REPORT.md)

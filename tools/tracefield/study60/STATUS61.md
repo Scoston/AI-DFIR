@@ -1,6 +1,6 @@
 # TraceField 6.1 engineering preview · 2026-12-30
 
-[Earlier 6.0 DOI](https://doi.org/10.5281/zenodo.25772710) covers the 32-case replay and controlled evidence checks only. This engineering update has no separate DOI. See [prior 50 requirements](STATUS.md) for existing work. Code Apache-2.0, original text CC BY 4.0.
+[Earlier 6.0 DOI](https://doi.org/10.5281/zenodo.25772710) covers the 32-case replay and controlled evidence checks only. [TraceField 6.2 · When agreement hides shared errors](https://doi.org/10.5281/zenodo.25796844) · [Results](https://tracefield.stephencoston27.chatgpt.site/research/#v62) · [Report](REPORT62.md) See [prior 50 requirements](STATUS.md) for existing work. Code Apache-2.0, original text CC BY 4.0.
 
 From tools/tracefield run `node study60/validate61.cjs --verify`, `node study60/score61.cjs`, `node study60/test.cjs` and `node ops/timing-test.mjs`. To score a JSON array of resolved binary forecasts pass its path to score61.cjs. Each row requires model, family, event, domain, language, p (0–1 or null for abstention), y (0/1), issued and resolved timestamps. Include every expected row. Scores describe answered cases. Drift compares the last two 20-answer windows. No confidence thresholds validated.
 
@@ -114,13 +114,13 @@ Five repeated synthetic patterns across eight language tags and six domain tags 
 ## Research register
 RQ16 dependency voting, 17 duplicate inflation, 18 concealed origin, 19 evidence age, 20 translation, 21 verification, 22 abstention, 23 sensor fusion, 24 misleading evidence, 25 reproducibility, 26 uncertainty displays, 27 persuasion, 28 competing hypotheses, 29 information cost, 30 reassessment.
 
-[Exploratory results](experiment61.json) · [Reproduce with Python 3](experiment61.py). Run python study60/experiment61.py from tools/tracefield. No new DOI. All 15 remain open for confirmatory testing.
+[Exploratory results](experiment61.json) · [Reproduce with Python 3](experiment61.py). Run python study60/experiment61.py from tools/tracefield. All 15 remain open for confirmatory testing.
 
 - RQ16 and 22. Replaying 32 labels at two votes produced 8 correct and 24 incorrect. Grouping identical error vectors deferred every case at two votes. Grouping uses test truth and cannot be deployed. This illustrates the cost of lost coverage.
 - RQ17 and 24. Enumerating all outcomes of three independent binary sources at 80% accuracy gives 10.4% majority error. Giving the first three votes instead of one raises error to 20%. Collapsing known copies restores 10.4%. This assumes perfect lineage information.
 - RQ18. Hidden-origin negative controls found no undeclared links.
 - RQ19 and 30. Across ten seeds with 2,000 trajectories each and eight 15-minute steps per trajectory, assuming a 10% independent flip probability per step, the known-process forecast scored 0.1972 Brier vs 0.2953 for persistence. The model knows the generating probability. No real-world advantage established.
 - RQ29. Nine idealized binary tests compare expected loss before and after a measurement. At equal prior probability and symmetric 80% accuracy the break-even cost equals 30% of the cost of a wrong decision. No observed costs.
-- RQ20, 21, 23, 25–28 have no new empirical results. RQ20 needs bilingual adjudication and RQ26–28 need participants. Before confirmatory evaluation freeze labels and splits by event, reserve independent data, preregister baselines and measure confidently wrong decisions, coverage, Brier score, cost and latency with event-clustered intervals. The proposed 2,400 independent scenarios and eight-model benchmark remain unperformed.
+- RQ20, 21, 23 and 25 now have [exploratory checks](REPORT62.md). RQ26–28 remain untested. RQ20 needs bilingual adjudication and RQ26–28 need participants. Before confirmatory evaluation freeze labels and splits by event, reserve independent data, preregister baselines and measure confidently wrong decisions, coverage, Brier score, cost and latency with event-clustered intervals. The proposed 2,400 independent scenarios and eight-model benchmark remain unperformed.
 
 Production acceptance remains unverified. Targets include 99.9% availability, 99% quarter-hour coverage, 30-minute maximum gap, recovery within 15 minutes of detection, under 1% duplicate notifications, complete receipts and restore success, and zero silent stale acceptance in tests.
