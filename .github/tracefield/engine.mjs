@@ -95,7 +95,7 @@ export async function overview(env,now=Date.now()){
 
  const feeds=sources(now,env).map(({id,name,url,minutes})=>{
   const v=raw.results.find(x=>x.id===id),stats=counts.results.find(x=>x.source===id)
-  const state=!v?'waiting':v.fails?'failed':now>v.due+45*minute?'stale':'ok'
+  const state=!v?'waiting':v.fails?'failed':now>v.due+2*minute?'stale':'ok'
   const meta=decode(v?.signal),active=(meta?.events||[]).filter(e=>e.until>now)
   return {active,id,name,minutes,url,state,attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:meta?active.map(e=>e.label).join(' | '):v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
  })

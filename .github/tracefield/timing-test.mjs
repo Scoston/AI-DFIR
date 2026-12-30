@@ -11,3 +11,6 @@ const s={now:t,heartbeat:'current'},f={ok:t,state:'ok',due:t}
 assert(usable(s,f))
 for(const x of [{now:t+120001},{mirror:'delayed'},{heartbeat:'overdue'}])assert(!usable({...s,...x},f))
 console.log('Active gap, clock slots, delayed mirror and freshness passed')
+
+assert(usable({...s,now:t+120000},f))
+for(const patch of [{ok:t+1},{due:t-1},{due:'9999999999999'},{ok:null},{state:'stale'}])assert(!usable(s,{...f,...patch}))
