@@ -23,7 +23,7 @@ let data
 function draw(){
  if(!data)return
  const m=data.monitoring
- $('historyStats').textContent=m?'Recorded since '+utc(m.first)+' UTC · '+m.checks+' runs · longest gap including current '+(m.maxGapMinutes==null?'pending':m.maxGapMinutes+' min')+' · '+m.missedHours+' gaps over one hour · '+m.liveGapMinutes+' min since last run · '+m.expectedSlots+' 15-minute target slots since first record · '+m.actualAfterFirst+' subsequent runs including manual':'Historical heartbeat coverage pending'
+ $('historyStats').textContent=m?'Recorded since '+utc(m.first)+' UTC · '+m.checks+' runs · longest gap including current '+(m.maxGapMinutes==null?'pending':m.maxGapMinutes+' min')+' · '+m.missedHours+' gaps over one hour · '+m.liveGapMinutes+' min since last run · '+m.expectedSlots+' 15-minute target slots since first record · '+m.actualAfterFirst+' subsequent runs including manual'+(m.closedSlots?' · '+m.coveredSlots+'/'+m.closedSlots+' complete quarter-hour windows covered at checkpoint':''):'Historical heartbeat coverage pending'
  const names=new Map(data.feeds.map(f=>[f.id,f.name])),bad=data.feeds.filter(f=>!f.usable)
  $('healthy').textContent=(data.feeds.length-bad.length)+' / '+data.feeds.length
  $('degraded').textContent=bad.length

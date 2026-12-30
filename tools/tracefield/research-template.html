@@ -7,8 +7,18 @@
 @media(max-width:790px){.hero,.grid{grid-template-columns:1fr}nav b{width:100%}nav{gap:10px 15px}.box{padding:14px}th,td{padding:8px 5px}section{padding:30px 0}label{max-width:100%}.hero .graph{padding:14px}}
 @media print{nav,button{display:none}.hero{background:white;color:black}.hero p,.hero .tag,.hero a{color:black}.hero .graph{display:none}.grid,.hero{display:block}section{break-inside:avoid}a{color:black}}
 </style></head><body>
-<header><nav><b>Trace<span>Field</span> / Research</b><a href="#v62">Latest results</a><a href="#v3">v3 study</a><a href="#pilot">LLM pilot</a><a href="#models">Classifiers</a><a href="#record">Findings</a><a href="#methods">Methods</a><a href="#modules">Modules</a><a href="#study">Study kit</a><a href="WORK/">Workbench ↗</a></nav></header>
+<header><nav><b>Trace<span>Field</span> / Research</b><a href="#v63">Latest results</a><a href="#v3">v3 study</a><a href="#pilot">LLM pilot</a><a href="#models">Classifiers</a><a href="#record">Findings</a><a href="#methods">Methods</a><a href="#modules">Modules</a><a href="#study">Study kit</a><a href="WORK/">Workbench ↗</a></nav></header>
 <main>
+<section id="v63">
+<h2>TraceField 6.3 · How much evidence survives a vote threshold?</h2>
+<p>Stephen Coston · 30 December 2026 · Exploratory model study</p>
+<p><a href="https://doi.org/10.5281/zenodo.25798414">DOI 10.5281/zenodo.25798414</a> · <a href="https://zenodo.org/records/25798414/files/TraceField63-study.zip?download=1">Study archive (ZIP)</a> · <a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/study63/STATUS.md">All 30 questions and outstanding checks</a></p>
+<p><strong>Five matching votes answered only three of 48 questions.</strong> All three were correct. The 45 unanswered cases make this too little evidence to recommend the threshold.</p>
+<table style="width:100%;text-align:left"><caption>Unique leading answer required. Ties and insufficient votes are held.</caption><thead><tr><th>Votes</th><th>Correct</th><th>Wrong</th><th>Held</th></tr></thead><tbody><tr><th scope="row">3</th><td>19</td><td>20</td><td>9</td></tr><tr><th scope="row">4</th><td>11</td><td>4</td><td>33</td></tr><tr><th scope="row">5</th><td>3</td><td>0</td><td>45</td></tr><tr><th scope="row">6–8</th><td>0</td><td>0</td><td>48</td></tr></tbody></table>
+<p>Eight local model checkpoints from three families answered 48 synthetic questions each. Of 384 responses, 86 were correct (22.4%) and 129 failed the one-word format. Two models returned no valid answers under the eight-token limit. The result reflects the prompt and output budget as well as the models.</p>
+<details><summary>What did the 2,400 cases measure?</summary><p>A timestamp rule reproduced all 2,400 generated labels. These cases shared an English template. Only the first 48 went through model inference. The earlier 2,400 metadata checks were a different experiment. Independent cases and human trials remain outstanding.</p></details>
+<details><summary>Engineering results and limitations</summary><p>Three GitHub runners verified 100,000 synthetic records. Two lab signers reproduced three C2PA outcomes each. Tests recovered a known shift in seven reused images. The live collector covered 28 of 85 fully elapsed quarter-hour windows at 15:36 UTC on 30 December. Production reliability, independent standby operation and field accuracy remain unverified.</p></details>
+<p><a href="https://tracefield.stephencoston27.chatgpt.site/review60.html">Try decision review</a> · <a href="#v62">Earlier studies</a> · Original research CC BY 4.0 · Software Apache 2.0</p></section>
 <section id="v62">
 <h2>TraceField 6.2 · When agreement hides shared errors</h2>
 <p>30 December 2026 · Stephen Coston · Exploratory studies 6.1 and 6.2</p>

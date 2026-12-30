@@ -1,5 +1,20 @@
 // SPDX-License-Identifier: Apache-2.0
 const context60=typeof module!=='undefined'?require('./context60.js'):{validArea,alternatives,plotAreas,auditFamilies}
+// Exploratory only. Never changes a hold into permission.
+function scenario63(d,audit){
+ const p=d.scenario
+ if(!p)return null
+ if(![p.prior,p.missCost,p.falseCost].every(Number.isFinite)||p.prior<=0||p.prior>=1||Math.min(p.missCost,p.falseCost)<=0||p.missCost>1e12||p.falseCost>1e12)
+  throw Error('scenario')
+ const families=audit.groups.map(g=>{
+  const rows=g.map(x=>d.reports[x.report-1])
+  if(rows.some(r=>!r.independent||!Number.isFinite(r.lr)||r.lr<0.001||r.lr>1000||r.lr!==rows[0].lr))throw Error('family')
+  return Math.log(rows[0].lr)
+ })
+ const logit=Math.log(p.prior/(1-p.prior))+families.reduce((a,b)=>a+b,0)
+ const prob=x=>1/(1+Math.exp(-x)),posterior=prob(logit)
+ return {posterior,ifRemoved:families.map(x=>prob(logit-x)),expectedMiss:posterior*p.missCost,expectedFalse:(1-posterior)*p.falseCost}
+}
 function assess(d,now){
  const holds=new Set(),flag=t=>holds.add(t),origin=new Set(),quotes=[],docs=new Set(),ids=new Set(),sides=new Map()
  const clean=x=>String(x??'').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
@@ -50,23 +65,43 @@ function assess(d,now){
  audit.issues.forEach(flag)
  if(!sides.get('supports'))flag('No evidence supports the proposed judgment')
  if(!/(Z|[+-]\d\d:\d\d)$/.test(d.deadline||''))flag('Specify decision deadline time zone')
- return {audit,prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
+ const brief={owner:d.owner,question:d.question,hypothesis:d.hypothesis,alternative:d.alternative,consequence:d.consequence,reverseIf:d.reversal,gaps:d.missing,dissent:d.dissent,reassessBy:[d.deadline,audit.recheck].filter(Boolean).sort((a,b)=>Date.parse(a)-Date.parse(b))[0]}
+ const matrix=d.reports.map(r=>({id:r.id,sourceReliability:r.sourceReliability||'unrated',claimCredibility:r.claimCredibility||'unrated',stance:r.stance,alternativeStance:r.alternativeStance||'unassessed'}))
+ const leads=[]
+ const passages=new Map()
+ for(const [i,r] of d.reports.entries()){
+  const words=clean(r.document).slice(0,4000).split(' ')
+  for(let k=0;k<=words.length-7;k++){
+   const key=words.slice(k,k+7).join(' ')
+   if(passages.has(key)&&passages.get(key)!==i){leads.push([passages.get(key)+1,i+1]);break}
+   passages.set(key,i)
+  }
+ }
+ if(leads.length)flag('Review repeated seven-word passages for a common source')
+ let scenario=null
+ try{if(!holds.size)scenario=scenario63(d,audit)}catch{flag('Check scenario costs, prior and family likelihood ratios')}
+ return {brief,matrix,leads,scenario,audit,prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
 }
 if(typeof module!=='undefined')module.exports=assess
 else{
  const el=id=>document.getElementById(id),input=el('case'),out=el('out')
- let record
- function reset(){el('areas').hidden=true;el('legend').textContent='';record=null;el('save').disabled=true;out.textContent='Run review to check this draft.'}
+ let record,timer
+ function reset(){if(timer)clearTimeout(timer);el('areas').hidden=true;el('legend').textContent='';record=null;el('save').disabled=true;out.textContent='Run review to check this draft.'}
  input.oninput=reset
  el('clear').onclick=()=>{input.value='';reset();input.focus()}
  el('run').onclick=()=>{
   reset()
   try{
    const d=JSON.parse(input.value),r=assess(d,Date.now())
-   record={schema:'TraceField-6.1-preview.1',assessment:r,input:d}
+   record={schema:'TraceField-6.3-preview.1',assessment:r,input:d}
    out.textContent=[r.status,r.origins+' declared origins',...r.holds.map(h=>'• '+h)].join('\n')
    out.textContent+='\n\n'+r.audit.groups.length+' evidence families from supplied identifiers. Independence requires verification.\nRecheck by '+(r.audit.recheck||'unknown')+'\n\nIf you remove one family\n'+r.audit.removal.slice(0,20).map(x=>'Remove reports '+x.remove.join(', ')+' → '+x.support+' supporting, '+x.challenge+' challenging families remain').join('\n')+(r.audit.removal.length>20?'\nFull list in export.':'')
    out.textContent+='\n\nAlternatives to test\n'+r.prompts.join('\n')
+   out.textContent+='\n\nDecision brief\n'+[d.question,d.hypothesis+' vs '+d.alternative,'Owner · '+d.owner,'Consequence · '+d.consequence,'Reverse if · '+d.reversal,'Gaps · '+d.missing,'Dissent · '+d.dissent].join('\n')
+   if(r.leads.length)out.textContent+='\nShared text in reports '+r.leads.map(pair=>pair.join(' and ')).join(', ')
+   if(r.scenario)out.textContent+='\n\nAssumption check only · '+(100*r.scenario.posterior).toFixed(1)+'% under supplied inputs. Expected losses for a miss / false alarm · '+r.scenario.expectedMiss.toFixed(2)+' / '+r.scenario.expectedFalse.toFixed(2)+'\nProbability after removing each family · '+r.scenario.ifRemoved.map(x=>(100*x).toFixed(1)+'%').join(', ')
+   const delay=Date.parse(r.brief.reassessBy)-Date.now()
+   if(typeof window!=='undefined'&&delay>0&&delay<2147483646)timer=setTimeout(()=>el('run').click(),delay+5)
    const lines=d.reports.map(({location:l},i)=>context60.validArea(l)?(i+1)+'. '+l.lat+'°, '+l.lon+'° ± '+l.radiusKm+' km':'').filter(Boolean)
    if(lines.length){
     el('areas').hidden=false
