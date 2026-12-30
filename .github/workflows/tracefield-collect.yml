@@ -40,12 +40,17 @@ jobs:
         with:
           node-version: '24'
       - name: Verify event lifecycle offline
-        run: node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs && node .github/tracefield/contact-test.mjs && node .github/tracefield/resilience-test.mjs
+        run: node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs && node .github/tracefield/contact-test.mjs && node .github/tracefield/resilience-test.mjs && node .github/tracefield/standby-test.mjs
       - name: Restore previous public measurements
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/Scoston/AI-DFIR/contents/tracefield-public.json?ref=tracefield-data -H 'Accept: application/vnd.github.raw+json' > previous.json
+          set -euo pipefail
+          path='repos/Scoston/AI-DFIR/contents/tracefield-public.json'
+          gh api "$path?ref=tracefield-data" --jq .sha > base.sha
+          gh api "$path?ref=tracefield-data" -H 'Accept: application/vnd.github.raw+json' > previous.json
+          test "$(git hash-object previous.json)" = "$(cat base.sha)"
+          jq -er '.state.last | select(type == "number")' previous.json > base.last
       - name: Check whether collection is due
         id: gate
         env:
@@ -64,7 +69,10 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: public-result-${{ github.run_attempt }}
-          path: snapshot.json
+          path: |
+            snapshot.json
+            base.sha
+            base.last
           retention-days: 30
           if-no-files-found: error
   publish:
@@ -87,10 +95,24 @@ jobs:
           path='repos/Scoston/AI-DFIR/contents/tracefield-public.json'
           sha=$(gh api "$path?ref=tracefield-data" --jq .sha)
           gh api "$path?ref=tracefield-data" -H 'Accept: application/vnd.github.raw+json' > current.json
-          jq -e --slurpfile current current.json '.state.last >= $current[0].state.last and (.state.last | type == "number")' snapshot.json >/dev/null
+          test "$(git hash-object current.json)" = "$sha"
           if cmp -s current.json snapshot.json; then echo "Already published"; exit 0; fi
+          if [[ "$sha" != "$(cat base.sha)" ]]; then
+            jq -e --argjson base "$(cat base.last)" '.state.last > $base' current.json >/dev/null
+            echo "Concurrent writer advanced checkpoint; discarded stale result"
+            exit 0
+          fi
+          jq -e --slurpfile current current.json '.state.last >= $current[0].state.last and (.state.last | type == "number")' snapshot.json >/dev/null
           jq -Rs --arg sha "$sha" '{branch:"tracefield-data",message:"Refresh public TraceField measurements [skip ci]",sha:$sha,content:(@base64)}' snapshot.json > payload.json
-          gh api -X PUT "$path" --input payload.json --jq .commit.sha
+          if ! gh api -X PUT "$path" --input payload.json --jq .commit.sha; then
+            gh api "$path?ref=tracefield-data" -H 'Accept: application/vnd.github.raw+json' > raced.json
+            jq -e --argjson base "$(cat base.last)" '.state.last > $base' raced.json >/dev/null
+            echo "Concurrent writer advanced checkpoint; discarded stale result"
+            exit 0
+          fi
           gh api "$path?ref=tracefield-data" -H 'Accept: application/vnd.github.raw+json' > saved.json
-          cmp snapshot.json saved.json
+          if ! cmp -s snapshot.json saved.json; then
+            jq -e --slurpfile sent snapshot.json '.state.last > $sent[0].state.last' saved.json >/dev/null
+            echo "A subsequent writer published a newer checkpoint"
+          fi
 
