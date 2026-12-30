@@ -54,7 +54,7 @@ export async function mirror(db,now=Date.now(),fetcher=fetch){
  state.recoveryDue=now-state.last>25*minute
  for(const f of state.feeds){
   f.usable=usable(state,f)
-  if(f.state==='ok'&&now>f.due+45*minute)f.state='stale'
+  if(f.state==='ok'&&now>f.due+2*minute)f.state='stale'
   if(Array.isArray(f.active)){
    f.active=f.active.filter(e=>e.until>now)
    f.signal=f.active.map(e=>e.label).join(' | ')

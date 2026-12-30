@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-const context60=typeof module!=='undefined'?require('./context60.js'):{validArea,alternatives,plotAreas}
+const context60=typeof module!=='undefined'?require('./context60.js'):{validArea,alternatives,plotAreas,auditFamilies}
 function assess(d,now){
  const holds=new Set(),flag=t=>holds.add(t),origin=new Set(),quotes=[],docs=new Set(),ids=new Set(),sides=new Map()
- const clean=x=>x.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ const clean=x=>String(x??'').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
  const required=(o,keys)=>keys.split(' ').every(k=>typeof o[k]==='string'&&o[k].trim())
  if(!required(d,'question owner deadline consequence reversal alternative hypothesis entity dissent missing'))flag('Complete the decision record')
  if(!(Date.parse(d.deadline)>now))flag('Decision deadline missing or elapsed')
@@ -36,7 +36,11 @@ function assess(d,now){
  if(sides.size>1)flag('Resolve contradictory reports')
  if(d.dissent?.trim().toLowerCase()!=='none')flag('Review recorded dissent')
  if(d.missing?.trim().toLowerCase()!=='none')flag('Review evidence gaps')
- return {prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
+ const audit=context60.auditFamilies(d.reports,now)
+ audit.issues.forEach(flag)
+ if(!sides.get('supports'))flag('No evidence supports the proposed judgment')
+ if(!/(Z|[+-]\d\d:\d\d)$/.test(d.deadline||''))flag('Specify decision deadline time zone')
+ return {audit,prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
 }
 if(typeof module!=='undefined')module.exports=assess
 else{
@@ -49,8 +53,9 @@ else{
   reset()
   try{
    const d=JSON.parse(input.value),r=assess(d,Date.now())
-   record={schema:'TraceField-6-preview.1',assessment:r,input:d}
+   record={schema:'TraceField-6.1-preview.1',assessment:r,input:d}
    out.textContent=[r.status,r.origins+' declared origins',...r.holds.map(h=>'• '+h)].join('\n')
+   out.textContent+='\n\n'+r.audit.groups.length+' evidence families from supplied identifiers. Independence requires verification.\nRecheck by '+(r.audit.recheck||'unknown')+'\n\nIf you remove one family\n'+r.audit.removal.slice(0,20).map(x=>'Remove reports '+x.remove.join(', ')+' → '+x.support+' supporting, '+x.challenge+' challenging families remain').join('\n')+(r.audit.removal.length>20?'\nFull list in export.':'')
    out.textContent+='\n\nAlternatives to test\n'+r.prompts.join('\n')
    const lines=d.reports.map(({location:l},i)=>context60.validArea(l)?(i+1)+'. '+l.lat+'°, '+l.lon+'° ± '+l.radiusKm+' km':'').filter(Boolean)
    if(lines.length){

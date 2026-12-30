@@ -1,18 +1,21 @@
-Three AI models agreed on 24 cases. They were wrong on 16.
+Three reports land on an analyst’s desk. One is a translation of the first. The third challenges both.
 
-I went back through 128 archived responses from four small local models in a TraceField experiment. Of those responses, 88 gave a valid answer. Every one said “open.”
+Remove the first source. How many reports still support the decision?
 
-Requiring a third vote looked like an improvement. The error rate fell from 75% to 67%. Then I counted how many cases the models got right.
+Zero.
 
-Eight before. Eight after.
+I added that test to TraceField. You can now remove a source family from the assessment and see how much support and disagreement remain.
 
-The higher threshold dropped eight wrong answers. That can be useful if someone reviews the cases that drop out. It also means a dashboard showing accuracy alone can hide the workload that moved to the analyst.
+I ran 2,400 controlled checks across five repeated patterns. TraceField linked all 1,440 examples with an explicit translation reference, syndication reference or matching digest. When I withheld the common origin and supplied no other matching clue, it detected 0 of 480.
 
-When you test an AI review process, count correct decisions, wrong decisions and cases handed back for review. Then check whether the reviewers relied on independent evidence.
+That last result is the one I’d put in front of a review team. A blank connection on a graph can mean we simply don’t know who supplied the information.
 
-This was a replay of 32 synthetic cases. Results from these models cannot predict how a production SOC will perform.
+Before signing off on a high-impact judgment, ask the analyst to show what survives if the strongest source is wrong.
 
-Study and replication files https://doi.org/10.5281/zenodo.25772710
-Try the review https://tracefield.stephencoston27.chatgpt.site/review60.html
+These are software checks using synthetic metadata. The earlier 32-case model study is a separate experiment.
+
+Try it https://tracefield.stephencoston27.chatgpt.site/review60.html
+Test results https://tracefield.stephencoston27.chatgpt.site/validation61.json
+Earlier study https://doi.org/10.5281/zenodo.25772710
 
 All views are my own.

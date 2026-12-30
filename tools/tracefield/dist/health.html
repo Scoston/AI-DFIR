@@ -43,7 +43,7 @@ function draw(){
   if($('mode').value!=='all'&&($('mode').value==='ok')!==Boolean(f.usable))continue
   const box=node('details','');box.id='feed-'+f.id;box.open=open.has(box.id)
   const summary=node('summary','')
-  summary.append(node('b',f.name),node('span',f.state+' '+f.reason+(f.usable?'':' · hold'),f.usable?f.state:'stale'),node('span',(f.total??'—')+' last count'),node('small','OK '+utc(f.ok)),node('small',f.successes+'/'+f.polls+' passed · 24h'))
+  summary.append(node('b',f.name),node('span',(f.usable?'Usable':f.state==='ok'?'Held · check mirror or heartbeat':f.state+' · hold')+' '+f.reason,f.usable?f.state:'stale'),node('span',(f.total??'—')+' last count'),node('small','Last success '+utc(f.ok)),node('small',f.successes+'/'+f.polls+' passed · 24h'))
   box.append(summary,node('p','Target '+f.minutes+' min · last attempt '+utc(f.attempt)+' · eligible '+(f.due?utc(f.due):'pending')+' · failed or deferred state '+f.failures))
   if(f.active?.length){for(const event of f.active)box.append(node('p',event.label+' · '+event.id+' · window ends '+utc(event.until),'failed'))}else if(f.signal)box.append(node('p',f.signal,'failed'))
   const ul=node('ul','');for(const item of f.sample)ul.append(node('li',item));box.append(ul)

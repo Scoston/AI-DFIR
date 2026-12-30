@@ -42,3 +42,56 @@ function plotAreas(canvas,reports){
  })
 }
 if(typeof module!=='undefined')module.exports={alternatives,validArea,plotAreas}
+
+// TraceField 6.1. Group declared dependencies before evaluating removal.
+function auditFamilies(reports,now){
+ const norm=v=>typeof v==='string'?v.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu,' '):''
+ const parent=reports.map((_,i)=>i),seen=new Map(),issues=new Set()
+ function root(i){while(parent[i]!==i)i=parent[i];return i}
+ function link(i,type,value){
+  const key=norm(value)
+  if(!key||['unknown','n/a','?','none','unverified'].includes(key))return false
+  const tag=type+'|'+key
+  if(seen.has(tag))parent[root(i)]=root(seen.get(tag))
+  else seen.set(tag,i)
+  return true
+ }
+ let expiry=Infinity
+ const rows=reports.map((r,i)=>{
+  if(!link(i,'origin',r.origin))issues.add('Resolve unknown origin')
+  link(i,'document',r.document)
+  for(const k of ['id','originalId','translatedFrom','citedFrom','syndicatedFrom','acquisition']){
+   if(k in r&&!link(i,'record',r[k]))issues.add('Resolve ambiguous record reference')
+  }
+  for(const v of [r.digest,r.media?.sha256].filter(v=>v!==undefined)){
+   if(!/^[a-f0-9]{64}$/i.test(v))issues.add('Check SHA-256 format')
+   else link(i,'digest',v)
+  }
+  if('feed' in r){
+   const f=r.feed
+   if(!f||f.usable!==true||!Number.isSafeInteger(f.ok)||f.ok<=0||f.ok>now||!Number.isSafeInteger(f.due)||f.due<f.ok||now>f.due+120000)issues.add('Refresh or remove unusable feed evidence')
+   if(Number.isSafeInteger(f?.due))expiry=Math.min(expiry,f.due+120000)
+  }
+  for(const key of ['observed','acquired','expires']){
+   if(!/(Z|[+-]\d\d:\d\d)$/.test(r[key]||''))issues.add('Supply explicit time zones')
+  }
+  const end=Date.parse(r.expires)
+  if(Number.isFinite(end))expiry=Math.min(expiry,end)
+  return {report:i+1,stance:r.stance,language:r.language,ageMinutes:Math.floor((now-Date.parse(r.observed))/60000)}
+ })
+ const families=new Map()
+ rows.forEach((row,i)=>{
+  const k=root(i)
+  if(!families.has(k))families.set(k,[])
+  families.get(k).push(row)
+ })
+ if(families.size<reports.length)issues.add('Trace shared evidence before counting corroboration')
+ if(families.size<2)issues.add('Seek a second independent evidence family')
+ const groups=[...families.values()]
+ const removal=groups.map((g,i)=>{
+  const left=groups.filter((_,j)=>i!==j)
+  return {remove:g.map(x=>x.report),remaining:left.length,support:left.filter(a=>a.some(x=>x.stance==='supports')).length,challenge:left.filter(a=>a.some(x=>x.stance==='challenges')).length}
+ })
+ return {groups,removal,issues:[...issues],recheck:Number.isFinite(expiry)?new Date(expiry).toISOString():null}
+}
+if(typeof module!=='undefined')module.exports.auditFamilies=auditFamilies

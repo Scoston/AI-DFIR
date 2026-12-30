@@ -1,5 +1,7 @@
 # TraceField | Evidence reliability
 
+[6.1 engineering preview and status of recommendations 1–100](study60/STATUS61.md) · [Controlled fixture results](dist/validation61.json) · [Updated LinkedIn draft](study60/LINKEDIN.md)
+
 [When three models agree · DOI 10.5281/zenodo.25772710](https://doi.org/10.5281/zenodo.25772710) · [6.0 report](study60/REPORT.md)
 
 [6.0 decision review preview](study60/README.md) · [Requirement status](study60/STATUS.md) · [Live review](https://tracefield.stephencoston27.chatgpt.site/review60.html)

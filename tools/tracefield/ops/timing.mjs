@@ -13,5 +13,5 @@ export function timing(m,last,now){
  actualAfterFirst:Math.max(0,m.checks-1),observedDays:Math.max(0,now-m.first)/86400000}
 }
 export function usable(state,f){
- return state.heartbeat==='current'&&state.mirror!=='delayed'&&f.state==='ok'&&f.ok>0&&state.now<=f.due+120000
+ return state.heartbeat==='current'&&state.mirror!=='delayed'&&f.state==='ok'&&Number.isSafeInteger(f.ok)&&f.ok>0&&f.ok<=state.now&&Number.isSafeInteger(f.due)&&f.due>=f.ok&&state.now<=f.due+120000
 }
