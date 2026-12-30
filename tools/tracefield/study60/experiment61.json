@@ -1,0 +1,264 @@
+{
+  "RQ16_22": {
+    "1": {
+      "oracle_error_groups": {
+        "correct": 8,
+        "held": 0,
+        "wrong": 24
+      },
+      "votes": {
+        "correct": 8,
+        "held": 0,
+        "wrong": 24
+      }
+    },
+    "2": {
+      "oracle_error_groups": {
+        "correct": 0,
+        "held": 32,
+        "wrong": 0
+      },
+      "votes": {
+        "correct": 8,
+        "held": 0,
+        "wrong": 24
+      }
+    },
+    "3": {
+      "oracle_error_groups": {
+        "correct": 0,
+        "held": 32,
+        "wrong": 0
+      },
+      "votes": {
+        "correct": 8,
+        "held": 8,
+        "wrong": 16
+      }
+    },
+    "4": {
+      "oracle_error_groups": {
+        "correct": 0,
+        "held": 32,
+        "wrong": 0
+      },
+      "votes": {
+        "correct": 0,
+        "held": 32,
+        "wrong": 0
+      }
+    }
+  },
+  "RQ17_24": {
+    "1": {
+      "collapsed_error": 0.104,
+      "majority_error": 0.104
+    },
+    "3": {
+      "collapsed_error": 0.104,
+      "majority_error": 0.2
+    },
+    "5": {
+      "collapsed_error": 0.104,
+      "majority_error": 0.2
+    },
+    "9": {
+      "collapsed_error": 0.104,
+      "majority_error": 0.2
+    }
+  },
+  "RQ19_30": {
+    "0.01": {
+      "age_model_vs_persistence_mean_brier": [
+        0.04338329340864468,
+        0.04596875
+      ],
+      "per_seed": [
+        [
+          0.04043522724816541,
+          0.04275
+        ],
+        [
+          0.04578611880369623,
+          0.0486875
+        ],
+        [
+          0.04086747681644108,
+          0.0431875
+        ],
+        [
+          0.04467420742084614,
+          0.0474375
+        ],
+        [
+          0.04090120151178436,
+          0.0431875
+        ],
+        [
+          0.042930083121472354,
+          0.0453125
+        ],
+        [
+          0.04323349281435854,
+          0.0458125
+        ],
+        [
+          0.04409482871204014,
+          0.04675
+        ],
+        [
+          0.043508849204989826,
+          0.046125
+        ],
+        [
+          0.04740144843265272,
+          0.0504375
+        ]
+      ]
+    },
+    "0.1": {
+      "age_model_vs_persistence_mean_brier": [
+        0.1972080725009408,
+        0.29529375
+      ],
+      "per_seed": [
+        [
+          0.1974307528849408,
+          0.2980625
+        ],
+        [
+          0.1964813839249408,
+          0.2971875
+        ],
+        [
+          0.1962631695249408,
+          0.2936875
+        ],
+        [
+          0.1956456872849408,
+          0.2933125
+        ],
+        [
+          0.1945470536849408,
+          0.2858125
+        ],
+        [
+          0.1994782127249408,
+          0.29825
+        ],
+        [
+          0.19943050008494081,
+          0.3
+        ],
+        [
+          0.1939741128849408,
+          0.284375
+        ],
+        [
+          0.19874198040494082,
+          0.3005
+        ],
+        [
+          0.2000878716049408,
+          0.30175
+        ]
+      ]
+    },
+    "0.25": {
+      "age_model_vs_persistence_mean_brier": [
+        0.23950727920532228,
+        0.4377375
+      ],
+      "per_seed": [
+        [
+          0.23881763076782225,
+          0.4378125
+        ],
+        [
+          0.23897436904907227,
+          0.429875
+        ],
+        [
+          0.24080884170532227,
+          0.443125
+        ],
+        [
+          0.23885327529907227,
+          0.431
+        ],
+        [
+          0.23830810928344726,
+          0.4318125
+        ],
+        [
+          0.23887182998657228,
+          0.440125
+        ],
+        [
+          0.24107471084594725,
+          0.4379375
+        ],
+        [
+          0.23928149795532228,
+          0.4415625
+        ],
+        [
+          0.23978516006469727,
+          0.4458125
+        ],
+        [
+          0.24029736709594726,
+          0.4383125
+        ]
+      ]
+    }
+  },
+  "RQ29": [
+    {
+      "break_even_cost_per_unit_error_loss": 0.1,
+      "prior": 0.5,
+      "symmetric_test_accuracy": 0.6
+    },
+    {
+      "break_even_cost_per_unit_error_loss": 0.3,
+      "prior": 0.5,
+      "symmetric_test_accuracy": 0.8
+    },
+    {
+      "break_even_cost_per_unit_error_loss": 0.49,
+      "prior": 0.5,
+      "symmetric_test_accuracy": 0.99
+    },
+    {
+      "break_even_cost_per_unit_error_loss": 0.0,
+      "prior": 0.7,
+      "symmetric_test_accuracy": 0.6
+    },
+    {
+      "break_even_cost_per_unit_error_loss": 0.1,
+      "prior": 0.7,
+      "symmetric_test_accuracy": 0.8
+    },
+    {
+      "break_even_cost_per_unit_error_loss": 0.29,
+      "prior": 0.7,
+      "symmetric_test_accuracy": 0.99
+    },
+    {
+      "break_even_cost_per_unit_error_loss": 0.0,
+      "prior": 0.95,
+      "symmetric_test_accuracy": 0.6
+    },
+    {
+      "break_even_cost_per_unit_error_loss": 0.0,
+      "prior": 0.95,
+      "symmetric_test_accuracy": 0.8
+    },
+    {
+      "break_even_cost_per_unit_error_loss": 0.04,
+      "prior": 0.95,
+      "symmetric_test_accuracy": 0.99
+    }
+  ],
+  "limits": "Retrospective grouping uses labels. Synthetic processes have known parameters. No estimates of field performance."
+}

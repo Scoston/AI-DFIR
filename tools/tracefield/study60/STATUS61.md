@@ -114,6 +114,13 @@ Five repeated synthetic patterns across eight language tags and six domain tags 
 ## Research register
 RQ16 dependency voting, 17 duplicate inflation, 18 concealed origin, 19 evidence age, 20 translation, 21 verification, 22 abstention, 23 sensor fusion, 24 misleading evidence, 25 reproducibility, 26 uncertainty displays, 27 persuasion, 28 competing hypotheses, 29 information cost, 30 reassessment.
 
-RQ18 has a negative control only. RQ16, 17, 19, 22, 24 and 30 have supporting instrumentation only. All 15 remain open. RQ20 needs bilingual adjudication and RQ26–28 need participants. Before confirmatory evaluation freeze labels and splits by event, reserve independent data, preregister baselines and measure confidently wrong decisions, coverage, Brier score, cost and latency with event-clustered intervals. The proposed 2,400 independent scenarios and eight-model benchmark remain unperformed.
+[Exploratory results](experiment61.json) · [Reproduce with Python 3](experiment61.py). Run python study60/experiment61.py from tools/tracefield. No new DOI. All 15 remain open for confirmatory testing.
+
+- RQ16 and 22. Replaying 32 labels at two votes produced 8 correct and 24 incorrect. Grouping identical error vectors deferred every case at two votes. Grouping uses test truth and cannot be deployed. This illustrates the cost of lost coverage.
+- RQ17 and 24. Enumerating all outcomes of three independent binary sources at 80% accuracy gives 10.4% majority error. Giving the first three votes instead of one raises error to 20%. Collapsing known copies restores 10.4%. This assumes perfect lineage information.
+- RQ18. Hidden-origin negative controls found no undeclared links.
+- RQ19 and 30. Across ten seeds with 2,000 trajectories each and eight 15-minute steps per trajectory, assuming a 10% independent flip probability per step, the known-process forecast scored 0.1972 Brier vs 0.2953 for persistence. The model knows the generating probability. No real-world advantage established.
+- RQ29. Nine idealized binary tests compare expected loss before and after a measurement. At equal prior probability and symmetric 80% accuracy the break-even cost equals 30% of the cost of a wrong decision. No observed costs.
+- RQ20, 21, 23, 25–28 have no new empirical results. RQ20 needs bilingual adjudication and RQ26–28 need participants. Before confirmatory evaluation freeze labels and splits by event, reserve independent data, preregister baselines and measure confidently wrong decisions, coverage, Brier score, cost and latency with event-clustered intervals. The proposed 2,400 independent scenarios and eight-model benchmark remain unperformed.
 
 Production acceptance remains unverified. Targets include 99.9% availability, 99% quarter-hour coverage, 30-minute maximum gap, recovery within 15 minutes of detection, under 1% duplicate notifications, complete receipts and restore success, and zero silent stale acceptance in tests.
