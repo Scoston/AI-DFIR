@@ -12,7 +12,7 @@
 <div class=row><h2>Feed checks</h2><label>Show <select id=mode><option value=all>All feeds</option><option value=issues>Needs review</option><option value=ok>Healthy</option></select></label></div>
 <section id=list>Loading stored observations…</section>
 <h2>How to read this page</h2>
-<p>Expand any feed for the last successful sample and the next eligible poll. A failed feed retains its previous counts. An empty result can be valid. A successful check confirms retrieval and format. Verify claims against the original source. Counts use each source’s own units. The collector checks due feeds every 15 minutes. Schedules may drift. A gap over an hour raises a heartbeat alert.</p>
+<p>Expand any feed for the last successful sample and the next eligible poll. A failed feed retains its previous counts. An empty result can be valid. A successful check confirms retrieval and format. Verify claims against the original source. Counts use each source’s own units. Five-minute scheduler opportunities target a 15-minute collection interval. Fresh checkpoints skip redundant polls. Recovery is eligible after 25 minutes; a gap over an hour raises a heartbeat alert. Both scheduler and feed delivery can drift.</p>
 <p>Alerts flag failed checks, recoveries, changes to monitored SEC filings, severe or extreme Daytona Beach weather alerts and individual earthquakes at magnitude 6 or higher in the past day. The log shows up to 50 recent transitions. Verify urgent notices directly with the issuing agency.</p>
 <p>Coverage includes a 25 nautical mile area near Daytona Beach, local weather alerts, a dated NOAA-20 tile, the CelesTrak stations group, public Bluesky and Mastodon examples, global natural events, crawler prefix lists and selected SEC filings. The dashboard stores sample summaries and 30 days of checks. Public summaries are versioned on GitHub and may remain accessible after 30 days. It does not collect your workbench cases, browser location or private messages.</p>
 <p>Aircraft data © <a href="https://www.adsb.lol/docs/privacy-license">adsb.lol contributors · ODbL 1.0</a>. Check source terms before reuse. <a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/MONITOR.md">Operations manual ↗</a></p></main>
@@ -23,15 +23,17 @@ let data
 function draw(){
  if(!data)return
  const m=data.monitoring
- $('historyStats').textContent=m?'Recorded since '+utc(m.first)+' UTC · '+m.checks+' runs · longest gap including current '+(m.maxGapMinutes==null?'pending':m.maxGapMinutes+' min')+' · '+m.missedHours+' gaps over one hour · '+m.liveGapMinutes+' min since last run · '+m.expectedSlots+' scheduled slots since first record · '+m.actualAfterFirst+' subsequent runs including manual':'Historical heartbeat coverage pending'
+ $('historyStats').textContent=m?'Recorded since '+utc(m.first)+' UTC · '+m.checks+' runs · longest gap including current '+(m.maxGapMinutes==null?'pending':m.maxGapMinutes+' min')+' · '+m.missedHours+' gaps over one hour · '+m.liveGapMinutes+' min since last run · '+m.expectedSlots+' 15-minute target slots since first record · '+m.actualAfterFirst+' subsequent runs including manual':'Historical heartbeat coverage pending'
  const names=new Map(data.feeds.map(f=>[f.id,f.name])),bad=data.feeds.filter(f=>!f.usable)
  $('healthy').textContent=(data.feeds.length-bad.length)+' / '+data.feeds.length
  $('degraded').textContent=bad.length
  $('last').textContent=data.last?utc(data.last).slice(-5):'Never'
- $('beat').textContent=data.heartbeat;$('beat').className=data.heartbeat==='current'?'ok':'failed'
+ $('beat').textContent=data.heartbeat==='current'&&data.recoveryDue?'Delayed':data.heartbeat;$('beat').className=data.heartbeat==='current'&&!data.recoveryDue?'ok':'failed'
  $('checked').textContent='Read '+utc(data.now)+' · updates every minute'
  const alerts=$('alerts');alerts.replaceChildren()
  if(data.mirror==='delayed')alerts.append(node('p','Origin unavailable · showing previously verified data','failed'))
+ if(data.heartbeat==='current'&&data.recoveryDue)alerts.append(node('p','Recovery eligible · last checkpoint '+utc(data.last)+' UTC','failed'))
+ if(data.secCooldown?.until>data.now)alerts.append(node('p','SEC provider cooldown · '+data.secCooldown.reason+' · next eligible probe '+utc(data.secCooldown.until)+' UTC','failed'))
  if(data.heartbeat!=='current')alerts.append(node('p','Collector '+data.heartbeat+' · last completed run '+utc(data.last),'failed'))
  for(const f of bad.filter(x=>x.state==='stale'))alerts.append(node('p',f.name+' · overdue','failed'))
  for(const a of data.alerts)alerts.append(node('p',utc(a.stamp)+' · '+(names.get(a.source)||a.source)+' · '+a.message,/Recovered|cleared/.test(a.message)?'ok':''))
@@ -42,7 +44,7 @@ function draw(){
   const box=node('details','');box.id='feed-'+f.id;box.open=open.has(box.id)
   const summary=node('summary','')
   summary.append(node('b',f.name),node('span',f.state+' '+f.reason+(f.usable?'':' · hold'),f.usable?f.state:'stale'),node('span',(f.total??'—')+' last count'),node('small','OK '+utc(f.ok)),node('small',f.successes+'/'+f.polls+' passed · 24h'))
-  box.append(summary,node('p','Target '+f.minutes+' min · last attempt '+utc(f.attempt)+' · eligible '+(f.due?utc(f.due):'pending')+' · consecutive failures '+f.failures))
+  box.append(summary,node('p','Target '+f.minutes+' min · last attempt '+utc(f.attempt)+' · eligible '+(f.due?utc(f.due):'pending')+' · failed or deferred state '+f.failures))
   if(f.active?.length){for(const event of f.active)box.append(node('p',event.label+' · '+event.id+' · window ends '+utc(event.until),'failed'))}else if(f.signal)box.append(node('p',f.signal,'failed'))
   const ul=node('ul','');for(const item of f.sample)ul.append(node('li',item));box.append(ul)
   const link=node('a','Source ↗');link.href=f.url;link.target='_blank';link.rel='noreferrer';box.append(link);list.append(box)

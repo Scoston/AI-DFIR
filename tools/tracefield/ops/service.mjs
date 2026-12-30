@@ -6,6 +6,7 @@ export const origin='https://raw.githubusercontent.com/Scoston/AI-DFIR/tracefiel
 const minute=60000
 function verify(state,now){
  if(!Number.isSafeInteger(state?.last)||state.last<=0||state.last>now+5*minute||!Array.isArray(state.alerts)||state.alerts.length>50||!Array.isArray(state.feeds))throw Error('Invalid snapshot')
+ if(state.secCooldown!=null&&(!Number.isSafeInteger(state.secCooldown.until)||state.secCooldown.until<=state.last||!["HTTP 403","HTTP 429","HTTP 503"].includes(state.secCooldown.reason)))throw Error("Invalid cooldown")
  const fixed=sources(state.last,state.feeds.some(x=>x.id==='youtube')?{TRACE_YOUTUBE_KEY:'configured'}:{})
  if(fixed.length!==state.feeds.length)throw Error('Unexpected feed count')
  for(const f of fixed){
@@ -50,6 +51,7 @@ export async function mirror(db,now=Date.now(),fetcher=fetch){
  state.now=now;state.mirror=delayed?'delayed':'available'
  state.heartbeat=now-state.last>60*minute?'overdue':'current'
  state.monitoring=timing(state.monitoring,state.last,now)
+ state.recoveryDue=now-state.last>25*minute
  for(const f of state.feeds){
   f.usable=usable(state,f)
   if(f.state==='ok'&&now>f.due+45*minute)f.state='stale'
