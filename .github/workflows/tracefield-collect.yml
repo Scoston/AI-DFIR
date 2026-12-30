@@ -1,10 +1,19 @@
 name: TraceField collection
 on:
+  # 5-minute opportunities, gated by a 13-minute checkpoint minimum.
   schedule:
+    - cron: '2 * * * *'
     - cron: '7 * * * *'
+    - cron: '12 * * * *'
+    - cron: '17 * * * *'
     - cron: '22 * * * *'
+    - cron: '27 * * * *'
+    - cron: '32 * * * *'
     - cron: '37 * * * *'
+    - cron: '42 * * * *'
+    - cron: '47 * * * *'
     - cron: '52 * * * *'
+    - cron: '57 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -31,19 +40,27 @@ jobs:
         with:
           node-version: '24'
       - name: Verify event lifecycle offline
-        run: node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs && node .github/tracefield/contact-test.mjs
+        run: node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs && node .github/tracefield/contact-test.mjs && node .github/tracefield/resilience-test.mjs
       - name: Restore previous public measurements
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api repos/Scoston/AI-DFIR/contents/tracefield-public.json?ref=tracefield-data -H 'Accept: application/vnd.github.raw+json' > previous.json
+      - name: Check whether collection is due
+        id: gate
+        env:
+          TF_EVENT: ${{ github.event_name }}
+          TF_ATTEMPT: ${{ github.run_attempt }}
+        run: node .github/tracefield/gate.mjs
       - name: Poll fixed sources only
+        if: steps.gate.outputs.due == 'true'
         env:
           TRACE_SEC_CONTACT: ${{ secrets.TRACE_SEC_CONTACT }}
           TRACE_ADSB_KEY: ${{ secrets.TRACE_ADSB_KEY }}
           TRACE_YOUTUBE_KEY: ${{ secrets.TRACE_YOUTUBE_KEY }}
         run: node .github/tracefield/job.mjs && node .github/tracefield/restore-test.mjs
       - id: save
+        if: steps.gate.outputs.due == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: public-result-${{ github.run_attempt }}
@@ -52,6 +69,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: collect
+    if: needs.collect.outputs.result != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -75,3 +93,4 @@ jobs:
           gh api -X PUT "$path" --input payload.json --jq .commit.sha
           gh api "$path?ref=tracefield-data" -H 'Accept: application/vnd.github.raw+json' > saved.json
           cmp snapshot.json saved.json
+
