@@ -1,3 +1,4 @@
+import {inspectSnapshot} from './checkpoint.mjs'
 // SPDX-License-Identifier: Apache-2.0
 // Unattended independent standby runner. Only the named repository and data branch.
 // Deploy on a separately operated scheduler. The GitHub credential is never passed to feeds.
@@ -37,8 +38,10 @@ export async function standby(env,now=Date.now(),github=fetch,collect=cycle){
   throw Error('Checkpoint changed without a newer observation')
  }
  const cfg={TRACE_SEC_CONTACT:env.TRACE_SEC_CONTACT,TRACE_ADSB_KEY:env.TRACE_ADSB_KEY,TRACE_YOUTUBE_KEY:env.TRACE_YOUTUBE_KEY}
+ if(collect===cycle)inspectSnapshot(base.data,now)
  const next=await collect(base.data,now,cfg)
  if(next.state?.last!==now||next.state.last<=last||typeof next.archive!=='string')throw Error('Collector did not produce a valid newer checkpoint')
+ if(collect===cycle)inspectSnapshot(next,now)
  const raw=JSON.stringify(next)
  // Conditional update against the exact input blob. A competing writer wins safely.
  const put=await request(updateEndpoint,'application/vnd.github+json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({branch:'tracefield-data',message:'TraceField standby checkpoint [skip ci]',sha:base.sha,content:Buffer.from(raw).toString('base64')})})

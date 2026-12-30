@@ -93,6 +93,13 @@ export async function overview(env,now=Date.now()){
  const gaps=stamps.slice(1).map((t,i)=>t-stamps[i])
  const monitoring={first:stamps[0]||null,checks:stamps.length,maxGapMinutes:gaps.length?Math.ceil(Math.max(...gaps)/minute):null,missedHours:gaps.filter(t=>t>60*minute).length,observedDays:stamps.length?(last-stamps[0])/86400000:0}
 
+ // Count each fully closed UTC window once, even after manual reruns.
+ const slot=t=>Math.floor((t-420000)/900000)
+ if(stamps.length){
+  const start=slot(stamps[0])+1,end=slot(now)
+  monitoring.closedSlots=Math.max(0,end-start)
+  monitoring.coveredSlots=new Set(stamps.map(slot).filter(x=>x>=start&&x<end)).size
+ }
  const feeds=sources(now,env).map(({id,name,url,minutes})=>{
   const v=raw.results.find(x=>x.id===id),stats=counts.results.find(x=>x.source===id)
   const state=!v?'waiting':v.fails?'failed':now>v.due+2*minute?'stale':'ok'
