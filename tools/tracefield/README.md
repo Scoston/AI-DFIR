@@ -1,5 +1,7 @@
 # TraceField | Evidence reliability
 
+[7.1 study](https://doi.org/10.5281/zenodo.25814008) · [Three public frameworks and matched language pilot](study71/REPORT.md)
+
 [7.0 study](https://doi.org/10.5281/zenodo.25812192) · [Results](study70/REPORT.md) · [Verification and open items](study70/STATUS.md)
 
 [6.3 · Eight-checkpoint voting pilot](https://doi.org/10.5281/zenodo.25798414) · [30 questions and engineering status](study63/STATUS.md) · [Report](study63/REPORT.md)

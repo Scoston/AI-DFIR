@@ -1,0 +1,71 @@
+{
+  "SmolLM2-135M-Instruct-Q4_K_M": {
+    "en": {
+      "correct": 12,
+      "byTruth": {
+        "closed": {
+          "open": 12
+        },
+        "conflict": {
+          "open": 12
+        },
+        "open": {
+          "open": 12
+        },
+        "unknown": {
+          "open": 12
+        }
+      }
+    },
+    "ru": {
+      "correct": 9,
+      "byTruth": {
+        "closed": {
+          "conflict": 9,
+          "unknown": 3
+        },
+        "conflict": {
+          "conflict": 5,
+          "unknown": 6,
+          "open": 1
+        },
+        "open": {
+          "conflict": 6,
+          "unknown": 5,
+          "open": 1
+        },
+        "unknown": {
+          "conflict": 8,
+          "unknown": 3,
+          "open": 1
+        }
+      }
+    },
+    "zh": {
+      "correct": 12,
+      "byTruth": {
+        "closed": {
+          "open": 11,
+          "conflict": 1
+        },
+        "conflict": {
+          "open": 12
+        },
+        "open": {
+          "open": 12
+        },
+        "unknown": {
+          "open": 11,
+          "closed": 1
+        }
+      }
+    },
+    "allAgree": 3,
+    "allRight": 1,
+    "changed": {
+      "en-ru": 45,
+      "en-zh": 2,
+      "ru-zh": 44
+    }
+  }
+}

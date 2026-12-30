@@ -62,6 +62,26 @@ function checks70(d,now,flag,clean){
  return {observation,affected:[...affected],links,timeline,gaps}
 }
 
+// Public-document prompts. All three apply to every case, regardless of language.
+function compare71(d,now){
+ const rows=d.reports, clean=x=>typeof x==='string'?x.trim().normalize('NFKC').toLowerCase():''
+ const profiles=[
+  ['United States · Alternatives and uncertainty','https://archive.dni.gov/files/documents/ICD/ICD-203.pdf',[
+   [!clean(d.alternative)||clean(d.hypothesis)===clean(d.alternative),'Name a competing explanation.'],
+   [!rows.some(r=>r.stance==='challenges'||r.alternativeStance==='supports'),'Seek evidence favoring the alternative.'],
+   [!clean(d.uncertaintyReason),'Explain what limits confidence.']]],
+  ['Russia · Completeness and timeliness','https://www.rosstat.gov.ru/storage/mediabank/282-FZ-29112007.pdf#page=3',[
+   [!Number.isSafeInteger(d.expectedReports)||d.expectedReports<1||d.expectedReports!==new Set(rows.map(r=>r.id)).size,'Reconcile expected and received report IDs.'],
+   [!rows.length||rows.some(r=>!(Date.parse(r.observed)<=Date.parse(r.acquired)&&Date.parse(r.acquired)<=now&&now<Date.parse(r.expires))),'Check observation time, receipt and expiry.'],
+   [!rows.length||rows.some(r=>!clean(r.method)||!clean(r.acquisitionRecord)),'Document collection method and original record.']]],
+  ['China · Comparability and consistency','https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901137.html',[
+   [rows.length<2||['definition','period','scope'].some(k=>rows.some(r=>!clean(r[k]))||new Set(rows.map(r=>clean(r[k]))).size!==1),'Align definition, reporting period and scope.'],
+   [new Set(rows.map(r=>r.stance)).size>1,'Reconcile conflicting observations without erasing dissent.'],
+   [rows.some(r=>r.language!=='en'&&(!clean(r.translation)||r.translationVerified!==true||!clean(r.translationReviewer))),'Obtain independent translation review.']]]
+ ]
+ return profiles.map(([name,source,tests])=>({name,source,questions:tests.filter(t=>t[0]).map(t=>t[1])}))
+}
+
 function assess(d,now){
  const holds=new Set(),flag=t=>holds.add(t),origin=new Set(),quotes=[],docs=new Set(),ids=new Set(),sides=new Map()
  const clean=x=>String(x??'').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
@@ -127,25 +147,26 @@ function assess(d,now){
  if(leads.length)flag('Review repeated seven-word passages for a common source')
  let scenario=null
  try{if(!holds.size)scenario=scenario63(d,audit)}catch{flag('Check scenario costs, prior and family likelihood ratios')}
- return {trace,brief,matrix,leads,scenario,audit,prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
+ return {reviews:compare71(d,now),trace,brief,matrix,leads,scenario,audit,prompts:context60.alternatives(d),time:new Date(now).toISOString(),status:holds.size?'Hold':'Peer review only',holds:[...holds],origins:origin.size,stances:Object.fromEntries(sides)}
 }
 if(typeof module!=='undefined')module.exports=assess
 else{
  const el=id=>document.getElementById(id),input=el('case'),out=el('out')
  let record,timer
- function reset(){if(timer)clearTimeout(timer);el('areas').hidden=true;el('legend').textContent='';record=null;el('save').disabled=true;out.textContent='Run review to check this draft.'}
+ function reset(){el("comparison").textContent="";if(timer)clearTimeout(timer);el('areas').hidden=true;el('legend').textContent='';record=null;el('save').disabled=true;out.textContent='Run review to check this draft.'}
  input.oninput=reset
  el('clear').onclick=()=>{input.value='';reset();input.focus()}
  el('run').onclick=()=>{
   reset()
   try{
    const d=JSON.parse(input.value),r=assess(d,Date.now())
-   record={schema:'TraceField-7.0-preview.1',assessment:r,input:d}
+   record={schema:'TraceField-7.1-preview.1',assessment:r,input:d}
    out.textContent=[r.status,r.origins+' declared origins',...r.holds.map(h=>'• '+h)].join('\n')
    out.textContent+='\n\n'+r.audit.groups.length+' evidence families from supplied identifiers. Independence requires verification.\nRecheck by '+(r.audit.recheck||'unknown')+'\n\nIf you remove one family\n'+r.audit.removal.slice(0,20).map(x=>'Remove reports '+x.remove.join(', ')+' → '+x.support+' supporting, '+x.challenge+' challenging families remain').join('\n')+(r.audit.removal.length>20?'\nFull list in export.':'')
    out.textContent+='\n\nAlternatives to test\n'+r.prompts.join('\n')
    out.textContent+='\n\nDecision brief\n'+[d.question,d.hypothesis+' vs '+d.alternative,'Owner · '+d.owner,'Consequence · '+d.consequence,'Reverse if · '+d.reversal,'Gaps · '+d.missing,'Dissent · '+d.dissent].join('\n')
    out.textContent+='\n\nStatus in dated text · '+r.trace.observation+' (before review)\nAcquisition order · '+r.trace.timeline.map(x=>x.id).join(' → ')+'\nRecheck · '+(r.trace.affected.join(', ')||'no declared corrections')+'\n'+r.trace.links.map(x=>x.from+' → '+x.to+' · '+x.kind).join('\n')+'\n'+r.trace.gaps.slice(0,8).map(x=>'Report '+x.report+' · '+x.need).join('\n')
+   el('comparison').textContent=r.reviews.map(v=>v.name+'\n'+(v.questions.map(q=>'• '+q).join('\n')||'No metadata gaps flagged. Verify originals.')).join('\n\n')
    if(r.leads.length)out.textContent+='\nShared text in reports '+r.leads.map(pair=>pair.join(' and ')).join(', ')
    if(r.scenario)out.textContent+='\n\nAssumption check only · '+(100*r.scenario.posterior).toFixed(1)+'% under supplied inputs. Expected losses for a miss / false alarm · '+r.scenario.expectedMiss.toFixed(2)+' / '+r.scenario.expectedFalse.toFixed(2)+'\nProbability after removing each family · '+r.scenario.ifRemoved.map(x=>(100*x).toFixed(1)+'%').join(', ')
    const delay=Date.parse(r.brief.reassessBy)-Date.now()
