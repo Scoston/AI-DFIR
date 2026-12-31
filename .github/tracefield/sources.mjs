@@ -76,11 +76,39 @@ export function sources(now,env={}){
   const r=d.filings.recent,items=list(r.form).flatMap((f,i)=>/^(8-K|10-K)(\/A)?$/.test(f)?[text(r.filingDate[i])+' · '+f+' · '+text(r.accessionNumber[i])]:[])
   return {...result(items.length,items.slice(0,5)),filings:items}
  },secIdentity(env.TRACE_SEC_CONTACT)])]
+ // Optional FinancialData.Net daily closes. Keep authentication out of feed metadata.
+ if(env.TRACE_FDN_KEY && env.TRACE_FDN_PUBLIC==='true'){
+  for(const ticker of Object.keys(filings)){
+   feeds.push(['fdn'+ticker,'FinancialData.Net · '+ticker+' daily close',1440,
+    'https://financialdata.net/api/v1/stock-prices?identifier='+ticker,d=>{
+     const rows=list(d)
+     check(rows.length>=2 && rows.length<=300)
+     const dates=new Set()
+     for(const row of rows){
+      check(row?.trading_symbol===ticker && typeof row.date==='string' && /^\d{4}-\d\d-\d\d$/.test(row.date))
+      const stamp=Date.parse(row.date)
+      check(Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===row.date&&stamp<=now&&!dates.has(row.date))
+      check(Number.isFinite(row.close)&&row.close>0)
+      dates.add(row.date)
+     }
+     const [latest,prior]=rows.sort((a,b)=>b.date.localeCompare(a.date))
+     age(Date.parse(latest.date),now,7*day)
+     const pct=100*(latest.close/prior.close-1)
+     check(Number.isFinite(pct))
+     return result(rows.length,[ticker+' · '+latest.date+' · USD '+latest.close.toFixed(2),
+      pct.toFixed(2)+'% vs '+prior.date+' (unadjusted)'])
+    }])
+  }
+ }
  if(env.TRACE_YOUTUBE_KEY)feeds.push(['youtube','YouTube · NASA live search',360,'https://www.googleapis.com/youtube/v3/search?type=video&eventType=live&part=snippet&maxResults=10&q=NASA',d=>result(list(d.items).length,d.items.map(x=>{check(/^[A-Za-z0-9_-]{11}$/.test(x.id.videoId));return x.id.videoId})),{'X-Goog-Api-Key':env.TRACE_YOUTUBE_KEY}])
- return feeds.map(([id,name,minutes,url,parse,headers={}])=>({id,name,minutes,url,parse,headers}))
+ return feeds.map(([id,name,minutes,url,parse,headers={}])=>{
+  const feed={id,name,minutes,url,parse,headers}
+  if(id.startsWith('fdn'))feed.requestURL=()=>url+'&key='+encodeURIComponent(env.TRACE_FDN_KEY)
+  return feed
+ })
 }
 export async function readFeed(feed,fetcher=fetch){
- const r=await fetcher(feed.url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{'User-Agent':'TraceField Research/4.0 (+https://github.com/Scoston/AI-DFIR)','Accept':feed.id==='imagery'?'image/jpeg':'application/json',...feed.headers}})
+ const r=await fetcher(feed.requestURL?.()??feed.url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{'User-Agent':'TraceField Research/4.0 (+https://github.com/Scoston/AI-DFIR)','Accept':feed.id==='imagery'?'image/jpeg':'application/json',...feed.headers}})
  if(!r.ok){
   const e=Error('HTTP '+r.status),wait=r.headers.get('retry-after')
   e.retry=wait?Math.max(0,Number.isFinite(+wait)?+wait*1000:Date.parse(wait)-Date.now())||0:0
