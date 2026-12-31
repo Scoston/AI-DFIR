@@ -24,7 +24,7 @@ export async function collect(env,now=Date.now(),fetcher=fetch){
   try{
    const data=await readFeed(f,fetcher)
    total=data.total;sample=JSON.stringify(data.sample);ok=now
-   if(old.fails)history(f.id,total,'Recovered after '+old.fails+' failed poll(s)',1)
+   if(old.fails&&!old.reason?.startsWith('SEC host cooldown'))history(f.id,total,'Recovered after '+old.fails+' failed poll(s)',1)
    signal=data.signal
    if(data.events||data.filings){
     const past=decode(old.signal)
@@ -68,7 +68,7 @@ export async function collect(env,now=Date.now(),fetcher=fetch){
  function deferSec(f){
   const old=previous.get(f.id)||{attempt:0,ok:0,total:0,sample:'[]',signal:'',fails:0}
   const reason='SEC host cooldown · '+host.reason
-  if(old.reason!==reason)history(f.id,old.total,'Poll deferred · '+reason,1)
+  // A deferred poll is neither a new failure nor an independent provider alert.
   // Keep the actual last request timestamp/count unchanged; no request was made.
   writes.push(q('INSERT OR REPLACE INTO tf_status (id,attempt,ok,due,fails,reason,total,sample,signal) VALUES (?,?,?,?,?,?,?,?,?)',f.id,old.attempt,old.ok,host.due,Math.max(1,old.fails),reason,old.total,old.sample,old.signal))
   updates.push({id:f.id,status:reason})
@@ -102,7 +102,7 @@ export async function overview(env,now=Date.now()){
  }
  const feeds=sources(now,env).map(({id,name,url,minutes})=>{
   const v=raw.results.find(x=>x.id===id),stats=counts.results.find(x=>x.source===id)
-  const state=!v?'waiting':v.fails?'failed':now>v.due+2*minute?'stale':'ok'
+  const state=!v?'waiting':v.reason?.startsWith('SEC host cooldown · ')?'deferred':v.fails?'failed':now>v.due+2*minute?'stale':'ok'
   const meta=decode(v?.signal),active=(meta?.events||[]).filter(e=>e.until>now)
   return {active,id,name,minutes,url,state,attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:meta?active.map(e=>e.label).join(' | '):v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
  })

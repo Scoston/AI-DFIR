@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify event lifecycle offline
-        run: node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs && node .github/tracefield/contact-test.mjs && node .github/tracefield/resilience-test.mjs && node .github/tracefield/standby-test.mjs
+        run: node .github/tracefield/fdn-test.mjs && node .github/tracefield/events.mjs && node .github/tracefield/timing-test.mjs && node .github/tracefield/contact-test.mjs && node .github/tracefield/resilience-test.mjs && node .github/tracefield/standby-test.mjs
       - name: Restore previous public measurements
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,6 +60,8 @@ jobs:
       - name: Poll fixed sources only
         if: steps.gate.outputs.due == 'true'
         env:
+          TRACE_FDN_KEY: ${{ secrets.TRACE_FDN_KEY }}
+          TRACE_FDN_PUBLIC: ${{ vars.TRACE_FDN_PUBLIC }}
           TRACE_SEC_CONTACT: ${{ secrets.TRACE_SEC_CONTACT }}
           TRACE_ADSB_KEY: ${{ secrets.TRACE_ADSB_KEY }}
           TRACE_YOUTUBE_KEY: ${{ secrets.TRACE_YOUTUBE_KEY }}
@@ -103,7 +105,9 @@ jobs:
             exit 0
           fi
           jq -e --slurpfile current current.json '.state.last >= $current[0].state.last and (.state.last | type == "number")' snapshot.json >/dev/null
-          jq -Rs --arg sha "$sha" '{branch:"tracefield-data",message:"Refresh public TraceField measurements [skip ci]",sha:$sha,content:(@base64)}' snapshot.json > payload.json
+          # Encode bytes before jq reads the stream. A multibyte character can straddle a raw-input buffer.
+          base64 --wrap=0 snapshot.json | jq -Rs --arg sha "$sha" '{branch:"tracefield-data",message:"Refresh public TraceField measurements [skip ci]",sha:$sha,content:.}' > payload.json
+          jq -er .content payload.json | base64 --decode | cmp - snapshot.json
           if ! saved_commit=$(gh api -X PUT "$path" --input payload.json --jq .commit.sha); then
             gh api "$path?ref=tracefield-data" -H 'Accept: application/vnd.github.raw+json' > raced.json
             jq -e --argjson base "$(cat base.last)" '.state.last > $base' raced.json >/dev/null
