@@ -15,7 +15,7 @@ export async function cycle(previous,now,env,fetcher){
    for(const row of archive[table])put.run(...row)
   }
  }
- const cfg={DB,TRACE_SEC_CONTACT:env.TRACE_SEC_CONTACT,TRACE_ADSB_KEY:env.TRACE_ADSB_KEY,TRACE_YOUTUBE_KEY:env.TRACE_YOUTUBE_KEY}
+ const cfg={DB,TRACE_FDN_KEY:env.TRACE_FDN_KEY,TRACE_FDN_PUBLIC:env.TRACE_FDN_PUBLIC,TRACE_SEC_CONTACT:env.TRACE_SEC_CONTACT,TRACE_ADSB_KEY:env.TRACE_ADSB_KEY,TRACE_YOUTUBE_KEY:env.TRACE_YOUTUBE_KEY}
  const info=await collect(cfg,now,fetcher)
  const state=await overview(cfg,now)
  const archive={}
