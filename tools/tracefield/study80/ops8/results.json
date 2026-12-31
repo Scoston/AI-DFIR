@@ -1,0 +1,27 @@
+{
+  "design": "Synthetic 15-minute windows; deterministic paired outage stress test",
+  "partiallyOverlapping": {
+    "windows": 2880,
+    "RQ14": {
+      "primary": 2640,
+      "paired": 2820
+    },
+    "RQ15": {
+      "primary": 2520,
+      "pairedEquivalent": 2820,
+      "pairedPrice": 2520
+    }
+  },
+  "sharedOutage": {
+    "windows": 2880,
+    "RQ14": {
+      "primary": 2640,
+      "paired": 2640
+    },
+    "RQ15": {
+      "primary": 2520,
+      "pairedEquivalent": 2520,
+      "pairedPrice": 2520
+    }
+  }
+}

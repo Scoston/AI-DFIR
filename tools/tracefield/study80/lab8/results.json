@@ -1,0 +1,81 @@
+{
+  "RQ11": {
+    "changed_pixels": 2304,
+    "correct_shifts": 64,
+    "held": 0,
+    "pixels": 45684,
+    "raw": {
+      "fn": 570,
+      "fp": 25020,
+      "fpr": 0.63435,
+      "precision": 0.05076,
+      "recall": 0.70126,
+      "tn": 14422,
+      "tp": 1338
+    },
+    "recall_counting_unscored_as_missed": 0.56684,
+    "registered": {
+      "fn": 602,
+      "fp": 603,
+      "fpr": 0.01529,
+      "precision": 0.68413,
+      "recall": 0.68449,
+      "tn": 38839,
+      "tp": 1306
+    },
+    "scenes": 64,
+    "scored": 41350
+  },
+  "RQ12": {
+    "brightness_noise": {
+      "correct_origin": 100,
+      "flagged": 100,
+      "queries": 100
+    },
+    "shift_one_column": {
+      "correct_origin": 0,
+      "flagged": 0,
+      "queries": 100
+    },
+    "similar_gradients": {
+      "correct_origin": null,
+      "flagged": 53,
+      "queries": 100
+    },
+    "unrelated": {
+      "correct_origin": null,
+      "flagged": 0,
+      "queries": 100
+    }
+  },
+  "RQ13": {
+    "benchmark_adjusted": {
+      "fn": 89,
+      "fp": 43,
+      "fpr": 0.1075,
+      "precision": 0.87853,
+      "recall": 0.7775,
+      "tn": 357,
+      "tp": 311
+    },
+    "unadjusted": {
+      "fn": 204,
+      "fp": 123,
+      "fpr": 0.3075,
+      "precision": 0.61442,
+      "recall": 0.49,
+      "tn": 277,
+      "tp": 196
+    }
+  },
+  "RQ17": {
+    "arrival": 0.77456,
+    "cases": 200,
+    "clean": 0.82689,
+    "matched_arrival": 0.77527,
+    "noisy": 0.76949,
+    "noisy_holds": 23,
+    "pairs_per_case": 45
+  },
+  "scope": "Synthetic sensitivity checks only. No live providers, people or model inference."
+}

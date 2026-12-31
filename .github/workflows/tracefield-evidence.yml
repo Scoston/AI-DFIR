@@ -1,0 +1,21 @@
+name: TraceField evidence regression
+on:
+  push:
+    paths: ['tools/tracefield/study80/**', '.github/workflows/tracefield-evidence.yml']
+  pull_request:
+    paths: ['tools/tracefield/study80/**', '.github/workflows/tracefield-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/tracefield/study80
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: sh tools/tracefield/study80/verify.sh
