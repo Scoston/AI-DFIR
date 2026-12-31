@@ -1,0 +1,135 @@
+{
+  "metrics": {
+    "size": 100,
+    "correct": 76,
+    "passed": 18,
+    "falsePass": 6,
+    "blockedGood": 64,
+    "coverage": 0.18,
+    "conditionalAccuracy": 0.6666666666666666,
+    "brier": 0.18399999999999966,
+    "ece": 0.03999999999999844,
+    "bins": [
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      },
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      },
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      },
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      },
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      },
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      },
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      },
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      },
+      {
+        "n": 100,
+        "p": 79.99999999999984,
+        "hits": 76
+      },
+      {
+        "n": 0,
+        "p": 0,
+        "hits": 0
+      }
+    ]
+  },
+  "counts": {
+    "clean": {
+      "tested": 6,
+      "passed": 6
+    },
+    "wrong": {
+      "tested": 6,
+      "passed": 0
+    },
+    "conflict": {
+      "tested": 6,
+      "passed": 0
+    },
+    "missing": {
+      "tested": 6,
+      "passed": 0
+    },
+    "duplicate": {
+      "tested": 6,
+      "passed": 0
+    },
+    "unlinked copy": {
+      "tested": 6,
+      "passed": 0
+    },
+    "invisible origin": {
+      "tested": 6,
+      "passed": 6
+    },
+    "reused media": {
+      "tested": 6,
+      "passed": 0
+    },
+    "outage": {
+      "tested": 6,
+      "passed": 0
+    },
+    "ambiguous": {
+      "tested": 6,
+      "passed": 0
+    },
+    "stale": {
+      "tested": 6,
+      "passed": 0
+    },
+    "scope": {
+      "tested": 6,
+      "passed": 0
+    },
+    "fabricated citation": {
+      "tested": 6,
+      "passed": 0
+    },
+    "prior hold": {
+      "tested": 6,
+      "passed": 0
+    },
+    "two mistaken sources": {
+      "tested": 6,
+      "passed": 6
+    },
+    "independent boilerplate": {
+      "tested": 6,
+      "passed": 0
+    },
+    "translation": {
+      "tested": 4,
+      "passed": 0
+    }
+  }
+}

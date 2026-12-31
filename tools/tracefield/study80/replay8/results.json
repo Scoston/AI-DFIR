@@ -1,0 +1,77 @@
+{
+  "within_family": {
+    "pair_cases": 432,
+    "agree": 142,
+    "same_wrong": 74,
+    "both_wrong": 218,
+    "expected_same_wrong_within_class": 71.08
+  },
+  "between_families": {
+    "pair_cases": 912,
+    "agree": 345,
+    "same_wrong": 172,
+    "both_wrong": 450,
+    "expected_same_wrong_within_class": 177.92
+  },
+  "en-ru": {
+    "pair_cases": 48,
+    "agree": 3,
+    "same_wrong": 2,
+    "both_wrong": 28,
+    "expected_same_wrong_within_class": 2.0
+  },
+  "en-zh": {
+    "pair_cases": 48,
+    "agree": 46,
+    "same_wrong": 34,
+    "both_wrong": 36,
+    "expected_same_wrong_within_class": 34.0
+  },
+  "ru-zh": {
+    "pair_cases": 48,
+    "agree": 4,
+    "same_wrong": 3,
+    "both_wrong": 28,
+    "expected_same_wrong_within_class": 2.67
+  },
+  "vote4": {
+    "correct": 23,
+    "wrong": 21,
+    "held": 4,
+    "answered_by_class": {
+      "open": 12,
+      "closed": 11,
+      "unknown": 9,
+      "conflict": 12
+    }
+  },
+  "verified": {
+    "correct": 23,
+    "wrong": 0,
+    "held": 25,
+    "answered_by_class": {
+      "open": 12,
+      "closed": 11,
+      "unknown": 0,
+      "conflict": 0
+    }
+  },
+  "vote_equal_count": {
+    "correct": 15,
+    "wrong": 8,
+    "held": 25,
+    "answered_by_class": {
+      "open": 8,
+      "closed": 7,
+      "unknown": 3,
+      "conflict": 5
+    }
+  },
+  "equal_count_tie_sensitivity": {
+    "votes": 4,
+    "tied": 25,
+    "slots": 4,
+    "min_correct": 15,
+    "max_correct": 19
+  }
+}
