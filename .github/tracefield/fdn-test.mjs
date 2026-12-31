@@ -29,7 +29,7 @@ await assert.rejects(readFeed(feed,async()=>new Response('',{status:429,headers:
 const a=await cycle(null,now,env,mock)
 inspectSnapshot(a,now)
 assert.equal(calls,6)
-assert.equal(a.state.feeds.filter(f=>f.id.startsWith('fdn')&&f.state==='ok').length,6)
+assert.equal(a.state.marketFeeds.filter(f=>f.id.startsWith('fdn')&&f.state==='ok').length,6)
 assert.equal(a.state.secCooldown.reason,'HTTP 403')
 for(const s of [JSON.stringify(a),gunzipSync(Buffer.from(a.archive,'base64')).toString(),JSON.stringify(feed)])assert(!s.includes('fixture-secret'))
 await cycle(a,now+3600000,env,mock)

@@ -102,12 +102,18 @@ export async function overview(env,now=Date.now()){
  }
  const feeds=sources(now,env).map(({id,name,url,minutes})=>{
   const v=raw.results.find(x=>x.id===id),stats=counts.results.find(x=>x.source===id)
-  const state=!v?'waiting':v.reason?.startsWith('SEC host cooldown · ')?'deferred':v.fails?'failed':now>v.due+2*minute?'stale':'ok'
+  const state=!v?'waiting':v.reason?.startsWith('SEC host cooldown · ')?'stale':v.fails?'failed':now>v.due+2*minute?'stale':'ok'
   const meta=decode(v?.signal),active=(meta?.events||[]).filter(e=>e.until>now)
-  return {active,id,name,minutes,url,state,attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:meta?active.map(e=>e.label).join(' | '):v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
+  return {active,id,name,minutes,url,state,...(v?.reason?.startsWith("SEC host cooldown")?{deferred:true}:{}),attempt:v?.attempt||0,ok:v?.ok||0,due:v?.due||0,reason:v?.reason||'',total:v?.total??null,sample:JSON.parse(v?.sample||'[]'),failures:v?.fails||0,signal:meta?active.map(e=>e.label).join(' | '):v?.signal||'',polls:stats?.polls||0,successes:stats?.successes||0}
  })
  const secHost=raw.results.find(x=>x.id==='@sec')
  const result={now,last,secCooldown:secHost&&secHost.due>now?{until:secHost.due,reason:secHost.reason}:null,monitoring:timing(monitoring,last,now),heartbeat:last===0?'waiting':now-last>60*minute?'overdue':'current',recoveryDue:!last||now-last>25*minute,feeds,alerts:alarms.results}
  for(const f of feeds)f.usable=usable(result,f)
+ // The deployed mirror validates an exact fixed feed list and alert source IDs.
+ const marketFeeds=feeds.filter(f=>f.id.startsWith('fdn'))
+ if(marketFeeds.length)result.marketFeeds=marketFeeds
+ result.feeds=feeds.filter(f=>!f.id.startsWith('fdn'))
+ result.marketAlerts=result.alerts.filter(a=>a.source.startsWith('fdn'))
+ result.alerts=result.alerts.filter(a=>!a.source.startsWith('fdn'))
  return result
 }
