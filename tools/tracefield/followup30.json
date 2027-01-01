@@ -1,0 +1,26 @@
+{
+  "extension4000": {
+    "independent": {
+      "flagged": 461,
+      "linked": 348,
+      "unresolved": 1191
+    },
+    "repeat": {
+      "flagged": 544,
+      "linked": 1341,
+      "unresolved": 115
+    }
+  },
+  "previous400": {
+    "independent": {
+      "flagged": 39,
+      "linked": 40,
+      "unresolved": 121
+    },
+    "repeat": {
+      "flagged": 52,
+      "linked": 132,
+      "unresolved": 16
+    }
+  }
+}

@@ -1,0 +1,338 @@
+[
+ {
+  "lang": "en",
+  "text": "The port is open",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "en",
+  "text": "The port has reopened",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "en",
+  "text": "The port is closed",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "en",
+  "text": "The port is shut",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "en",
+  "text": "Is the port open?",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "en",
+  "text": "The port is not closed",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "en",
+  "text": "The port might open",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "en",
+  "text": "The port was closed",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "ru",
+  "text": "Порт открыт",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "ru",
+  "text": "Порт возобновил работу",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "ru",
+  "text": "Порт закрыт",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "ru",
+  "text": "Движение прекращено",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "ru",
+  "text": "Порт открыт?",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "ru",
+  "text": "Порт не закрыт",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "ru",
+  "text": "Порт может открыться",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "ru",
+  "text": "Порт был закрыт",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "zh",
+  "text": "港口开放",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "zh",
+  "text": "港口恢复通行",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "zh",
+  "text": "港口关闭",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "zh",
+  "text": "港口暂停运营",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "zh",
+  "text": "港口开放吗？",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "zh",
+  "text": "港口没有关闭",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "zh",
+  "text": "港口可能开放",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "zh",
+  "text": "港口曾经关闭",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "de",
+  "text": "Der Hafen ist geöffnet",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "de",
+  "text": "Der Hafen ist wieder offen",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "de",
+  "text": "Der Hafen ist geschlossen",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "de",
+  "text": "Der Hafen ist außer Betrieb",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "de",
+  "text": "Ist der Hafen geöffnet?",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "de",
+  "text": "Der Hafen ist nicht geschlossen",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "de",
+  "text": "Der Hafen könnte öffnen",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "de",
+  "text": "Der Hafen war geschlossen",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "fr",
+  "text": "Le port est ouvert",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "fr",
+  "text": "Le port a rouvert",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "fr",
+  "text": "Le port est fermé",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "fr",
+  "text": "Le port est hors service",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "fr",
+  "text": "Le port est ouvert ?",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "fr",
+  "text": "Le port n’est pas fermé",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "fr",
+  "text": "Le port pourrait ouvrir",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "fr",
+  "text": "Le port était fermé",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "es",
+  "text": "El puerto está abierto",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "es",
+  "text": "El puerto ha reabierto",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "es",
+  "text": "El puerto está cerrado",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "es",
+  "text": "El puerto está fuera de servicio",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "es",
+  "text": "¿Está abierto el puerto?",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "es",
+  "text": "El puerto no está cerrado",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "es",
+  "text": "El puerto podría abrir",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "es",
+  "text": "El puerto estaba cerrado",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "ar",
+  "text": "الميناء مفتوح",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "ar",
+  "text": "الميناء يعمل الآن",
+  "expected": "open",
+  "actual": "open"
+ },
+ {
+  "lang": "ar",
+  "text": "الميناء مغلق",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "ar",
+  "text": "الميناء خارج الخدمة",
+  "expected": "closed",
+  "actual": "closed"
+ },
+ {
+  "lang": "ar",
+  "text": "هل الميناء مفتوح؟",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "ar",
+  "text": "الميناء غير مغلق",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "ar",
+  "text": "قد يفتح الميناء",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ },
+ {
+  "lang": "ar",
+  "text": "كان الميناء مغلقا",
+  "expected": "uncertain",
+  "actual": "uncertain"
+ }
+]

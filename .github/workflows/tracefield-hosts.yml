@@ -1,0 +1,39 @@
+name: TraceField multi-host validation
+on:
+  push:
+    branches: [feature/tracefield]
+    paths: ['tools/tracefield/validation40/hosts.cjs', '.github/workflows/tracefield-hosts.yml']
+permissions:
+  contents: read
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node tools/tracefield/validation40/hosts.cjs ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shard-${{ matrix.shard }}
+          retention-days: 1
+          path: |
+            out${{ matrix.shard }}
+            meta${{ matrix.shard }}
+  verify:
+    needs: map
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: shard-*
+          merge-multiple: true
+      - run: node tools/tracefield/validation40/hosts.cjs verify

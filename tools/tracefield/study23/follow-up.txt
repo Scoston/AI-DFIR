@@ -1,0 +1,1 @@
+Please give your actual 24 classifications for the cases above, B001 through B012 and R001 through R012. Return only the case IDs and labels, one per line. No code, no analysis, no introductory text.

@@ -1,0 +1,44 @@
+{
+  "scope": "Deterministic metadata fixtures only. Language and domain tags do not test comprehension. No live models or human subjects.",
+  "cases": 2400,
+  "labels": [
+    "en",
+    "ru",
+    "zh-Hans",
+    "zh-Hant",
+    "es",
+    "fr",
+    "ar",
+    "de"
+  ],
+  "domains": [
+    "weather",
+    "aviation",
+    "maritime",
+    "filing",
+    "imagery",
+    "quake"
+  ],
+  "counts": {
+    "separate": {
+      "n": 480,
+      "linked": 0
+    },
+    "translation": {
+      "n": 480,
+      "linked": 480
+    },
+    "syndication": {
+      "n": 480,
+      "linked": 480
+    },
+    "digest": {
+      "n": 480,
+      "linked": 480
+    },
+    "hidden": {
+      "n": 480,
+      "linked": 0
+    }
+  }
+}

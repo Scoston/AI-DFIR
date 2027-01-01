@@ -1,0 +1,10 @@
+{
+  "cases": 240,
+  "exact": 240,
+  "empty": 42,
+  "mixed": 26,
+  "input": "60809f4d5b7e1894c242b10910ee8da7023f405c334b436d1375eb7929505fd9",
+  "submission": "a9431e83d9056c3f303c0388c4e50252495a34e915867d1b4ea2fa0be1fdf6a8",
+  "reverseExact": 240,
+  "lastWinsOrderChanges": 25
+}

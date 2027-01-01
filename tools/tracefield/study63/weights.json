@@ -1,0 +1,22 @@
+{
+  "Qwen2-0.5B-Instruct-Q4_K_M.gguf": {
+    "repo": "bartowski/Qwen2-0.5B-Instruct-GGUF",
+    "revision": "a641934b5ba7a4b798fdc6aaf1138ce156ae7da1",
+    "sha256": "ca7490f00135c413e0827cbc27333985f937188c19caa2321365644211a3ed4a"
+  },
+  "qwen2.5-1.5b-instruct-q4_k_m.gguf": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "SmolLM2-1.7B-Instruct-Q4_K_M.gguf": {
+    "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+    "revision": "1f03464768bfcc0319fc50da8ff5fb20b6417ba2",
+    "sha256": "77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7"
+  },
+  "Qwen3-0.6B-Q8_0.gguf": {
+    "repo": "Qwen/Qwen3-0.6B-GGUF",
+    "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "design": "Synthetic software exercises. Seed 4072026. No participants or live provider outputs.",
+  "TF401": {
+    "independent": {
+      "n": 100,
+      "before": 100,
+      "after": 100
+    },
+    "explicit denial": {
+      "n": 100,
+      "before": 100,
+      "after": 0
+    },
+    "unknown": {
+      "n": 100,
+      "before": 100,
+      "after": 0
+    },
+    "shared identifier": {
+      "n": 100,
+      "before": 0,
+      "after": 0
+    },
+    "concealed and falsely verified": {
+      "n": 100,
+      "before": 100,
+      "after": 100
+    },
+    "background only": {
+      "n": 100,
+      "before": 0,
+      "after": 100
+    }
+  },
+  "TF402": {
+    "order": [
+      "support",
+      "negation",
+      "future",
+      "other entity"
+    ],
+    "pairs": "v3,v4 positive",
+    "language": [
+      {
+        "entity": "port",
+        "results": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "entity": "порт",
+        "results": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "entity": "港口",
+        "results": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "entity": "puerto",
+        "results": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "entity": "port",
+        "results": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "entity": "hafen",
+        "results": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "entity": "ميناء",
+        "results": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  "TF403": [
+    {
+      "pos": 0,
+      "old": 1,
+      "current": 1
+    },
+    {
+      "pos": 25,
+      "old": 1,
+      "current": 1
+    },
+    {
+      "pos": 98,
+      "old": 1,
+      "current": 1
+    },
+    {
+      "pos": 100,
+      "old": 0,
+      "current": 1
+    },
+    {
+      "pos": 200,
+      "old": 0,
+      "current": 1
+    },
+    {
+      "pos": 498,
+      "old": 0,
+      "current": 1
+    }
+  ],
+  "TF404": [
+    {
+      "prevalence": 0.01,
+      "newFlags": 2309.1499999999996,
+      "precision": 0.011779226122166166,
+      "hoursIf3Minutes": 115.45749999999998
+    },
+    {
+      "prevalence": 0.05,
+      "newFlags": 2325.75,
+      "precision": 0.058475760507363216,
+      "hoursIf3Minutes": 116.2875
+    },
+    {
+      "prevalence": 0.1,
+      "newFlags": 2346.5,
+      "precision": 0.11591732367355637,
+      "hoursIf3Minutes": 117.325
+    },
+    {
+      "prevalence": 0.25,
+      "newFlags": 2408.75,
+      "precision": 0.282304099636741,
+      "hoursIf3Minutes": 120.4375
+    },
+    {
+      "prevalence": 0.5,
+      "newFlags": 2512.5,
+      "precision": 0.5412935323383085,
+      "hoursIf3Minutes": 125.625
+    }
+  ],
+  "TF405": {
+    "collected": {
+      "n": 4,
+      "before": 4,
+      "after": 0
+    },
+    "ingested": {
+      "n": 4,
+      "before": 4,
+      "after": 0
+    },
+    "effective": {
+      "n": 4,
+      "before": 4,
+      "after": 0
+    },
+    "time": {
+      "n": 4,
+      "before": 4,
+      "after": 0
+    },
+    "resolved": {
+      "n": 4,
+      "before": 0,
+      "after": 0
+    }
+  },
+  "TF406": [
+    {
+      "mode": "independent",
+      "n": 4000,
+      "methods": [
+        {
+          "method": "majority",
+          "correct": 3336,
+          "brier": 0.16600000000000012
+        },
+        {
+          "method": "assumedBayes",
+          "correct": 3613,
+          "brier": 0.08092709005553553
+        },
+        {
+          "method": "familyBayes",
+          "correct": 3613,
+          "brier": 0.08092709005553553
+        }
+      ]
+    },
+    {
+      "mode": "half copied",
+      "n": 4000,
+      "methods": [
+        {
+          "method": "majority",
+          "correct": 2956,
+          "brier": 0.26099999999999896
+        },
+        {
+          "method": "assumedBayes",
+          "correct": 3590,
+          "brier": 0.08978780569407054
+        },
+        {
+          "method": "familyBayes",
+          "correct": 3590,
+          "brier": 0.08720469542001699
+        }
+      ]
+    },
+    {
+      "mode": "source drift",
+      "n": 4000,
+      "methods": [
+        {
+          "method": "majority",
+          "correct": 2374,
+          "brier": 0.40649999999998293
+        },
+        {
+          "method": "assumedBayes",
+          "correct": 1449,
+          "brier": 0.4527033254662229
+        },
+        {
+          "method": "familyBayes",
+          "correct": 1449,
+          "brier": 0.4527033254662229
+        }
+      ]
+    }
+  ]
+}

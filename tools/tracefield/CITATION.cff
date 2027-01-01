@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Cite this software for the workbench. The preferred citation covers the 7.1 research supplement."
+title: "TraceField 7.1 — Evidence reliability workbench"
+version: "7.1"
+date-released: 2026-12-30
+license: Apache-2.0
+authors:
+  - family-names: Coston
+    given-names: Stephen
+url: "https://github.com/Scoston/AI-DFIR/tree/main/tools/tracefield"
+preferred-citation:
+  type: report
+  title: "TraceField 7.1 — Three public review frameworks and a matched language pilot"
+  authors:
+    - family-names: Coston
+      given-names: Stephen
+  year: 2026
+  version: "7.1"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25814008"
+references:
+  - type: report
+    title: "TraceField 7.0 — Does a valid label mean a correct answer?"
+    authors:
+      - family-names: Coston
+        given-names: Stephen
+    doi: "10.5281/zenodo.25812192"
+  - type: report
+    title: "TraceField 4.0 — When apparent corroboration fails: Six synthetic studies of evidence reliability"
+    authors:
+      - family-names: Coston
+        given-names: Stephen
+    doi: "10.5281/zenodo.25760468"
+  - type: report
+    title: "TraceField 3.0 — Evidence dependence and decision sensitivity in 2,000 paired synthetic runs"
+    authors:
+      - family-names: Coston
+        given-names: Stephen
+    doi: "10.5281/zenodo.25738164"

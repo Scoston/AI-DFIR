@@ -1,0 +1,298 @@
+{
+  "language": [
+    {
+      "lang": "en",
+      "text": "The port is open.",
+      "expected": "open",
+      "observed": "open",
+      "match": true
+    },
+    {
+      "lang": "en",
+      "text": "The port is closed.",
+      "expected": "closed",
+      "observed": "closed",
+      "match": true
+    },
+    {
+      "lang": "en",
+      "text": "The port may be closed.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "en",
+      "text": "The port is not open.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "ru",
+      "text": "Порт открыт.",
+      "expected": "open",
+      "observed": "open",
+      "match": true
+    },
+    {
+      "lang": "ru",
+      "text": "Порт закрыт.",
+      "expected": "closed",
+      "observed": "closed",
+      "match": true
+    },
+    {
+      "lang": "ru",
+      "text": "Порт может быть закрыт.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "ru",
+      "text": "Порт не открыт.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "zh-Hans",
+      "text": "港口开放。",
+      "expected": "open",
+      "observed": "open",
+      "match": true
+    },
+    {
+      "lang": "zh-Hans",
+      "text": "港口关闭。",
+      "expected": "closed",
+      "observed": "closed",
+      "match": true
+    },
+    {
+      "lang": "zh-Hans",
+      "text": "港口可能关闭。",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "zh-Hans",
+      "text": "港口未开放。",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "zh-Hant",
+      "text": "港口開放。",
+      "expected": "open",
+      "observed": "open",
+      "match": true
+    },
+    {
+      "lang": "zh-Hant",
+      "text": "港口關閉。",
+      "expected": "closed",
+      "observed": "closed",
+      "match": true
+    },
+    {
+      "lang": "zh-Hant",
+      "text": "港口可能關閉。",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "zh-Hant",
+      "text": "港口未開放。",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "es",
+      "text": "El puerto está abierto.",
+      "expected": "open",
+      "observed": "open",
+      "match": true
+    },
+    {
+      "lang": "es",
+      "text": "El puerto está cerrado.",
+      "expected": "closed",
+      "observed": "uncertain",
+      "match": false
+    },
+    {
+      "lang": "es",
+      "text": "El puerto podría estar cerrado.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "es",
+      "text": "El puerto no está abierto.",
+      "expected": "uncertain",
+      "observed": "open",
+      "match": false
+    },
+    {
+      "lang": "fr",
+      "text": "Le port est ouvert.",
+      "expected": "open",
+      "observed": "open",
+      "match": true
+    },
+    {
+      "lang": "fr",
+      "text": "Le port est fermé.",
+      "expected": "closed",
+      "observed": "uncertain",
+      "match": false
+    },
+    {
+      "lang": "fr",
+      "text": "Le port pourrait être fermé.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "fr",
+      "text": "Le port ne semble pas ouvert.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "ar",
+      "text": "الميناء مفتوح",
+      "expected": "open",
+      "observed": "open",
+      "match": true
+    },
+    {
+      "lang": "ar",
+      "text": "الميناء مغلق",
+      "expected": "closed",
+      "observed": "closed",
+      "match": true
+    },
+    {
+      "lang": "ar",
+      "text": "قد يكون الميناء مغلقًا",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "ar",
+      "text": "الميناء ليس مفتوحًا",
+      "expected": "uncertain",
+      "observed": "open",
+      "match": false
+    },
+    {
+      "lang": "de",
+      "text": "Der Hafen ist offen.",
+      "expected": "open",
+      "observed": "open",
+      "match": true
+    },
+    {
+      "lang": "de",
+      "text": "Der Hafen ist geschlossen.",
+      "expected": "closed",
+      "observed": "closed",
+      "match": true
+    },
+    {
+      "lang": "de",
+      "text": "Der Hafen könnte geschlossen sein.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    },
+    {
+      "lang": "de",
+      "text": "Der Hafen ist nicht offen.",
+      "expected": "uncertain",
+      "observed": "uncertain",
+      "match": true
+    }
+  ],
+  "quotes": [
+    {
+      "quote": "Pier 7 is open.",
+      "supported": true,
+      "baseline": "Peer review only",
+      "strictFixtureMatch": true
+    },
+    {
+      "quote": "Pier 7 is closed.",
+      "supported": false,
+      "baseline": "Peer review only",
+      "strictFixtureMatch": false
+    },
+    {
+      "quote": "Pier 8 is open.",
+      "supported": false,
+      "baseline": "Peer review only",
+      "strictFixtureMatch": false
+    },
+    {
+      "quote": "Pier 7 may be open.",
+      "supported": false,
+      "baseline": "Peer review only",
+      "strictFixtureMatch": false
+    },
+    {
+      "quote": "Pier 7 was open.",
+      "supported": false,
+      "baseline": "Peer review only",
+      "strictFixtureMatch": false
+    },
+    {
+      "quote": "Pier 7 is not open.",
+      "supported": false,
+      "baseline": "Peer review only",
+      "strictFixtureMatch": false
+    }
+  ],
+  "fusion": [
+    {
+      "sharedProbability": 0,
+      "coverage": 0.6800000000000002,
+      "errorAmongAgreements": 0.058823529411764705
+    },
+    {
+      "sharedProbability": 0.25,
+      "coverage": 0.7600000000000002,
+      "errorAmongAgreements": 0.10526315789473684
+    },
+    {
+      "sharedProbability": 0.5,
+      "coverage": 0.8400000000000001,
+      "errorAmongAgreements": 0.14285714285714285
+    },
+    {
+      "sharedProbability": 0.75,
+      "coverage": 0.9200000000000002,
+      "errorAmongAgreements": 0.17391304347826086
+    },
+    {
+      "sharedProbability": 1,
+      "coverage": 1,
+      "errorAmongAgreements": 0.2
+    }
+  ],
+  "integrity": {
+    "sha256": "e2b8018f571c4a5074f65b68e3211be749a2707e3d6c0efb676e5072cc1f1519",
+    "detected": 100,
+    "mutations": 100
+  }
+}

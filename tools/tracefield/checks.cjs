@@ -1,0 +1,23 @@
+const {convert,groups,bundle,impulses}=require('./dist/core.js'),assert=require('node:assert/strict')
+const fs=require('node:fs'),vm=require('node:vm')
+let ctx={window:{},Date};vm.runInNewContext(fs.readFileSync(__dirname+'/dist/orbit.js','utf8'),ctx)
+let tle='TEST\n1 25544U 98067A   24001.50000000  .00014500  00000-0  26500-3 0  9999\n2 25544  51.6400 120.0000 0005000  60.0000 300.0000 15.50000000400000'
+let p=ctx.window.orbits(tle,new Date('2024-01-01T12:00Z'))[0]
+assert(Math.abs(p.lat)<1&&p.lon>=-180&&p.lon<=180)
+assert.throws(()=>ctx.window.orbits(tle,new Date('2025-01-01')))
+assert.equal(convert({states:[['id','TEST','US',1234,1234,-80,41]]})[0].lon,-80)
+assert.equal(convert([{BaseDateTime:'2024-01-01T00:00:00',LAT:'1',LON:'2'}])[0].time,'2024-01-01T00:00:00Z')
+assert.equal(convert([{Message:{PositionReport:{UserID:42,Latitude:1,Longitude:2}}}])[0].lat,1)
+assert.equal(convert({events:[{geometry:[{type:'Point',coordinates:[1,2]}]}]})[0].lat,2)
+let a={title:'Sample',origin:'Desk',source:'Source',lat:5,lon:6,review:'Unreviewed',layer:'Weather',time:'2026-01-01T00:00:00.000Z',note:'Test',media:[]}
+assert.equal(groups([a,{origin:' desk '}]).length,1)
+let b=bundle([a])
+assert.equal(convert(b)[0].title,a.title)
+assert.equal(b.objects[1].object_refs[0],b.objects[0].id)
+let f=new Float32Array(1000);assert.equal(impulses(f,1000).length,0)
+f[300]=1;assert.deepEqual(impulses(f,1000),[.3])
+if(process.env.SAMPLE)fs.writeFileSync(process.env.SAMPLE,JSON.stringify(b))
+console.log('11 adapter and signal checks passed')
+assert.equal(convert(b)[0].time,a.time)
+assert.throws(()=>convert({type:'bundle',objects:[]}))
+console.log('2 additional STIX checks passed')

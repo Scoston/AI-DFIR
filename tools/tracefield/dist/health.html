@@ -1,0 +1,62 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Collection health · TraceField</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081019;color:#e6eff8;font:15px/1.55 system-ui}main{max-width:1210px;margin:auto;padding:24px 4% 70px}a{color:#61e6cb;text-underline-offset:4px}nav,.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}nav{border-bottom:1px solid #294052;padding:0 0 18px}nav b{font-size:20px;margin-right:auto}h1{margin:28px 0 4px;font-size:clamp(29px,5vw,42px);line-height:1.15}h2{font-size:19px;margin:25px 0 8px}p{margin:7px 0;color:#adbed1}small,.meta{font:12px/1.6 ui-monospace,monospace;color:#aabfd2}section{background:#0e1b29;padding:17px;border:1px solid #20364a;border-radius:12px;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:24px 0}.metrics div{border:1px solid #294259;padding:16px;border-radius:10px;background:#101e2d}.metrics b{display:block;font-size:25px;line-height:1.25}button,select{border:1px solid #38546e;border-radius:7px;background:#142435;color:#e2edf9;font:inherit;padding:8px 12px;cursor:pointer}button:hover,a:hover{color:white}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid white}.ok{color:#62e6c3}.failed,.stale{color:#ffac89}.waiting{color:#ebcc86}summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(190px,2fr) 1fr 1fr 1fr 1fr;gap:12px;align-items:center;padding:12px 0}summary b:before{content:'+ ';color:#74e4d0}details[open] summary b:before{content:'− '}details{border-bottom:1px solid #24384a}details:last-child{border:0}details p,li{overflow-wrap:anywhere}ul{padding-left:19px}#alerts p{border-left:2px solid #ffc687;padding-left:12px}#alerts p.ok{border-color:#62e6c3}#error:empty{display:none}#error{color:#ffd29d;padding:12px 0}#alerts{max-height:275px;overflow:auto}.row h2{margin:0 auto 0 0}#list{padding-top:5px} @media(max-width:760px){summary{grid-template-columns:1fr 1fr;gap:5px}summary b{grid-column:span 2}main{padding:18px}section{padding:12px}nav b{width:100%}.metrics{grid-template-columns:1fr 1fr}.metrics b{font-size:21px}}
+</style>
+<main><nav><b>Trace<span class=ok>Field</span> / Operations</b><a href="./">Workbench</a><a href="review60.html">Decision review</a><a href="feeds.html">API &amp; files</a><a href="https://github.com/Scoston/AI-DFIR/actions/workflows/tracefield-collect.yml">Run log ↗</a></nav>
+<h1>Collection health</h1>
+<p>Scheduled public observations · UTC · Read-only</p>
+<div class=metrics><div><small>COLLECTOR</small><b id=beat>Checking</b></div><div><small>FRESH</small><b class=ok id=healthy>—</b></div><div><small>NEEDS REVIEW</small><b class=failed id=degraded>—</b></div><div><small>LAST RUN · UTC</small><b id=last>—</b></div></div>
+<div class=row><button id=refresh>Refresh status</button><span class=meta id=checked></span></div>
+<div role=alert id=error></div>
+<p id=historyStats class=meta></p><h2>Incident log</h2><section id=alerts aria-live=polite>Reading incident history…</section>
+<div class=row><h2>Feed checks</h2><label>Show <select id=mode><option value=all>All feeds</option><option value=issues>Needs review</option><option value=ok>Healthy</option></select></label></div>
+<section id=list>Loading stored observations…</section>
+<h2>How to read this page</h2>
+<p>Expand any feed for the last successful sample and the next eligible poll. A failed feed retains its previous counts. An empty result can be valid. A successful check confirms retrieval and format. Verify claims against the original source. Counts use each source’s own units. Five-minute scheduler opportunities target a 15-minute collection interval. Fresh checkpoints skip redundant polls. Recovery is eligible after 25 minutes; a gap over an hour raises a heartbeat alert. Both scheduler and feed delivery can drift.</p>
+<p>Alerts flag failed checks, recoveries, changes to monitored SEC filings, severe or extreme Daytona Beach weather alerts and individual earthquakes at magnitude 6 or higher in the past day. The log shows up to 50 recent transitions. Verify urgent notices directly with the issuing agency.</p>
+<p>Coverage includes a 25 nautical mile area near Daytona Beach, local weather alerts, a dated NOAA-20 tile, the CelesTrak stations group, public Bluesky and Mastodon examples, global natural events, crawler prefix lists and selected SEC filings. The dashboard stores sample summaries and 30 days of checks. Public summaries are versioned on GitHub and may remain accessible after 30 days. It does not collect your workbench cases, browser location or private messages.</p>
+<p>Aircraft data © <a href="https://www.adsb.lol/docs/privacy-license">adsb.lol contributors · ODbL 1.0</a>. Check source terms before reuse. <a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/MONITOR.md">Operations manual ↗</a></p></main>
+<script>
+const $=id=>document.getElementById(id),utc=t=>t?new Date(t).toISOString().slice(0,16).replace('T',' '):'Never'
+function node(tag,txt,cls=''){const el=document.createElement(tag);el.textContent=txt;el.className=cls;return el}
+let data
+function draw(){
+ if(!data)return
+ const m=data.monitoring
+ $('historyStats').textContent=m?'Recorded since '+utc(m.first)+' UTC · '+m.checks+' runs · longest gap including current '+(m.maxGapMinutes==null?'pending':m.maxGapMinutes+' min')+' · '+m.missedHours+' gaps over one hour · '+m.liveGapMinutes+' min since last run · '+m.expectedSlots+' 15-minute target slots since first record · '+m.actualAfterFirst+' subsequent runs including manual'+(m.closedSlots?' · '+m.coveredSlots+'/'+m.closedSlots+' complete quarter-hour windows covered at checkpoint':''):'Historical heartbeat coverage pending'
+ const names=new Map(data.feeds.map(f=>[f.id,f.name])),bad=data.feeds.filter(f=>!f.usable)
+ $('healthy').textContent=(data.feeds.length-bad.length)+' / '+data.feeds.length
+ $('degraded').textContent=bad.length
+ $('last').textContent=data.last?utc(data.last).slice(-5):'Never'
+ $('beat').textContent=data.heartbeat==='current'&&data.recoveryDue?'Delayed':data.heartbeat;$('beat').className=data.heartbeat==='current'&&!data.recoveryDue?'ok':'failed'
+ $('checked').textContent='Read '+utc(data.now)+' · updates every minute'
+ const alerts=$('alerts');alerts.replaceChildren()
+ if(data.mirror==='delayed')alerts.append(node('p','Origin unavailable · showing previously verified data','failed'))
+ if(data.heartbeat==='current'&&data.recoveryDue)alerts.append(node('p','Recovery eligible · last checkpoint '+utc(data.last)+' UTC','failed'))
+ if(data.secCooldown?.until>data.now)alerts.append(node('p','SEC provider cooldown · '+data.secCooldown.reason+' · next eligible probe '+utc(data.secCooldown.until)+' UTC','failed'))
+ if(data.heartbeat!=='current')alerts.append(node('p','Collector '+data.heartbeat+' · last completed run '+utc(data.last),'failed'))
+ for(const f of bad.filter(x=>x.state==='stale'))alerts.append(node('p',f.name+' · overdue','failed'))
+ for(const a of data.alerts)alerts.append(node('p',utc(a.stamp)+' · '+(names.get(a.source)||a.source)+' · '+a.message,/Recovered|cleared/.test(a.message)?'ok':''))
+ if(!alerts.childElementCount)alerts.textContent='No incidents recorded in the retention window.'
+ const list=$('list'),open=new Set([...list.querySelectorAll('details[open]')].map(el=>el.id));list.replaceChildren()
+ for(const f of data.feeds){
+  if($('mode').value!=='all'&&($('mode').value==='ok')!==Boolean(f.usable))continue
+  const box=node('details','');box.id='feed-'+f.id;box.open=open.has(box.id)
+  const summary=node('summary','')
+  summary.append(node('b',f.name),node('span',(f.usable?'Usable':f.state==='ok'?'Held · check mirror or heartbeat':f.state+' · hold')+' '+f.reason,f.usable?f.state:'stale'),node('span',(f.total??'—')+' last count'),node('small','Last success '+utc(f.ok)),node('small',f.successes+'/'+f.polls+' passed · 24h'))
+  box.append(summary,node('p','Target '+f.minutes+' min · last attempt '+utc(f.attempt)+' · eligible '+(f.due?utc(f.due):'pending')+' · failed or deferred state '+f.failures))
+  if(f.active?.length){for(const event of f.active)box.append(node('p',event.label+' · '+event.id+' · window ends '+utc(event.until),'failed'))}else if(f.signal)box.append(node('p',f.signal,'failed'))
+  const ul=node('ul','');for(const item of f.sample)ul.append(node('li',item));box.append(ul)
+  const link=node('a','Source ↗');link.href=f.url;link.target='_blank';link.rel='noreferrer';box.append(link);list.append(box)
+ }
+ if(!list.childElementCount)list.textContent='No matching feeds.'
+}
+async function refresh(){
+ if($('refresh').disabled)return
+ $('refresh').disabled=true
+ try{const r=await fetch('/api/health',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.feeds))throw Error();data=d;draw();$('error').textContent=''}
+ catch{$('beat').textContent='Offline';$('beat').className='failed';$('error').textContent='Status unavailable. Previous readings may be stale. Check the run log.'}
+ finally{$('refresh').disabled=false}
+}
+$('mode').onchange=draw;$('refresh').onclick=refresh;refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
+</script></html>

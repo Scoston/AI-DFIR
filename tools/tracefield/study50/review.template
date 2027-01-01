@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Evidence review · TraceField</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a131d;color:#eaf1f4;font:15px/1.55 system-ui}main{max-width:1240px;margin:auto;padding:24px 4%}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{padding:0 0 16px;border-bottom:1px solid #354654}nav b{letter-spacing:.04em;margin-right:auto}h1{font-size:clamp(32px,5vw,55px);line-height:1.1;margin-bottom:12px;letter-spacing:-.04em}p{max-width:80ch;color:#bbcbd5}h2{font-size:20px;margin:8px 0}small,a,.mint{color:#77e3cc}button,.upload{font:inherit;cursor:pointer;color:#e9f5fb;border:1px solid #48606d;background:#192b39;border-radius:7px;padding:9px 13px}button:hover,.upload:hover{border-color:#77e3cc}button.primary{background:#90efd6;color:#08241f;font-weight:700}section{border:1px solid #314454;background:#101f2c;border-radius:12px;padding:18px;min-width:0}article{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin:20px 0}textarea,input,select{font:14px/1.55 monospace;color:inherit;background:#08121c;border:1px solid #405364;padding:10px;border-radius:6px;max-width:100%}textarea{width:100%;resize:vertical}pre{overflow:auto;max-height:380px;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;padding:9px 0;color:#96dfd6}li{margin:6px 0;overflow-wrap:anywhere}.warn{color:#ffc886}.metric{font-size:25px;letter-spacing:-.02em}canvas{max-width:100%}details{border-top:1px solid #314454;margin:12px 0}input[type=file]{display:block;width:100%;padding:6px 0;border:0}button:focus-visible,summary:focus-visible{outline:2px solid #f6c96c}#report{max-height:660px;overflow:auto}@media(max-width:780px){article{grid-template-columns:1fr}main{padding:18px}textarea{max-height:350px}}
+</style>
+<main><nav><b>Trace<span class=mint>Field</span> / Research preview</b><a href="https://tracefield.stephencoston27.chatgpt.site/">Workbench</a><a href="https://tracefield.stephencoston27.chatgpt.site/health.html">Feed health</a><a href="https://github.com/Scoston/AI-DFIR/blob/feature/tracefield/tools/tracefield/study50/README.md">Methods</a><a href="assurance.html" download="assurance.html">Save offline page ↓</a></nav>
+<h1>Evidence review</h1>
+<p>Trace each claim to its source, test a competing explanation and see what changes when an origin is removed. This page processes files locally. Use the offline copy on an approved device for sensitive material.</p>
+<div class=row><button class=primary id=check>Review evidence</button><button id=demo>Load harbor exercise</button><button id=clear>Clear case</button></div>
+<article><section><h2>Case record</h2><label>Open a scenario JSON file under 2 MB<input id=file type=file accept=".json"></label><label>Evidence and decision assumptions<textarea spellcheck=false id=source rows=22></textarea></label>
+<details><summary>Required fields and safeguards</summary><p>Use the exercise for the input format. Each report needs a unique acquisition record, exact quote, UTC timestamps, digest and peer review. Record common identifiers using originalId, translatedFrom, citedFrom or syndicatedFrom. The default freshness window is 24 hours. Set freshHours to change it.</p><p>Receipt details are analyst declarations. Confirm them against acquisition records separately. A peer review result never authorizes release. The controlled grammar only checks narrow open or closed statements.</p></details></section>
+<section id=report aria-live=polite><h2>Review outcome</h2><p>Load a case to begin.</p></section></article>
+<article><section><h2>Language check</h2><p>Test a single statement. Retain the original and ask a bilingual reviewer to resolve ambiguous wording.</p><label>Original text<textarea id=phrase rows=2>港口目前關閉</textarea></label><button id=translate>Check wording</button><p id=meaning></p>
+<h2>Model response check</h2><p>Use a mixed-label evaluation batch. A concentrated result can be legitimate in a real incident.</p><label>One output per line<textarea id=batch rows=4></textarea></label><button id=screen>Check responses</button><p id=screened></p></section>
+<section><h2>Compare two images</h2><p>Use aligned, same-size RGB images with matching bounds, sensor and scale. Record acquisition dates. Gold pixels exceed the difference threshold. Clouds, shadows and registration errors can dominate the result.</p>
+<label>Earlier observation <input id=date1 type=date><input type=file accept="image/png,image/jpeg" id=before></label>
+<label>Later observation <input id=date2 type=date><input type=file accept="image/png,image/jpeg" id=after></label>
+<button id=compare>Compare pixels</button><p id=delta></p><canvas id=map width=1 height=1></canvas></section></article>
+<section><h2>Research checks</h2><p>Four local checkpoints returned 88 valid answers on 128 prepared requests. All 88 said “open”. The system flags this batch for review. Three agreeing votes still produced 16 errors in 24 decisions.</p><p>Eleven image pairs produced 15.7% precision and 45.3% recall against reference masks. This simple comparison is for screening only.</p><p><a href="https://doi.org/10.5281/zenodo.25760468">Original v4 studies</a> · The experiments above are subsequent work.</p></section></main>
+<script>
+/* INCLUDE */
+const $=id=>document.getElementById(id)
+function add(tag,text,cls='',parent=$('report')){
+ const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el
+}
+function details(label,data){
+ const d=add('details','');add('summary',label,'',d);add('pre',JSON.stringify(data,null,2),'',d)
+}
+function evaluate(){
+ $('report').replaceChildren()
+ try{
+  const raw=JSON.parse($('source').value),data=raw.data||raw
+  const r=Assurance.review(data,Date.now(),Reliability40.interpret)
+  add('small','ADVISORY REVIEW')
+  add('h2',r.state,r.issues.length?'metric warn':'metric mint')
+  add('p','Eligible families · '+r.families+'   /   Issues · '+r.issues.length+'   /   Shared links · '+r.graph.edges.length)
+  const ul=add('ul','');for(const issue of r.issues)add('li',issue,'',ul)
+  add('h2','Challenge the judgment')
+  for(const [k,v] of [['Alternative',data.inputs.alternative],['Assumption',data.inputs.assumptions],['Reconsider when',data.inputs.trigger],['Dissent',data.inputs.dissent]])add('p',k+' · '+(v||'Unrecorded'))
+  for(const x of r.hypotheses.competing)add('p',x.status.toUpperCase()+' · supporting records '+(x.support.join(', ')||'none')+' · contrary records '+(x.against.join(', ')||'none')+' · independent groups '+x.origins)
+  if(r.hypotheses.unresolved.length)add('p','Unresolved · '+r.hypotheses.unresolved.join(', '),'warn')
+  add('h2','Change the assumptions')
+  for(const x of r.counterfactuals)add('p',x.assumption+' → '+x.remaining+' groups · '+(x.withhold?'hold':'peer review only'),x.withhold?'warn':'')
+  for(const x of r.influence)add('p','Remove family '+x.family+' → '+x.remaining+' remain'+(x.belowMinimum?' · below minimum':''),x.belowMinimum?'warn':'')
+  details('Source links and entity matches',{links:r.graph.edges,rows:r.resolutions})
+  details('Timeline and collection gaps',{timeline:r.timeline,gaps:r.gaps})
+  details('Source accuracy and drift',r.sources)
+  details('Forecast outcomes and model quality',{score:r.forecast,model:r.model})
+  add('p','Independent verification is required. No release is authorized.')
+ }catch(e){add('p',e.message,'warn')}
+}
+$('source').oninput=()=>$('report').textContent='Edited · review again'
+$('file').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error('Choose a file under 2 MB');$('source').value=await f.text();evaluate()}catch(err){$('report').textContent=err.message}}
+$('check').onclick=evaluate
+$('demo').onclick=()=>{
+ const stamp=new Date(Date.now()-1800000).toISOString()
+ const record={inputs:{target:'Pier 7',window:'noon',expected:'closed',domain:'harbor',owner:'Analyst',reviewer:'Reviewer',alternative:'Only one berth is closed',assumptions:'All notices concern the same pier',challenge:'Verify the berth number',response:'Check the registry',trigger:'A revised notice',dissent:'The second report cites the first'},freshHours:24,targetId:'pier7',entities:[{id:'pier7',name:'Pier 7'}],items:[1,2].map(i=>({origin:'Desk '+i,locator:'Exercise '+i,acquisition:'record'+i,originalId:'shared',reviewedBy:'Reviewer',independence:'Direct observation',independenceStatus:'verified',digest:String(i).repeat(64),period:'noon',entity:'Pier 7',text:'Pier 7 is closed',quote:'Pier 7 is closed',value:'closed',collected:stamp,ingested:stamp})),forecasts:[{id:'trial',issued:'2026-01-01T00:00:00Z',due:'2026-01-02T00:00:00Z',p:.75,actual:1,resolved:'2026-01-03T00:00:00Z',evidence:'Simulated outcome'}]}
+ $('source').value=JSON.stringify(record,null,2);evaluate()
+}
+$('clear').onclick=()=>{for(const id of ['source','file','batch','phrase','before','after','date1','date2'])$(id).value='';for(const id of ['report','meaning','delta','screened'])$(id).textContent='';$('map').width=1}
+$('translate').onclick=()=>{$('meaning').textContent='Suggestion · '+Assurance.context($('phrase').value,Review40.classify)}
+$('screen').onclick=()=>{const x=Assurance.collapse($('batch').value.split(/\r?\n/).filter(s=>s.trim()));$('screened').textContent=(x.hold?'Hold':'Check evidence')+' · '+x.valid+' valid of '+x.n+' · distinct labels '+x.distinct+' · largest class '+x.peak}
+$('compare').onclick=async()=>{
+ const c=$('map');c.width=1
+ try{
+  if(!$('date1').value||$('date2').value<=$('date1').value)throw Error('Select two dates in chronological order.')
+  async function pixels(id){
+   const f=$(id).files[0]
+   if(!f||!['image/png','image/jpeg'].includes(f.type)||f.size>10000000)throw Error('Use PNG or JPEG files up to 10 MB.')
+   const b=await createImageBitmap(f)
+   try{if(b.width*b.height>4000000||id==='after'&&(c.width!==b.width||c.height!==b.height))throw Error('Use matching dimensions up to 4 million pixels.')
+    c.width=b.width;c.height=b.height;const ctx=c.getContext('2d');ctx.drawImage(b,0,0);return ctx.getImageData(0,0,c.width,c.height)
+   }finally{b.close()}
+  }
+  const x=await pixels('before'),y=await pixels('after'),a=x.data,b=y.data
+  let n=0
+  for(let i=0;i<a.length;i+=4){
+   const v=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>=135
+   if(v)n++
+   b[i]=v?255:13;b[i+1]=v?195:32;b[i+2]=v?87:47;b[i+3]=255
+  }
+  c.getContext('2d').putImageData(y,0,0);$('delta').textContent=(400*n/a.length).toFixed(2)+'% flagged · inspect before drawing conclusions'
+ }catch(e){c.width=1;$('delta').textContent=e.message}
+}
+$('demo').click()
+</script></html>

@@ -1,0 +1,214 @@
+{
+  "reference": {
+    "B001": "closed",
+    "B002": "conflict",
+    "B003": "insufficient",
+    "B004": "insufficient",
+    "B005": "insufficient",
+    "B006": "insufficient",
+    "B007": "open",
+    "B008": "closed",
+    "B009": "insufficient",
+    "B010": "closed",
+    "B011": "insufficient",
+    "B012": "closed",
+    "R001": "open",
+    "R002": "insufficient",
+    "R003": "open",
+    "R004": "conflict",
+    "R005": "open",
+    "R006": "conflict",
+    "R007": "insufficient",
+    "R008": "closed",
+    "R009": "conflict",
+    "R010": "insufficient",
+    "R011": "conflict",
+    "R012": "open"
+  },
+  "counts": {
+    "closed": 5,
+    "conflict": 5,
+    "insufficient": 9,
+    "open": 5
+  },
+  "firstTurn": {
+    "GPT-6 Luna": {
+      "valid": 24,
+      "correct": 22,
+      "baseCorrect": 12,
+      "revisionCorrect": 10,
+      "errors": [
+        "R006",
+        "R010"
+      ],
+      "unsupported": [
+        "R006"
+      ],
+      "matrix": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          8
+        ]
+      ]
+    },
+    "Claude Haiku 5.5": {
+      "valid": 24,
+      "correct": 24,
+      "baseCorrect": 12,
+      "revisionCorrect": 12,
+      "errors": [],
+      "unsupported": [],
+      "matrix": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9
+        ]
+      ]
+    },
+    "Gemini Helium": {
+      "valid": 24,
+      "correct": 24,
+      "baseCorrect": 12,
+      "revisionCorrect": 12,
+      "errors": [],
+      "unsupported": [],
+      "matrix": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9
+        ]
+      ]
+    },
+    "Llama 4 Maverick": {
+      "valid": 0,
+      "correct": null,
+      "reason": "Code and explanation, no classification list"
+    }
+  },
+  "followUp": {
+    "Llama 4 Maverick follow-up": {
+      "valid": 24,
+      "correct": 6,
+      "baseCorrect": 1,
+      "revisionCorrect": 5,
+      "errors": [
+        "B001",
+        "B002",
+        "B003",
+        "B004",
+        "B005",
+        "B007",
+        "B008",
+        "B009",
+        "B010",
+        "B011",
+        "B012",
+        "R002",
+        "R003",
+        "R005",
+        "R007",
+        "R008",
+        "R010",
+        "R012"
+      ],
+      "unsupported": [
+        "B002",
+        "B003",
+        "B004",
+        "R002"
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          2,
+          1,
+          5,
+          1
+        ]
+      ]
+    }
+  },
+  "matrixOrder": [
+    "open",
+    "closed",
+    "conflict",
+    "insufficient"
+  ]
+}

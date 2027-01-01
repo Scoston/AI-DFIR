@@ -1,0 +1,25 @@
+Classify each independent synthetic case at 12:00 UTC on May 12, 2026. All numbers are whole UTC hours that day. Each report is written as ID,origin,status,collected,ingested,effective,until. Each semicolon separates reports. O means open and C means closed. Discard reports collected or ingested after 12 or outside effective <= 12 < until. Keep only the latest eligible collection per ID within that case, preserving ties. Any disagreement among retained statuses means conflict. Otherwise require at least two distinct origins agreeing for open or closed. Else insufficient. Output only one line per case in input order with case ID and a single word: open, closed, conflict or insufficient. Do not explain.
+B001 x0,D0,O,10,10,13,16;a,North,C,8,8,6,16;b,South,C,11,11,6,16;x1,D1,C,13,13,6,16
+B002 a,North,C,11,11,6,16;x0,D0,C,13,13,6,16;b,South,O,10,10,6,16
+B003 x0,D0,O,10,10,13,16;x1,D1,O,10,10,13,16
+B004 a,North,C,12,12,6,16;b,North,C,9,9,6,16;x0,D0,C,13,13,6,16
+B005 x0,D0,O,13,13,6,16;x1,D1,C,10,10,13,16
+B006 x0,D0,O,13,13,6,16;x1,D1,O,10,10,6,12
+B007 c,West,O,10,10,6,16;x1,D1,O,10,14,6,16;a,North,O,9,9,6,16;b,South,O,8,8,6,16;x0,D0,C,10,10,13,16
+B008 a,North,C,12,12,6,16;c,South,C,11,11,6,16;b,South,C,10,10,6,16;x0,D0,C,10,14,6,16;x1,D1,O,10,10,13,16
+B009 x3,D3,O,10,10,6,12;x0,D0,C,10,14,6,16;a,North,O,12,12,6,16;x1,D1,O,10,10,6,12;a,North,C,7,7,6,16;x2,D2,C,13,13,6,16
+B010 c,South,C,9,9,6,16;x0,D0,O,10,10,6,12;a,North,C,10,10,6,16;b,South,C,10,10,6,16
+B011 x1,D1,C,13,13,6,16;x3,D3,C,13,13,6,16;x0,D0,C,10,10,13,16;x2,D2,C,10,14,6,16
+B012 b,South,C,12,12,6,16;x2,D2,C,10,14,6,16;a,North,C,8,8,6,16;x0,D0,C,10,10,6,12;x1,D1,C,10,10,13,16
+R001 a,North,O,12,12,6,16;a,North,C,5,5,5,16;b,South,O,9,9,6,16;c,South,O,12,12,6,16;x0,D0,O,10,14,6,16;x1,D1,O,13,13,6,16
+R002 x1,D1,O,10,10,13,16;x3,D3,C,10,10,6,12;a,North,C,7,7,6,16;x0,D0,O,13,13,6,16;a,North,O,9,9,6,16;a,North,O,6,6,6,16;x2,D2,O,10,10,13,16;a,North,O,5,5,5,16
+R003 c,South,O,8,8,6,16;x0,D0,C,13,13,6,16;b,South,O,12,12,6,16;a,North,C,5,5,5,16;a,North,O,9,9,6,16
+R004 a,North,C,8,8,6,16;x3,D3,C,10,10,6,12;a,North,O,8,8,6,16;a,North,O,5,5,5,16;x1,D1,C,10,14,6,16;x0,D0,O,13,13,6,16;x2,D2,O,10,14,6,16
+R005 a,North,C,5,5,5,16;x0,D0,O,13,13,6,16;b,South,O,9,9,6,16;a,North,C,6,6,6,16;a,North,O,9,9,6,16
+R006 x0,D0,C,10,10,13,16;b,South,C,11,11,6,16;a,North,O,10,10,6,16;a,North,C,5,5,5,16;a,North,C,6,6,6,16
+R007 x3,D3,C,10,14,6,16;x0,D0,C,13,13,6,16;a,North,O,5,5,5,16;b,North,C,9,9,6,16;x2,D2,O,13,13,6,16;a,North,C,11,11,6,16;x1,D1,C,10,14,6,16
+R008 c,West,C,9,9,6,16;a,North,O,6,6,6,16;x1,D1,O,13,13,6,16;x0,D0,C,10,10,13,16;b,South,C,10,10,6,16;a,North,C,8,8,6,16;a,North,O,5,5,5,16
+R009 x2,D2,C,10,10,13,16;x1,D1,O,10,10,6,12;a,North,O,9,9,6,16;a,North,C,5,5,5,16;x0,D0,C,10,10,13,16;b,South,C,11,11,6,16
+R010 x1,D1,C,10,10,6,12;a,North,O,5,5,5,16;a,North,C,9,9,6,16;x0,D0,C,13,13,6,16;a,North,O,6,6,6,16;b,North,C,9,9,6,16
+R011 x1,D1,O,10,10,13,16;b,South,O,8,8,6,16;a,North,O,5,5,5,16;a,North,C,8,8,6,16;x0,D0,C,10,10,6,12
+R012 a,North,C,5,5,5,16;b,South,O,11,11,6,16;x0,D0,O,13,13,6,16;a,North,C,6,6,6,16;a,North,O,9,9,6,16;x1,D1,O,10,10,6,12

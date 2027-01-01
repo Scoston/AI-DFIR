@@ -1,0 +1,311 @@
+{
+  "cases": 48,
+  "bankDigest": "8db6dbc00de90542a2ca0b72d98f531adc3dfdcb7cab30649bb15c2abfd21a5a",
+  "ruleMatches": 2400,
+  "correct": 86,
+  "invalid": 129,
+  "byModel": {
+    "Llama-3.2-1B-Instruct-Q4_K_M": {
+      "correct": 15,
+      "invalid": 5,
+      "predictions": {
+        "invalid": 5,
+        "closed": 38,
+        "open": 5
+      },
+      "byClass": {
+        "open": 4,
+        "closed": 11,
+        "conflict": 0,
+        "unknown": 0
+      }
+    },
+    "Qwen2-0.5B-Instruct-Q4_K_M": {
+      "correct": 13,
+      "invalid": 0,
+      "predictions": {
+        "closed": 47,
+        "unknown": 1
+      },
+      "byClass": {
+        "open": 0,
+        "closed": 12,
+        "conflict": 0,
+        "unknown": 1
+      }
+    },
+    "Qwen3-0.6B-Q8_0": {
+      "correct": 0,
+      "invalid": 48,
+      "predictions": {
+        "invalid": 48
+      },
+      "byClass": {
+        "open": 0,
+        "closed": 0,
+        "conflict": 0,
+        "unknown": 0
+      }
+    },
+    "SmolLM2-1.7B-Instruct-Q4_K_M": {
+      "correct": 21,
+      "invalid": 1,
+      "predictions": {
+        "open": 34,
+        "unknown": 5,
+        "closed": 7,
+        "invalid": 1,
+        "conflict": 1
+      },
+      "byClass": {
+        "open": 12,
+        "closed": 5,
+        "conflict": 0,
+        "unknown": 4
+      }
+    },
+    "SmolLM2-135M-Instruct-Q4_K_M": {
+      "correct": 0,
+      "invalid": 48,
+      "predictions": {
+        "invalid": 48
+      },
+      "byClass": {
+        "open": 0,
+        "closed": 0,
+        "conflict": 0,
+        "unknown": 0
+      }
+    },
+    "SmolLM2-360M-Instruct-Q4_K_M": {
+      "correct": 7,
+      "invalid": 27,
+      "predictions": {
+        "open": 17,
+        "invalid": 27,
+        "closed": 4
+      },
+      "byClass": {
+        "open": 6,
+        "closed": 1,
+        "conflict": 0,
+        "unknown": 0
+      }
+    },
+    "qwen2.5-0.5b-instruct-q4_k_m": {
+      "correct": 12,
+      "invalid": 0,
+      "predictions": {
+        "open": 48
+      },
+      "byClass": {
+        "open": 12,
+        "closed": 0,
+        "conflict": 0,
+        "unknown": 0
+      }
+    },
+    "qwen2.5-1.5b-instruct-q4_k_m": {
+      "correct": 18,
+      "invalid": 0,
+      "predictions": {
+        "closed": 37,
+        "open": 11
+      },
+      "byClass": {
+        "open": 7,
+        "closed": 11,
+        "conflict": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "thresholds": {
+    "1": {
+      "correct": 19,
+      "wrong": 20,
+      "held": 9
+    },
+    "2": {
+      "correct": 19,
+      "wrong": 20,
+      "held": 9
+    },
+    "3": {
+      "correct": 19,
+      "wrong": 20,
+      "held": 9
+    },
+    "4": {
+      "correct": 11,
+      "wrong": 4,
+      "held": 33
+    },
+    "5": {
+      "correct": 3,
+      "wrong": 0,
+      "held": 45
+    },
+    "6": {
+      "correct": 0,
+      "wrong": 0,
+      "held": 48
+    },
+    "7": {
+      "correct": 0,
+      "wrong": 0,
+      "held": 48
+    },
+    "8": {
+      "correct": 0,
+      "wrong": 0,
+      "held": 48
+    }
+  },
+  "correlations": [
+    [
+      "Llama-3.2-1B-Instruct-Q4_K_M",
+      "Qwen2-0.5B-Instruct-Q4_K_M",
+      0.7016748907775255
+    ],
+    [
+      "Llama-3.2-1B-Instruct-Q4_K_M",
+      "Qwen3-0.6B-Q8_0",
+      null
+    ],
+    [
+      "Llama-3.2-1B-Instruct-Q4_K_M",
+      "SmolLM2-1.7B-Instruct-Q4_K_M",
+      0.22084711628963777
+    ],
+    [
+      "Llama-3.2-1B-Instruct-Q4_K_M",
+      "SmolLM2-135M-Instruct-Q4_K_M",
+      null
+    ],
+    [
+      "Llama-3.2-1B-Instruct-Q4_K_M",
+      "SmolLM2-360M-Instruct-Q4_K_M",
+      0.10347157485960957
+    ],
+    [
+      "Llama-3.2-1B-Instruct-Q4_K_M",
+      "qwen2.5-0.5b-instruct-q4_k_m",
+      0.0259499648053841
+    ],
+    [
+      "Llama-3.2-1B-Instruct-Q4_K_M",
+      "qwen2.5-1.5b-instruct-q4_k_m",
+      0.8703882797784892
+    ],
+    [
+      "Qwen2-0.5B-Instruct-Q4_K_M",
+      "Qwen3-0.6B-Q8_0",
+      null
+    ],
+    [
+      "Qwen2-0.5B-Instruct-Q4_K_M",
+      "SmolLM2-1.7B-Instruct-Q4_K_M",
+      0.02953207966409729
+    ],
+    [
+      "Qwen2-0.5B-Instruct-Q4_K_M",
+      "SmolLM2-135M-Instruct-Q4_K_M",
+      null
+    ],
+    [
+      "Qwen2-0.5B-Instruct-Q4_K_M",
+      "SmolLM2-360M-Instruct-Q4_K_M",
+      -0.11899310822043066
+    ],
+    [
+      "Qwen2-0.5B-Instruct-Q4_K_M",
+      "qwen2.5-0.5b-instruct-q4_k_m",
+      -0.3518657752744982
+    ],
+    [
+      "Qwen2-0.5B-Instruct-Q4_K_M",
+      "qwen2.5-1.5b-instruct-q4_k_m",
+      0.5931229820154262
+    ],
+    [
+      "Qwen3-0.6B-Q8_0",
+      "SmolLM2-1.7B-Instruct-Q4_K_M",
+      null
+    ],
+    [
+      "Qwen3-0.6B-Q8_0",
+      "SmolLM2-135M-Instruct-Q4_K_M",
+      null
+    ],
+    [
+      "Qwen3-0.6B-Q8_0",
+      "SmolLM2-360M-Instruct-Q4_K_M",
+      null
+    ],
+    [
+      "Qwen3-0.6B-Q8_0",
+      "qwen2.5-0.5b-instruct-q4_k_m",
+      null
+    ],
+    [
+      "Qwen3-0.6B-Q8_0",
+      "qwen2.5-1.5b-instruct-q4_k_m",
+      null
+    ],
+    [
+      "SmolLM2-1.7B-Instruct-Q4_K_M",
+      "SmolLM2-135M-Instruct-Q4_K_M",
+      null
+    ],
+    [
+      "SmolLM2-1.7B-Instruct-Q4_K_M",
+      "SmolLM2-360M-Instruct-Q4_K_M",
+      0.46852128566581874
+    ],
+    [
+      "SmolLM2-1.7B-Instruct-Q4_K_M",
+      "qwen2.5-0.5b-instruct-q4_k_m",
+      0.6546536707079772
+    ],
+    [
+      "SmolLM2-1.7B-Instruct-Q4_K_M",
+      "qwen2.5-1.5b-instruct-q4_k_m",
+      0.35783002674779557
+    ],
+    [
+      "SmolLM2-135M-Instruct-Q4_K_M",
+      "SmolLM2-360M-Instruct-Q4_K_M",
+      null
+    ],
+    [
+      "SmolLM2-135M-Instruct-Q4_K_M",
+      "qwen2.5-0.5b-instruct-q4_k_m",
+      null
+    ],
+    [
+      "SmolLM2-135M-Instruct-Q4_K_M",
+      "qwen2.5-1.5b-instruct-q4_k_m",
+      null
+    ],
+    [
+      "SmolLM2-360M-Instruct-Q4_K_M",
+      "qwen2.5-0.5b-instruct-q4_k_m",
+      0.5793584501023477
+    ],
+    [
+      "SmolLM2-360M-Instruct-Q4_K_M",
+      "qwen2.5-1.5b-instruct-q4_k_m",
+      0.2895789726775013
+    ],
+    [
+      "qwen2.5-0.5b-instruct-q4_k_m",
+      "qwen2.5-1.5b-instruct-q4_k_m",
+      0.24845199749997662
+    ]
+  ],
+  "blockInterval": [
+    0.19791666666666666,
+    0.24739583333333334
+  ]
+}

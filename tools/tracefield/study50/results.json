@@ -1,0 +1,144 @@
+{
+  "TF501": {
+    "control": "Peer review only",
+    "shared": "Hold",
+    "translated": "Hold",
+    "cited": "Hold",
+    "syndicated": "Hold",
+    "sameMedia": "Hold",
+    "unknown": "Hold",
+    "concealed": "Peer review only"
+  },
+  "TF502": {
+    "total": 9000,
+    "fixedBrier": 0.5238666666667172,
+    "adaptiveBrier": 0.2946426802334573,
+    "reviewFlags": 1926
+  },
+  "TF503": {
+    "reports": 349,
+    "knownEnglishAlignment": 91,
+    "grouped": 91
+  },
+  "TF504": {
+    "train": [
+      {
+        "n": 48,
+        "valid": 43,
+        "distinct": 1,
+        "peak": 43,
+        "hold": true
+      },
+      {
+        "n": 48,
+        "valid": 3,
+        "distinct": 1,
+        "peak": 3,
+        "hold": true
+      },
+      {
+        "n": 48,
+        "valid": 28,
+        "distinct": 1,
+        "peak": 28,
+        "hold": true
+      },
+      {
+        "n": 48,
+        "valid": 48,
+        "distinct": 1,
+        "peak": 48,
+        "hold": true
+      }
+    ],
+    "holdout": [
+      {
+        "n": 32,
+        "valid": 32,
+        "distinct": 1,
+        "peak": 32,
+        "hold": true
+      },
+      {
+        "n": 32,
+        "valid": 0,
+        "distinct": 0,
+        "peak": 0,
+        "hold": true
+      },
+      {
+        "n": 32,
+        "valid": 24,
+        "distinct": 1,
+        "peak": 24,
+        "hold": true
+      },
+      {
+        "n": 32,
+        "valid": 32,
+        "distinct": 1,
+        "peak": 32,
+        "hold": true
+      }
+    ],
+    "control": {
+      "n": 32,
+      "valid": 32,
+      "distinct": 4,
+      "peak": 8,
+      "hold": false
+    }
+  },
+  "TF505": {
+    "challenges": 12,
+    "held": 12
+  },
+  "TF507": {
+    "pixels": 720896,
+    "tp": 50268,
+    "fp": 269919,
+    "fn": 60646,
+    "precision": 0.15699575560531814,
+    "recall": 0.45321600519321276,
+    "iou": 0.1319948638904717
+  },
+  "TF509": {
+    "models": {
+      "Llama-3.2-1B-Instruct-Q4_K_M": {
+        "correct": 8,
+        "counts": {
+          "open": 32
+        }
+      },
+      "SmolLM2-135M-Instruct-Q4_K_M": {
+        "correct": 0,
+        "counts": {
+          "invalid": 32
+        }
+      },
+      "SmolLM2-360M-Instruct-Q4_K_M": {
+        "correct": 8,
+        "counts": {
+          "invalid": 8,
+          "open": 24
+        }
+      },
+      "qwen2.5-0.5b-instruct-q4_k_m": {
+        "correct": 8,
+        "counts": {
+          "open": 32
+        }
+      }
+    },
+    "n": 32,
+    "answered": 24,
+    "correct": 8,
+    "wrong": 16
+  },
+  "TF510": {
+    "batches": 4,
+    "quarantined": 4,
+    "correctWithheld": 24,
+    "errorsWithheld": 104
+  }
+}
